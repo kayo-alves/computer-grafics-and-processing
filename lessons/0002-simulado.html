@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulado — Computação Gráfica</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+  <script src="../assets/quiz.js" defer></script>
+  <script src="../assets/timer.js" defer></script>
+</head>
+<body>
+  <main class="page">
+
+    <nav class="lesson-nav no-print">
+      <a href="0001-mapa-da-prova.html">Aula 1 — mapa da prova</a>
+      <a href="../reference/cheat-sheet.html">Cheat sheet</a>
+      <a href="../PLANO.md">Plano</a>
+    </nav>
+
+    <p class="eyebrow">Computação Gráfica · Prática</p>
+    <h1>Simulado relâmpago</h1>
+    <p class="subtitle">20 questões no estilo da prova, para fazer em 20 minutos. Sem consultar. O feedback é imediato.</p>
+
+    <div class="meta">
+      <span>20 questões</span>
+      <span>20 minutos</span>
+      <span>Múltipla escolha</span>
+      <span>Feedback imediato</span>
+    </div>
+
+    <div class="callout">
+      <span class="callout-label">Antes de começar</span>
+      <p>Feche o cheat sheet e o material. Marque a alternativa que você escolheria na prova, mesmo sem certeza. Se travar em uma conta, pule e volte depois. O objetivo é treinar decisão e descobrir lacunas, não fazer bonito.</p>
+    </div>
+
+    <div class="timer" data-timer data-minutes="20">
+      <span class="timer-label">Tempo</span>
+      <span class="timer-display" data-timer-display>20:00</span>
+      <button type="button" data-timer-start>Iniciar</button>
+      <button type="button" data-timer-pause>Pausar</button>
+      <button type="button" data-timer-reset>Zerar</button>
+    </div>
+
+    <div class="quiz" data-quiz>
+      <div class="quiz-head">
+        <p class="quiz-title">Simulado — 20 questões</p>
+        <span class="quiz-score" data-quiz-score>0 / 0 corretas</span>
+      </div>
+
+      <div class="quiz-question" data-correct="c">
+        <p class="quiz-prompt">1. A subárea da Computação Gráfica que recebe uma imagem e extrai características, como medidas faciais, é a:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">Síntese de Imagens</button>
+          <button class="quiz-option" data-option="b">Processamento de Imagens</button>
+          <button class="quiz-option" data-option="c">Análise de Imagens</button>
+          <button class="quiz-option" data-option="d">Rasterização</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> Análise = imagem → dados/características. Síntese faz o caminho inverso; processamento transforma imagem em imagem.</p>
+          <p data-bad><strong>Quase.</strong> É a Análise de Imagens. Ela extrai informações da imagem; processamento apenas a transforma; síntese cria a imagem a partir de dados.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="b">
+        <p class="quiz-prompt">2. Qual marco é associado à década de 1960?</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">Whirlwind, no MIT</button>
+          <button class="quiz-option" data-option="b">Sketchpad, de Ivan Sutherland</button>
+          <button class="quiz-option" data-option="c">Toy Story, primeiro longa 3D</button>
+          <button class="quiz-option" data-option="d">Max Headroom, a cabeça falante</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> Sketchpad é de 1960 e inspirou o CAD. Whirlwind é dos anos 1950; Toy Story é de 1995; Max Headroom é dos anos 1980.</p>
+          <p data-bad><strong>Quase.</strong> O marco dos anos 1960 é o Sketchpad, de Ivan Sutherland. Whirlwind é dos anos 1950; Toy Story é de 1995; Max Headroom é dos anos 1980.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="d">
+        <p class="quiz-prompt">3. Um monitor de vídeo é um dispositivo de saída matricial porque:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">traça segmentos de reta perfeitos entre pontos</button>
+          <button class="quiz-option" data-option="b">usa uma caneta sobre uma superfície de papel</button>
+          <button class="quiz-option" data-option="c">armazena a imagem em uma memória de vídeo</button>
+          <button class="quiz-option" data-option="d">forma a imagem por uma matriz de pixels</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> Matricial = imagem descrita por uma matriz de pixels. Vetorial é o que traça retas perfeitas, como o plotter.</p>
+          <p data-bad><strong>Quase.</strong> É matricial porque forma a imagem por uma matriz de pixels. Traçar retas perfeitas e usar caneta são características de dispositivos vetoriais.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="a">
+        <p class="quiz-prompt">4. O efeito de cintilação em um monitor CRT aparece quando:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">o tempo de refrescamento é maior que o tempo de persistência</button>
+          <button class="quiz-option" data-option="b">o tempo de refrescamento é menor que o tempo de persistência</button>
+          <button class="quiz-option" data-option="c">o monitor é LCD e não possui backlight</button>
+          <button class="quiz-option" data-option="d">o dot pitch é muito pequeno</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> Se o refrescamento demora mais que a persistência, a imagem começa a “piscar”. Se for menor, podem aparecer rastros.</p>
+          <p data-bad><strong>Quase.</strong> Cintilação = refrescamento maior que persistência. Refrescamento menor tende a gerar rastros; LCD e dot pitch são outros assuntos.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="c">
+        <p class="quiz-prompt">5. A resolução de uma imagem digital é:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">o número de cores que a imagem pode exibir</button>
+          <button class="quiz-option" data-option="b">a quantidade de bits por pixel</button>
+          <button class="quiz-option" data-option="c">o número de pixels na largura e na altura</button>
+          <button class="quiz-option" data-option="d">o tamanho físico do monitor em polegadas</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> Resolução é a quantidade de pixels na horizontal × vertical. Profundidade de cor é o número de bits por pixel.</p>
+          <p data-bad><strong>Quase.</strong> Resolução = número de pixels na largura e na altura. Bits por pixel é profundidade de cor; polegadas é tamanho físico.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="b">
+        <p class="quiz-prompt">6. No sistema CMYK, a cor preta corresponde a:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">ausência de qualquer tinta</button>
+          <button class="quiz-option" data-option="b">presença ou mistura de todas as tintas</button>
+          <button class="quiz-option" data-option="c">soma máxima de luz vermelha, verde e azul</button>
+          <button class="quiz-option" data-option="d">presença apenas do canal ciano</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> CMYK é subtrativo: branco é ausência de tinta; preto é a presença de todas. A soma de luz RGB é o branco no sistema aditivo.</p>
+          <p data-bad><strong>Quase.</strong> Em CMYK, preto = todas as tintas; branco = ausência. A soma de luz RGB produz branco, não preto.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="c">
+        <p class="quiz-prompt">7. Uma imagem 800 × 600 com 24 bits por pixel, pela convenção do material, ocupa:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">1024 KB</button>
+          <button class="quiz-option" data-option="b">2048 KB</button>
+          <button class="quiz-option" data-option="c">3072 KB</button>
+          <button class="quiz-option" data-option="d">4096 KB</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> 800 vira 2<sup>10</sup> e 600 vira 2<sup>10</sup>. Então 2<sup>10</sup> × 2<sup>10</sup> × 24 = 25.165.824 bits = 3.145.728 bytes = 3072 KB.</p>
+          <p data-bad><strong>Quase.</strong> A conta é 2<sup>10</sup> × 2<sup>10</sup> × 24 = 25.165.824 bits = 3072 KB. 2048 KB seria com 16 bits; 1024 KB, com 8 bits.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="d">
+        <p class="quiz-prompt">8. No algoritmo DDA, quando m &lt; 1:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">y varia de 1 em 1 e x varia de 1/m</button>
+          <button class="quiz-option" data-option="b">x e y variam sempre de 1 em 1</button>
+          <button class="quiz-option" data-option="c">x e y variam de acordo com 1/m</button>
+          <button class="quiz-option" data-option="d">x varia de 1 em 1 e y varia de acordo com m</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> Com m &lt; 1, a reta é mais “horizontal”: x avança de 1 em 1 e y avança de m.</p>
+          <p data-bad><strong>Quase.</strong> Com m &lt; 1, x varia de 1 em 1 e y de m. A alternativa com y de 1 em 1 e x de 1/m vale para m &gt; 1.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="a">
+        <p class="quiz-prompt">9. No algoritmo de Bresenham para retas, se o parâmetro de decisão d é negativo:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">o próximo pixel é (x+1, y) e d recebe d + 2dy</button>
+          <button class="quiz-option" data-option="b">o próximo pixel é (x+1, y+1) e d recebe d + 2(dy − dx)</button>
+          <button class="quiz-option" data-option="c">o próximo pixel é (x, y+1) e d recebe d + 2dx</button>
+          <button class="quiz-option" data-option="d">o algoritmo encerra o traçado</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> d negativo significa que a reta está mais perto do pixel de baixo: (x+1, y), e d += 2dy. Se d for não negativo, sobe para (x+1, y+1).</p>
+          <p data-bad><strong>Quase.</strong> Com d &lt; 0, o próximo pixel é (x+1, y) e d += 2dy. A opção com y+1 é o caso d ≥ 0.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="c">
+        <p class="quiz-prompt">10. Coordenadas homogêneas são usadas principalmente para:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">armazenar as cores de uma imagem</button>
+          <button class="quiz-option" data-option="b">calcular a memória de tela</button>
+          <button class="quiz-option" data-option="c">representar translação como matriz e concatenar transformações</button>
+          <button class="quiz-option" data-option="d">detectar bordas com derivadas</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> O “1” extra permite que a translação vire multiplicação de matriz e que várias transformações sejam concatenadas.</p>
+          <p data-bad><strong>Quase.</strong> Homogêneas servem para representar translação como matriz e concatenar transformações. Cores, memória e bordas são outros conceitos.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="b">
+        <p class="quiz-prompt">11. A translação Tx = 3, Ty = −2 aplicada ao ponto (3, 1) resulta em:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">(0, 3)</button>
+          <button class="quiz-option" data-option="b">(6, −1)</button>
+          <button class="quiz-option" data-option="c">(6, 3)</button>
+          <button class="quiz-option" data-option="d">(3, −1)</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> Basta somar: x' = 3 + 3 = 6; y' = 1 − 2 = −1.</p>
+          <p data-bad><strong>Quase.</strong> Translação soma: (3+3, 1−2) = (6, −1). Não confunda com escala ou rotação.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="d">
+        <p class="quiz-prompt">12. O ponto P(1, 2, 5), girado 45° em torno do eixo y pela convenção do material (sen = cos = 0,7), resulta em:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">(4,2; 2,0; 2,8)</button>
+          <button class="quiz-option" data-option="b">(−2,8; 4,2; 2,0)</button>
+          <button class="quiz-option" data-option="c">(5,0; 2,0; 1,0)</button>
+          <button class="quiz-option" data-option="d">(−2,8; 2,0; 4,2)</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> Na convenção do material: x' = x cos − z sen = 0,7 − 3,5 = −2,8; y' = 2; z' = x sen + z cos = 0,7 + 3,5 = 4,2.</p>
+          <p data-bad><strong>Quase.</strong> Use x' = x cos − z sen e z' = x sen + z cos: (−2,8; 2,0; 4,2). A opção (4,2; 2,0; 2,8) usa o sinal trocado.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="a">
+        <p class="quiz-prompt">13. Na projeção perspectiva, os objetos mais próximos do observador:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">parecem maiores</button>
+          <button class="quiz-option" data-option="b">parecem menores</button>
+          <button class="quiz-option" data-option="c">mantêm o mesmo tamanho</button>
+          <button class="quiz-option" data-option="d">desaparecem da cena</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> A perspectiva cria a ilusão de profundidade: quanto mais perto, maior; quanto mais longe, menor.</p>
+          <p data-bad><strong>Quase.</strong> Na perspectiva, objetos próximos parecem maiores. Isso é o que dá a sensação de profundidade.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="d">
+        <p class="quiz-prompt">14. A quantização de uma imagem digital define:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">o número de pixels da imagem</button>
+          <button class="quiz-option" data-option="b">a taxa de refrescamento do monitor</button>
+          <button class="quiz-option" data-option="c">o tipo de projeção utilizada</button>
+          <button class="quiz-option" data-option="d">o número de níveis de cinza ou cor por pixel</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> Amostragem discretiza o espaço (número de pixels); quantização discretiza a amplitude (níveis de cinza/cor).</p>
+          <p data-bad><strong>Quase.</strong> Quantização = níveis de cinza/cor. O número de pixels é a amostragem; refresh e projeção são outros assuntos.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="a">
+        <p class="quiz-prompt">15. Em uma imagem em tons de cinza com 8 bits, o negativo do pixel 200 é:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">55</button>
+          <button class="quiz-option" data-option="b">100</button>
+          <button class="quiz-option" data-option="c">200</button>
+          <button class="quiz-option" data-option="d">255</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> O negativo é 255 − 200 = 55. Em valores normalizados, seria 1 − r.</p>
+          <p data-bad><strong>Quase.</strong> Negativo = 255 − 200 = 55. 200 é o valor original; 255 é o branco.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="c">
+        <p class="quiz-prompt">16. Para remover ruído sal e pimenta preservando bordas, o filtro mais indicado é:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">média</button>
+          <button class="quiz-option" data-option="b">passa-alta</button>
+          <button class="quiz-option" data-option="c">mediana</button>
+          <button class="quiz-option" data-option="d">laplaciano</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> A mediana ordena a vizinhança e ignora valores extremos, removendo impulsos sem borrar tanto as bordas.</p>
+          <p data-bad><strong>Quase.</strong> É a mediana. A média borra bordas; passa-alta e laplaciano realçam bordas e ruído.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="b">
+        <p class="quiz-prompt">17. Um histograma deslocado para a direita indica uma imagem:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">predominantemente escura</button>
+          <button class="quiz-option" data-option="b">predominantemente clara</button>
+          <button class="quiz-option" data-option="c">com baixo contraste</button>
+          <button class="quiz-option" data-option="d">binária</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> Níveis altos de cinza ficam à direita. Se o histograma se concentra lá, a imagem é clara.</p>
+          <p data-bad><strong>Quase.</strong> Deslocado para a direita = imagem clara; para a esquerda = escura. Contraste é a largura do histograma, não o deslocamento.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="d">
+        <p class="quiz-prompt">18. O operador de Sobel se diferencia do de Prewitt principalmente por:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">usar uma máscara 2 × 2</button>
+          <button class="quiz-option" data-option="b">ser um filtro de média</button>
+          <button class="quiz-option" data-option="c">binarizar a imagem antes da detecção</button>
+          <button class="quiz-option" data-option="d">dar mais peso ao pixel central</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> A máscara de Sobel usa pesos 1, 2, 1, dando mais peso ao centro; Prewitt usa pesos iguais.</p>
+          <p data-bad><strong>Quase.</strong> Sobel dá mais peso ao centro (1, 2, 1); Prewitt não. Máscara 2 × 2 é Roberts; Sobel e Prewitt são 3 × 3.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="a">
+        <p class="quiz-prompt">19. A limiarização adaptativa é mais indicada quando:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">a iluminação não é uniforme</button>
+          <button class="quiz-option" data-option="b">a imagem já é binária</button>
+          <button class="quiz-option" data-option="c">o histograma é unimodal</button>
+          <button class="quiz-option" data-option="d">não existe ruído na imagem</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> A adaptativa analisa sub-regiões e escolhe limiares locais, o que lida melhor com iluminação irregular.</p>
+          <p data-bad><strong>Quase.</strong> Adaptativa é para iluminação não uniforme. Ela analisa partes da imagem em vez de usar um único limiar global.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="c">
+        <p class="quiz-prompt">20. Em VRML, para definir um objeto e depois reaproveitá-lo, usam-se, respectivamente:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">USE para definir e DEF para reaproveitar</button>
+          <button class="quiz-option" data-option="b">GROUP para definir e TRANSFORM para reaproveitar</button>
+          <button class="quiz-option" data-option="c">DEF para definir e USE para reaproveitar</button>
+          <button class="quiz-option" data-option="d">SHAPE para definir e BOX para reaproveitar</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> DEF nomeia o objeto; USE o replica em outro lugar, normalmente dentro de um Transform.</p>
+          <p data-bad><strong>Quase.</strong> É DEF para definir e USE para reaproveitar. GROUP agrupa; SHAPE cria a forma; BOX é uma primitiva.</p>
+        </div>
+      </div>
+
+      <button class="quiz-reset" data-quiz-reset>Refazer o simulado</button>
+    </div>
+
+    <h2>Como interpretar o placar</h2>
+    <table>
+      <thead><tr><th>Acertos</th><th>Leitura</th><th>Próximo passo</th></tr></thead>
+      <tbody>
+        <tr><td><strong>18–20</strong></td><td>Você está muito perto do 9–10.</td><td>Releia as pegadinhas e as fórmulas; mantenha o ritmo.</td></tr>
+        <tr><td><strong>14–17</strong></td><td>Base boa, com lacunas pontuais.</td><td>Corrija só as erradas e revise o bloco correspondente no cheat sheet.</td></tr>
+        <tr><td><strong>10–13</strong></td><td>Você reconhece o vocabulário, mas ainda confunde conceitos.</td><td>Volte aos blocos 2.3–2.12 da Aula 1 e refaça o quiz diagnóstico.</td></tr>
+        <tr><td><strong>0–9</strong></td><td>Ainda falta base.</td><td>Não tente decorar tudo: foque nos blocos de maior prioridade e nas questões que mais aparecem.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout amber">
+      <span class="callout-label">Atenção</span>
+      <p>Este simulado é uma estimativa feita a partir das atividades finais das 17 aulas. Ele não é a prova real e não garante o conteúdo exato. Se o professor indicou tópicos específicos, esses têm prioridade.</p>
+    </div>
+
+    <div class="callout teal">
+      <span class="callout-label">Depois do simulado</span>
+      <p>Volte à <a href="0001-mapa-da-prova.html">Aula 1</a>, releia os blocos das questões erradas e abra o <a href="../reference/cheat-sheet.html">cheat sheet</a> na seção correspondente. Se quiser, me diga quais questões errou e eu explico cada uma passo a passo.</p>
+    </div>
+
+  </main>
+</body>
+</html>

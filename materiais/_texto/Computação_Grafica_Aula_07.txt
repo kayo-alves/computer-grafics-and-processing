@@ -1,0 +1,399 @@
+
+
+===== PÁGINA 1 =====
+
+Modelo de representação
+APRESENTAR OS MODELOS DE REPRESENTAÇÃO UTILIZADOS EM COMPUTAÇÃO GRÁFICA, BEM COMO AS
+PRINCIPAIS TRANSFORMAÇÕES GEOMÉTRICAS APLICADAS A FIGURAS 2D E 3D.
+AUTOR(A): PROF. DANIEL TREVISAN BRAVO
+Introdução
+Em computação gráfica (CG), a representação dos componentes do espaço físico é feita a partir dos modelos de representação
+matemática. Esses modelos são obtidos empregando-se equações da geometria analítica. A geometria analítica é uma área da
+matemática que se ocupa em estudar as propriedades do espaço físico. Ela faz a caracterização dos pontos do espaço
+utilizando sistemas de representação de coordenadas. A partir da representação é possível perceber as relações existentes
+entre os componentes geométricos (ponto, reta e plano) capazes de caracterizar elementos do espaço físico. A figura a seguir
+mostra a relação que existe entre o espaço físico, a geometria analítica e o modelo de representação.
+ 
+Legenda: RELAçãO ENTRE O ESPAçO FíSICO, A GEOMETRIA ANALíTICA E O MODELO DE REPRESENTAçãO
+Sistema de representação de coordenadas
+ 
+Os sistemas de representação de coordenadas, ou simplesmente sistema de coordenadas, são utilizados para se obter a correta
+informação de um determinado problema. Por meio de um sistema de coordenadas pode-se calcular posições, velocidade e
+outras grandezas associadas aos objetos do mundo físico. Na geometria analítica existem diversos sistemas de representação
+de coordenadas, quais sejam:
+ 
+Sistema de coordenadas retangulares: representado no plano pelos eixos ortogonais Ox, e Oy e no espaÃ§o 3D pelos
+eixos Ox, Oy, Oz, todos ortogonais entre si. No plano, as coordenadas são representadas pelos pares ordenados (x,y). No
+espaço 3D, as coordenadas são representadas pelos ternos do tipo (x, y, z).
+ 
+Sistema de coordenadas polares: representados pelos pares (r, q) em que r é distância da origem até um ponto determinado
+e q é a direção de r.
+
+===== PÁGINA 2 =====
+
+ 
+Sistema de coordenadas cilíndricas: representado pelo terno (x, y, z). r e q têm as mesmas definições dadas no item
+anterior. Z é a altura de um ponto do sistema de coordenadas em relação ao plano xOy.
+ 
+Sistema de coordenadas esféricas: descrito matematicamente pelo terno (q, f, r). R é a distÃ¢ncia de um ponto até a origem
+do sistema de coordenadas, q e f são respectivamente a direção horizontal e vertical de r.
+ 
+Sistema cartesiano (retangular) de coordenadas
+ 
+A figura a seguir mostra um sistema de cartesiano de coordenadas. O sistema da esquerda é o plano cartesiano e o da direita é
+mais conhecido como R .
+ 
+Sistema de coordenadas polares ou circulares.
+ 
+A figura abaixo mostra o plano circular ou polar. A partir do diagrama da figura, tem-se as relações que se seguem.
+3
+
+===== PÁGINA 3 =====
+
+ 
+Sistema de coordenadas cilíndricas
+ 
+A figura abaixo mostra o sistema cilíndrico de coordenadas, também conhecido como R  = R  x R.
+ 
+Sistema de coordenadas esféricas
+ 
+A figura abaixo mostra um sistema de coordenadas esféricas.
+3 2
+
+===== PÁGINA 4 =====
+
+ 
+Transformações Geométricas 2D e 3D
+ 
+Conforme já foi dito anteriormente, os modelos de representação matemática são concebidos a partir de equações da
+geometria analítica. Dentre estes modelos, podemos citar as transformações geométricas no espaçoo bidimensional (2D) e
+tridimensional (3D).
+As transformações geométricas permitem que sejam feitas alterações uniformes de uma figura definida em um sistema de
+coordenadas, agindo sobre o conjunto de coordenadas dos pontos que compõem a figura. Elas facilitam a geração de imagens,
+porque os objetos gráficos podem ser gerados em sua forma mais simples e, depois, alterados para a imagem final que se
+deseja. As transformações geométricas mais utilizadas em Computação Gráfica são: translação, rotação, escala e
+espelhamento. Na Figura a seguir é mostrada a aplicação de uma transformação geométrica (TG) em um triângulo.
+ 
+Legenda: APLICAçãO DE TRANSFORMAçãO GEOMéTRICA EM UM TRIâNGULO
+
+===== PÁGINA 5 =====
+
+Todas as transformações geométricas podem ser representadas na forma de equações. O problema é que manipulações de
+objetos gráficos normalmente envolvem muitas operações de aritmética simples. As matrizes são muito usadas nessas
+manipulações, pois são mais fáceis de usar e entender do que as equações algébricas. Outra vantagem da utilização na forma
+matricial é que várias transformações podem ser combinadas, resultando em uma única matriz denominada matriz de
+transformação. Para que sejam feitas as combinações é necessário entender o conceito de coordenadas homogêneas.
+ 
+Coordenadas Homogêneas
+Com o objetivo de otimizar a aplicação das transformações geométricas, podemos usar um sistema de coordenadas
+denominado coordenadas homogêneas. Quando tratamos de representar um ponto no espaço 3D, no sistema cartesiano,
+fazemos uso das coordenadas (x, y, z) que posicionam o ponto no espaço em relação ao centro de coordenadas. O sistema de
+coordenadas homogêneas utiliza quatro valores para expressar um ponto P, que será descrito por (x', y', z', M). A
+transformação do sistema homogêneo para o cartesiano se dá pela seguinte relação: (x, y, z) = (x'/M, y'/M, z'/M). Dizemos que
+dois conjuntos de coordenadas homogêneas, (x, y, z, M) e (x', y', z', M), representam o mesmo ponto se, e somente se, um é
+múltiplo do outro. Assim, (2, 3, 4, 6) e (4, 6, 8, 12) são o mesmo ponto com diferentes representações.
+O uso de coordenadas homogêneas é importante para permitir a representação de reais por inteiros como, por exemplo, (1, 2,
+1, 1000) evita o uso de casas decimais e vírgulas.
+Quando M=1, a transformação entre os espaços é direta de modo que, (x, y, 1), no sistema homogêneo, tem os mesmos
+valores no espaço cartesiano 2D: (x, y). Assim, para as transformações geométricas apresentadas a seguir, iremos utilizar as
+coordenadas dos pontos 2D como (x, y, 1) e dos pontos 3D como (x, y, z, 1).
+ 
+Translação
+Consiste na movimentação da figura pelo deslocamento de suas coordenadas. Transladamos um objeto transladando todos os
+seus pontos. Assim, para figuras bidimensionais (2D), cada ponto em (x,y) pode ser movido por Tx unidades em relação ao
+eixo x e por Ty unidades em relação ao eixo y. Portanto, a nova posição do ponto (x,y) passa a ser o ponto (x', y'), que pode
+ser escrito como:  
+Na forma matricial, utilizando o conceito de coordenadas homogêneas, o ponto (x', y') é obtido como:
+Para as figuras tridimensionais (3D), cada ponto (x,y,z) pode ser movido por Tx, Ty e Tz unidades. Dessa forma, cada
+ponto (x',y',z') pode ser descrito como:
+
+===== PÁGINA 6 =====
+
+Na forma matricial, utilizando o conceito de coordenadas homogêneas, o ponto (x', y',z') é obtido como:
+Exemplo - Translação
+Para exemplificar a aplicação da translação, vamos transladar o triângulo, representado pela Figura abaixo, em 3 unidades
+em x (Tx = 3) e -2 unidades em y (Ty = -2).
+                                  
+Para P1 = (3,1), temos:
+
+===== PÁGINA 7 =====
+
+Logo, igualando as matrizes:
+Portanto, P1' = (6 , -1).
+ 
+Para P2 = (5,1), temos:
+Logo, igualando as matrizes:
+Portanto, P2' = (8 , -1).
+ 
+Para P3 = (3,4), temos:
+Logo, igualando as matrizes:
+
+
+===== PÁGINA 8 =====
+
+Portanto, P3' = (6 , 2).
+ 
+ 
+Rotação
+Dá-se o nome de rotação ao ato de girar uma figura de um ângulo, num sistema de referência. A partir de um ângulo , as
+coordenadas têm o posicionamento alterado por meio de um deslocamento angular , que pode ser no sentido anti-horário ou
+horário.
+Em termos práticos, pode-se considerar que, para cada ponto (x,y) de uma figura 2D, existe um ponto rotacionado (x',y'), no
+sentido anti-horário, dado por:
+ 
+No sentido horário, o ponto (x',y') é dado por:
+ Na forma matricial, utilizando o conceito de coordenadas homogêneas, o ponto (x', y'), no sentido anti-horário, é obtido
+como:
+No sentido horário, o ponto (x', y') é obtido como:
+A rotação das figuras tridimensionais (3D) permite que vejamos a figura de diferentes posições e ângulos. Tal rotação é mais
+simples de ser realizada individualmente sobre cada um dos três eixos. Em 3D, ao invés de uma matriz de rotação, teremos
+três possíveis matrizes de rotação, uma para cada eixo x, y e z (Figura abaixo). A forma da matriz de rotação é dependente do
+eixo sobre o qual se efetua a rotação.
+
+===== PÁGINA 9 =====
+
+Legenda: ROTAçãO EM TORNO DOS 3 EIXOS (X, Y E Z)
+Abaixo, seguem as equações e matrizes de rotação 3D em relação aos 3 eixos (x, y e z):
+Em termos práticos, pode-se considerar que, para cada ponto (x,y,z) de uma figura 3D, existe um ponto rotacionado (x',y',z'):
+Rotação em relação ao eixo x:
+Na forma matricial, utilizando o conceito de coordenadas homogêneas, o ponto (x',y',z') é obtido como:
+Rotação em relação ao eixo y:
+Na forma matricial, utilizando o conceito de coordenadas homogêneas, o ponto (x',y',z') é obtido como:
+Rotação em relação ao eixo z:
+
+===== PÁGINA 10 =====
+
+Na forma matricial, utilizando o conceito de coordenadas homogêneas, o ponto (x',y',z') é obtido como:
+Exemplo - Rotação
+Para exemplificar a aplicação da rotação no sentido anti-horário, vamos rotacionar o triângulo em 90 , representado pela
+Figura abaixo.
+                                  
+Para P1 = (3,1), temos:
+o
+
+===== PÁGINA 11 =====
+
+Logo, igualando as matrizes:
+Portanto, P1' = (-1 , 3).
+ 
+Para P2 = (5,1), temos:
+Logo, igualando as matrizes:
+Portanto, P2' = (-1 , 5).
+ 
+Para P3 = (3,4), temos:
+Logo, igualando as matrizes:
+
+
+===== PÁGINA 12 =====
+
+Portanto, P3' = (-4 , 3).
+ 
+Escala
+Consiste na ampliação ou redução da figura por fatores de escala. Quando o fator de escala é menor do que um, haverá uma
+redução da figura e, quando o fator é maior do que um, haverá uma ampliação. Assim, para figuras bidimensionais (2D), cada
+ponto em (x,y) pode ser escalado por Sx unidades em relação ao eixo x e por Sy unidades em relação ao eixo y. Portanto, a
+nova posição do ponto (x,y) passa a ser o ponto (x', y'), que pode ser escrito como:  
+Na forma matricial, utilizando o conceito de coordenadas homogêneas, o ponto (x', y') é obtido como:
+Para as figuras tridimensionais (3D), cada ponto (x,y,z) pode ser escalado por Sx, Sy e Sz unidades. Dessa forma, cada
+ponto (x',y',z') pode ser descrito como:
+Na forma matricial, utilizando o conceito de coordenadas homogêneas, o ponto (x', y',z') é obtido como:
+Exemplo - Escala
+Para exemplificar a aplicação da translação, vamos escalar o triângulo, representado pela Figura abaixo, em 2 unidades
+em x (Sx = 2) e 2 unidades em y (Sy = 2).
+
+===== PÁGINA 13 =====
+
+                                  
+Para P1 = (3,1), temos:
+Logo, igualando as matrizes:
+Portanto, P1' = (6 , 2).
+ 
+
+===== PÁGINA 14 =====
+
+Para P2 = (5,1), temos:
+Logo, igualando as matrizes:
+Portanto, P2' = (10 , 2).
+ 
+Para P3 = (3,4), temos:
+Logo, igualando as matrizes:
+Portanto, P3' = (6 , 8).
+ 
+Espelhamento
+A transformação de reflexão em torno de um eixo, ou espelhamento, aplicada a um objeto, produz um novo objeto que é
+como se o objeto anterior fosse visto reproduzido por um espelho, posicionado no eixo em torno do qual se faz o
+espelhamento. No caso da reflexão 2D, o espelho pode ser considerado sobre o eixo vertical ou horizontal. 
+Espelhamento em torno do eixo x:
+A nova posição do ponto (x,y) passa a ser o ponto (x', y'), que pode ser escrito como:  
+
+===== PÁGINA 15 =====
+
+Na forma matricial, utilizando o conceito de coordenadas homogêneas, o ponto (x',y') é obtido como:
+Espelhamento em torno do eixo y:
+A nova posição do ponto (x,y) passa a ser o ponto (x', y'), que pode ser escrito como:
+ 
+Na forma matricial, utilizando o conceito de coordenadas homogêneas, o ponto (x',y') é obtido como:
+ 
+
+===== PÁGINA 16 =====
+
+DICAS SOBRE A REFLEXãO 2D
+A reflexão 2D horizontal (em x) consiste em aplicar a transformação de escala de -1 em y.
+A reflexão 2D vertical (em y) consiste em aplicar a transformação de escala de -1 em x.
+No caso das figuras em 3D, a reflexão pode ser em torno de qualquer um dos três planos (Figura a seguir).
+Legenda: ESPELHAMENTO 3D EM TORNO DOS PLANOS
+Na reflexão 3D em torno do plano zx, as coordenadas y devem ser invertidas por meio das seguintes equações:
+Na forma matricial, utilizando o conceito de coordenadas homogêneas, o ponto (x', y',z') é obtido como:
+Na reflexão 3D em torno do plano yz, as coordenadas x devem ser invertidas por meio das seguintes equações:
+
+===== PÁGINA 17 =====
+
+Na forma matricial, utilizando o conceito de coordenadas homogêneas, o ponto (x', y',z') é obtido como:
+Na reflexão 3D em torno do plano xy, as coordenadas z devem ser invertidas por meio das seguintes equações:
+Na forma matricial, utilizando o conceito de coordenadas homogêneas, o ponto (x', y',z') é obtido como:
+Exemplo - Espelhamento
+Para exemplificar a aplicação do espelhamento, vamos espelhar o triângulo em torno do eixo x, representado pela Figura
+abaixo.
+
+===== PÁGINA 18 =====
+
+                                  
+Para P1 = (3,1), temos:
+Logo, igualando as matrizes:
+Portanto, P1' = (3 , -1).
+ 
+Para P2 = (5,1), temos:
+
+===== PÁGINA 19 =====
+
+Logo, igualando as matrizes:
+Portanto, P2' = (5 , -1).
+ 
+Para P3 = (3,4), temos:
+Logo, igualando as matrizes:
+Portanto, P3' = (3 , -4).
+ 
+Concatenação de transformações geométricas
+O processo de combinar duas ou mais matrizes de transformações geométricas é chamado de concatenação e é executado
+multiplicando as matrizes antes de aplicá-las aos pontos. Dessa forma, as transformações podem ser agrupadas em uma
+matriz de transformação única.
+Esse processo é especialmente produtivo quando se deseja aplicar muitas operações seguidas como escala e rotações em um
+conjunto de pontos. Deve-se, no entanto, ter em mente que a ordem de aplicação das transformações afeta o produto final,
+pois a multiplicação de matrizes não é necessariamente comutativa.
+Abaixo, segue o exemplo da concatenação das seguintes transformações geométricas aplicadas a um ponto (x,y):
+1. Translação de 2 unidades em x e -3 unidades em y.
+
+===== PÁGINA 20 =====
+
+2. Rotação de 90  no sentido anti-horário.
+3. Escala de 2 unidades em x e 3 unidades em y.
+A multiplicação das três matrizes (translação, rotação e escala) resulta na seguinte representação matricial:
+Em seguida, a concatenação dessas transformações será aplicada à Figura abaixo.
+                      
+o
+
+===== PÁGINA 21 =====
+
+Para P1 = (3,1), temos:
+Logo, igualando as matrizes:
+Portanto, P1' = (4 , 15).
+ 
+Para P2 = (5,1), temos:
+
+
+===== PÁGINA 22 =====
+
+Logo, igualando as matrizes:
+Portanto, P2' = (4 , 21).
+ 
+Para P3 = (3,4), temos:
+Logo, igualando as matrizes:
+Portanto, P3' = (-2 , 15).
+ 
+Transformações geométricas em relação a um ponto arbitrário
+Para aplicar uma transformação geométrica (rotação ou escala) em uma figura em torno de um ponto arbitrário, é necessário
+realizar uma combinação da transformação desejada (rotação ou escala) com a translação, seguindo os 3 passos abaixo:
+1. Aplicar uma translação do ponto de referência para a origem. Nesse caso, considerando o ponto de referência como (xr,yr), na
+translação o valor de Tx será -xr e o valor de Ty será -yr.
+2. Aplicar a transformação desejada (rotação ou escala).
+3. Aplicar uma translação inversa à do passo 1 para voltar o ponto de referência para a posição original. Nesse caso,
+considerando o ponto de referência como (xr,yr), na translação, o valor de Tx será xr e o valor de Ty será yr.
+Na Figura abaixo é mostrada a rotação de uma figura em relação a um ponto arbitrário P  utilizando os 3 passos citados
+acima.
+1
+
+===== PÁGINA 23 =====
+
+Legenda: PASSOS PARA AS TGS EM RELAçãO A UM PONTO ARBITRáRIO
+Utilizando o conceito de concatenação das 3 matrizes, sendo uma para cada passo, é possível gerar a matriz genérica para a
+aplicação da escala em relação a um ponto arbitrário. Assim, a matriz genérica é dada por:
+, onde Tx = xr e Ty = yr.
+ 
+A mesma ideia é utilizada para gerar a matriz genérica para a aplicação da rotação em relação a um ponto arbitrário, a qual é
+dada por:
+, onde Tx = xr e Ty = yr.
+ 
+Para exemplificar a aplicação da transformação em relação a um ponto, vamos rotacionar em 90  o triângulo, em relação ao
+ponto P1 (3,1), representado pela Figura abaixo.
+o
+
+===== PÁGINA 24 =====
+
+                            
+Nesse caso, vamos utilizar a matriz genérica da rotação, considerando Tx = 3 e Ty = 1.
+ 
+Para P1 = (3,1), temos:
+Logo, igualando as matrizes:
+
+
+===== PÁGINA 25 =====
+
+Portanto, P1' = (3 , 1).
+ 
+Para P2 = (5,1), temos:
+Logo, igualando as matrizes:
+Portanto, P2' = (3 , 3).
+ 
+Para P3 = (3,4), temos:
+Logo, igualando as matrizes:
+Portanto, P3' = (0 , 1).
+
+===== PÁGINA 26 =====
+
+DICA SOBRE TRANSFORMAÇÕES EM RELAÇÃO A
+UM PONTO ARBITRÁRIO
+Para qualquer transformação que seja aplicada a um ponto arbitrário P = (xr, yr), as coordenadas xr e yr NÃO
+sofrerão alterações.
+Exercícios sobre Transformações Geométricas
+ 
+1. Dada a Figura abaixo e utilizando o conceito de coordenadas homogêneas, aplique a transformação de rotação de 90º no
+sentido horário (cos 90º= 0 e sen 90º=1).
+ 
+2. Dada a Figura e utilizando o conceito de concatenação de transformações geométricas, aplique as seguintes
+transformações na ordem especificada abaixo:
+
+
+===== PÁGINA 27 =====
+
+1 .) a translação de 2 unidades em x e -1 unidade em y.
+2 .) o espelhamento em torno do eixo x.
+ 
+3. Considerando a mesma Figura do exercício 2 e utilizando o conceito de transformações geométricas em relação a um
+ponto arbitrário, aplique a transformação de rotação de 45 , no sentido anti-horário, em relação ao ponto definido
+pelas coordenadas (9,2).
+ATIVIDADE FINAL
+Considerando o ponto P(1, 2, 5) como um dos vértices de um objeto 3D, qual será o
+valor das coordenadas do novo ponto P' após a aplicação da transformação de
+rotação de 45 graus em torno do eixo y?
+DICA: sen 45  = cos 45  = 0.70.
+A. P' = (2.0, 4.2,1.0).
+B. P' = (-2.8, 4.2, 2.0).
+C. P' = (-2.8, 2.0, 4.2).
+D. P' = (5.0, 2.0, 1.0).
+REFERÊNCIA
+AZEVEDO, Eduardo; CONCI, Aura. Computação Gráfica: teoria e prática. Rio de Janeiro: Ed. Campus, 2003.
+HETEM JR.; Annibal. Computação Gráfica (Fundamentos de Informática). Rio de Janeiro: LTC, 2006.
+o
+o
+o
+o o

@@ -1,0 +1,280 @@
+
+
+===== PÁGINA 1 =====
+
+Algoritmos fundamentais
+APRESENTAR OS ALGORITMOS FUNDAMENTAIS PARA O TRAÇADO DE PRIMITIVAS GRÁFICAS (RETAS E
+CIRCUNFERÊNCIAS).
+AUTOR(A): PROF. DANIEL TREVISAN BRAVO
+Introdução
+Atualmente, gráficos são definidos por meio de primitivas gráficas como: pontos, retas, círculos, textos, etc. 
+Chamamos de primitivas gráficas os comandos e funções que manipulam e alteram os elementos gráficos de uma imagem.
+Também, entram na definição de primitivas, os elementos básicos de gráficos a partir dos quais são construídos outros mais
+complexos.
+A seguir, serão apresentados algoritmos para o traçado de retas e circunferências.
+Algoritmos para traçado de retas
+Pode parecer simples traçar uma reta no vídeo, mas, no entanto, esse tipo de rotina não é tão simples quanto parece. Ao tentarmos
+desenhar uma reta no vídeo, devemos nos lembrar de que essa reta não poderá ser desenhada da mesma forma que a desenhamos
+em uma folha de papel, ou seja, nem sempre terá uma forma de reta perfeita. Ela será desenhada pelos pixels que puderem ser
+acessados no dispositivo de visualização utilizado, por meio de uma aproximação a ser obtida com a utilização da grade formada
+pelos pixels (Figura a seguir).
+
+===== PÁGINA 2 =====
+
+Legenda: REPRESENTAçãO DO TRAçADO DE UMA RETA PIXEL A PIXEL
+Sendo a tela gráfica uma matriz de pontos, é impossível traçar uma linha direta de um ponto a outro. Sendo assim, alguns pontos
+da tela deverão ser selecionados para representar a reta que se deseja desenhar, sendo esta seleção feita por meio dos algoritmos.
+Os algoritmos para traçado de retas são fundamentados na equação da reta. Do ponto de vista matemático, uma reta no plano pode
+ser descrita como:
+Essa expressão pode ser interpretada da seguinte maneira: para qualquer valor de x, existe um valor de y, dado por mx + b. O
+parâmetro m tem uma interpretação especial, sendo chamado de coeficiente angular, pois está relacionado ao ângulo que a reta faz
+com o eixo x. A reta faz um ângulo entre 0  e 45  com o eixo x quando m <= 1. Já, quando m > 1, o ângulo encontra-se entre
+45  e 90 . O coeficiente linear b dá o valor do eixo y cruzado pela reta.
+Dessa forma, dados dois pontos P1 = (x , y ) e P2 = (x , y ), pode-se obter m e b da seguinte forma:
+Devido ao fato de o monitor ser o dispositivo gráfico mais utilizado, antes de apresentarmos um algoritmo para o traçado da reta,
+é necessário fazer uma conversão para acender um pixel na tela. Os valores de x de cada ponto (x,y) no monitor são ordenados
+naturalmente, tal qual acontece no sistema cartesiano. Porém, os valores de y no monitor são ordenados de cima para baixo, o que
+o o
+o o
+0 0 1 1
+
+===== PÁGINA 3 =====
+
+não acontece no sistema cartesiano (baixo para cima). Assim, considerando o total de linhas do monitor, denominado por ymax,
+cada valor de y, calculado pelo algoritmo, deve ser convertido para ymax-y. Dessa forma, cada pixel deverá ser aceso em (x,
+ymax-y).
+A partir da equação da reta, podemos deduzir um algoritmo simples para o traçado, calculando os valores de m e b previamente.
+Assim, variando o valor de x, é possível calcular o valor correspondente de y. Abaixo, é mostrado o algoritmo em português
+estruturado, sendo os valores de entrada definidos pelos dois pontos P1 = (x , y ) e P2 = (x , y ). A rotina acender_pixel utilizada
+no algoritmo acende um pixel na posição (x,y) da tela do monitor.
+1. Algoritmo Tracado_Reta_Simples
+2. var m, b, y: real
+3.       dx, dy, x: inteiro
+4. Inicio
+5.       dx<- x1 - x0
+6.       dy<- y1 - y0
+7.       m<- dy/dx
+8.       b<- y0 - m*x0
+9.       para x de x0 ate x1 passo 1 faça
+10.          y<- m*x + b
+11.          acender_pixel (x, arredonda(ymax - y))
+12.       fim para
+13. Fim
+Computacionalmente, o algoritmo apresentado não é o ideal, devido a multiplicação e ao arredondamento em cada iteração do
+laço.
+Para eliminar o produto dentro da estrutura de repetição, foi idealizado o algoritmo DDA, o qual será apresentado a seguir.
+ 
+Algoritmo DDA (Digital Differential Analyser)
+Esse algoritmo baseia-se na aplicação direta da equação da reta e dos dois valores utilizados para o cálculo do coeficiente angular
+m, dx e dy.
+A partir da análise do ângulo da reta pelo valor de m (Figura a seguir), é possível afirmar que, quando m é igual a 1, a reta terá
+45 . Nesse caso, dx é igual a dy.
+0 0 1 1
+o
+
+===== PÁGINA 4 =====
+
+Legenda: LOCALIZAçãO DA RETA BASEADA NO COEFICIENTE ANGULAR M
+Quando m for menor do que 1 (reta com inclinação entre 0  e 45 ), podemos dizer que os valores de x irão variar de 1 em 1. Já, os
+valores de y serão calculados em função do valor de m, tal qual é demonstrado a seguir.
+Considerando a equação da reta 
+ . Então, para o próximo valor de y (
+ ), temos que
+Como 
+ , então 
+Quando m for maior do que 1 (reta com inclinação entre 45  e 90 ), podemos dizer que os valores de y irão variar de 1 em 1. Já,
+os valores de x serão calculados em função do valor do inverso m (1/m), tal qual é demonstrado a seguir.
+Considerando a equação da reta, isolando-se o valor de x, temos que 
+ .Então, para o próximo
+valor de x (
+ ), temos que
+Como 
+ , então 
+o o
+o o
+
+===== PÁGINA 5 =====
+
+
+
+===== PÁGINA 6 =====
+
+CONCLUSõES PARA A IDEALIZAçãO DO ALGORITMO
+DDA
+Quando m = 1, os valores de x e y terão uma relação de 1 para 1.
+Quando m < 1, x varia de 1 em 1 e y de acordo com o incremento de m.
+Quando m > 1, y varia de 1 em 1 e x de acordo com o incremento do inverso de m (1/m).
+Abaixo, é mostrado o algoritmo DDA em português estruturado, sendo os valores de entrada definidos pelos dois pontos P1 = (x ,
+y ) e P2 = (x , y ).
+1. Algoritmo Tracado_Retas_DDA
+2. var dx, dy, k, p: inteiro
+3.       inc_x, inc_y, x, y: real
+4. Inicio
+5.       x<- x0
+6.       y<- y0
+7.       dx<- x1 - x0
+8.       dy<- y1 - y0
+9.       se (dy < dx) entao
+10.            p<- dx
+11.       senao p<- dy
+12.       fim se
+13.       inc_x<- dx/p
+14.       inc_y<- dy/p
+15.       acender_pixel (arredonda (x), arredonda (ymax - y))
+16.  
+17.       para k  de 1 ate p passo 1 faca
+18.               x<- x + inc_x
+19.               y<- y + inc_y
+20.               acender_pixel (arredonda (x), arredonda (ymax - y))
+21.        fim para
+22. Fim
+O algoritmo DDA não é o mais utilizado, pois ainda há a necessidade do arredondamento dos valores de x e y em cada iteração do
+laço.
+Com o intuito de evitar o arredondamento dentro da estrutura de repetição, foi idealizado o algoritmo de Bresenham, o qual será
+apresentado a seguir.
+ 
+0
+0 1 1
+
+===== PÁGINA 7 =====
+
+Algoritmo de Bresenham para o traçado de retas
+Esse algoritmo baseia-se no argumento de que um segmento de reta, ao ser desenhado na tela, deve ser contínuo, ou melhor, os
+pixels que compõem um segmento de reta devem ser vizinhos. Dessa forma, para cada ponto a ser aceso, o algoritmo verifica sua
+distância entre a posição do próximo pixel e a localização da reta no monitor.
+A principal vantagem desse algoritmo é o fato de não ter a necessidade de arredondar os valores de x e y no momento em que um
+pixel for aceso na tela.
+O ponto de partida do algoritmo é a seguinte pergunta: se m < 1, e dado um ponto de um segmento de reta (x ,y ), o próximo pixel
+a ser aceso (Figura a seguir) é (x  + 1, y ) ou (x + 1, y + 1)? Para responder a esta questão, um parâmetro de decisão d é
+calculado a cada iteração. Se d for negativo, então o valor de y não será incrementado e o próximo pixel a ser aceso será o da
+posição (x  + 1, y ) . Caso contrário, será o pixel (x + 1, y + 1) a ser aceso.
+ 
+Legenda: PONTO DE PARTIDA DO ALGORITMO DE BRESENHAM
+k k
+k k k k 
+k k k k 
+
+===== PÁGINA 8 =====
+
+1. Algoritmo Tracado_Retas_Bresenham
+2. var dx, dy, d, dn, dp, x, y: inteiro
+3. Inicio
+4.       x<- x0
+5.       y<- y0
+6.       dx<- x1 - x0
+7.       dy<- y1 - y0
+8.       d<- 2*dy - dx
+9.       dn<- 2*dy
+10.       dp<- 2*(dy - dx)
+11.       acender_pixel (x, ymax - y)
+12.  
+13.       enquanto (x < x1) faca
+14.             x <- x + 1
+15.             se (d < 0) entao
+16.                  d<- d + dn
+17.             senao
+18.                  y<- y + 1
+19.                  d<- d + dp
+20.             fim se
+21.             acender_pixel (x, ymax - y)
+22.        fim enquanto       
+23. Fim
+Algoritmo para traçado de circunferências
+Assim como os algoritmos para o traçado de retas, para traçar uma circunferência no monitor, é necessário recorrer à matemática,
+mais especificamente à equação da circunferência.
+Para traçar uma circunferência basta saber o raio r e o centro definido pelo ponto (xc, yc). De posse destes valores,
+matematicamente, a equação da circunferência é definida como
+ \((x-xc)^2 + (y-yc)^2 = r^2\)
+Utilizando a equação, é possível calcular cada ponto da circunferência variando o valor de x entre xc - r e xc + r. Dessa forma,
+para cada x será calculado um valor de y de acordo com a fórmula abaixo:
+\(y = yc \pm \sqrt {r^2 - (xc - x)^2}\)
+Entretanto, essa não é a melhor maneira de se gerar uma circunferência. O maior problema dessa abordagem é o considerável
+esforço computacional a cada iteração para calcular cada ponto, pois a fórmula apresentada acima requer o cálculo de potências e
+raízes. Além disso, o espaçamento entre os pixels plotados não é uniforme. 
+Diante desse fato, a mesma ideia aplicada para o traçado da reta foi utilizada para a circunferência. Assim, foi idealizado o
+algoritmo de Bresenham para o traçado de circunferências.
+ 
+
+===== PÁGINA 9 =====
+
+Algoritmo de Bresenham para o traçado de circunferências
+Este algoritmo trabalha somente com valores inteiros no cálculo dos pontos que compõem a circunferência. Na Figura a seguir, a
+posição do primeiro pixel (x , y ) é calculada a partir do centro da circunferência (xc, yc) e do raio r. Para calcular a posição do
+próximo pixel a ser aceso, um parâmetro de decisão d é previamente calculado. Se d for negativo, então o próximo pixel a ser
+aceso será o da posição (x +1, y ). Caso contrário, o da posição (x +1, y - 1) será aceso.
+ 
+Legenda: PONTO DE PARTIDA DO ALGORITMO DE BRESENHAM PARA CIRCUNFERêNCIAS
+Uma grande vantagem do algoritmo é que ele considera a simetria da circunferência, o que reduz consideravelmente o número de
+passos para calcular cada ponto que compõem a figura. Podemos dizer que o formato da circunferência é similar em cada octante
+do plano cartesiano (Figura a seguir). Dessa forma, para cada ponto calculado pelo algoritmo, mais sete pontos serão definidos
+por simetria.
+k k
+k k k k 
+
+===== PÁGINA 10 =====
+
+Legenda: SIMETRIA DA CIRCUNFERêNCIA
+O algoritmo de Bresenham, apresentado a seguir, faz o cálculo dos pontos referentes a um octante, sendo os outros pontos obtidos
+por simetria. Para deixar mais legível e facilitar a compreensão, a função Acender_Pixels_Circunf foi implementada
+separadamente. Ela serve para acender os pixels por simetria em cada iteração do laço no algoritmo.
+A seguir, é mostrado o algoritmo de Bresenham para circunferências em português estruturado, sendo os valores de entrada
+definidos pelo ponto do centro (xc, yc) e o raio r.
+
+===== PÁGINA 11 =====
+
+1. Funcao Acender_Pixels_Circunf (xc: inteiro, yc: inteiro, x: inteiro, y: inteiro)
+2. Inicio
+3.         acender_pixel (xc + x, ymax - (yc + y))
+4.         acender_pixel (xc - x, ymax - (yc + y))
+5.         acender_pixel (xc + x, ymax - (yc - y))
+6.         acender_pixel (xc - x, ymax - (yc - y))
+7.         acender_pixel (xc + y, ymax - (yc + x))
+8.         acender_pixel (xc - y, ymax - (yc + x))
+9.         acender_pixel (xc + y, ymax - (yc - x))
+10.         acender_pixel (xc - y, ymax - (yc - x))
+11. Fim funcao
+12.  
+13. Algoritmo Tracado_Circunf_Bresenham
+14. var x, y, d: inteiro
+15. Inicio
+16.         x<- 0
+17.         y<- r
+18.         d<- 1 - r
+19.         
+20.         Acender_Pixels_Circunf (xc, yc, x, y)
+21.  
+22.         enquanto (x < y) faca
+23.              x<- x + 1
+24.              se (d < 0) entao
+25.                   d<- d + 2 * x + 1
+26.              senao
+27.                   y<- y - 1
+28.                   d<- d + 2 * (x - y) + 1
+29.              fim se
+30.              Acender_Pixels_Circunf (xc, yc, x, y)
+31.          fim enquanto
+32. Fim
+Exercícios sobre Traçado de Retas e Circunferências
+ 
+1. Faça o teste de mesa para gerar a reta formada pelos pontos (40,30) e (50,38), utilizando o algoritmo de Bresenham. Para tanto,
+preencha a tabela abaixo com os valores do parâmetro d e dos valores de x e y.
+
+===== PÁGINA 12 =====
+
+ 
+2. Faça o teste de mesa para gerar a circunferência centrada na origem (0,0) com raio 10, utilizando o algoritmo de Bresenham. Para
+tanto, preencha a tabela abaixo com os valores do parâmetro d e dos valores de x e y.
+ATIVIDADE FINAL
+Considerando o algoritmo para traçado de retas conhecido como DDA, assinale a
+alternativa que corresponda ao comportamento de x e y quando m é maior do que 1:
+A. X e Y variam sempre de 1 em 1.
+B. X varia de acordo com o valor de m e Y varia de acordo com o inverso de m.
+C. X varia de acordo com o inverso de m e Y varia de 1 em 1.
+D. X varia de 1 em 1 e Y varia de acordo com o valor de m
+
+===== PÁGINA 13 =====
+
+REFERÊNCIA
+AZEVEDO, Eduardo; CONCI, Aura. Computação Gráfica: teoria e prática. Rio de Janeiro: Ed. Campus, 2003.
+HETEM JR.; Annibal. Computação Gráfica (Fundamentos de Informática). Rio de Janeiro: LTC, 2006.
+HEARN, Donald; BAKER, Pauline. Computer Graphics: C version - 2nd edition. United States: Pearson Education, 1996. 

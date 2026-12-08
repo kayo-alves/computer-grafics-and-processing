@@ -1,0 +1,137 @@
+
+
+===== PÁGINA 1 =====
+
+Histogramas
+APRESENTAR O CONCEITO DE HISTOGRAMAS APLICADO À IMAGENS DIGITAIS. ALÉM DISSO, SERÁ
+ABORDADA A CRIAÇÃO DE HISTOGRAMAS PELO SISTEMA PROEIKON.
+AUTOR(A): PROF. DANIEL TREVISAN BRAVO
+Histograma de Imagem Digital
+Uma imagem possui uma série de informações armazenadas, e uma das mais relevantes refere-se à cor ou ao tom de seus
+pixels. Para iniciar o processo de análise de uma imagem, pode-se observá-la a partir de uma ferramenta usual em Estatística:
+o histograma.
+O histograma de uma imagem é, simplesmente, um conjunto de números indicando o percentual de pixels naquela imagem,
+que apresenta determinado nível de cinza ou cor. Esses valores são, normalmente, representados por um gráfico de barras que
+fornece, para cada nível de cinza, o número (ou o percentual) de pixels correspondentes na imagem. Na Figura abaixo, tem-se
+uma imagem em tons de cinza e o histograma correspondente.
+Legenda: IMAGEM EM TONS DE CINZA E SEU HISTOGRAMA
+Uma imagem possui um único histograma, entretanto, a recíproca não é em geral verdadeira, pois um histograma contém
+informação espacial, apenas valores de intensidade.
+O histograma de uma imagem fornece uma indicação de sua qualidade quanto ao nível de contraste e quanto a sua
+luminosidade média (ou seja, se a imagem é predominantemente clara ou escura). Na Figura abaixo, pode-se observar essa
+relação entre imagem e histograma, onde em (a) é mostrado o histograma da imagem com alto contraste, em (b) o histograma
+com baixo contraste, em (c) o histograma com alta luminosidade e em (d) o histograma com baixa luminosidade.
+
+===== PÁGINA 2 =====
+
+
+
+===== PÁGINA 3 =====
+
+Legenda: EXEMPLOS DE HISTOGRAMAS QUE INDICAM A QUALIDADE DAS IMAGENS
+O conceito de histogramas também é aplicado a imagens coloridas. Nesse caso, o histograma pode ser representado pelo
+número de tons presentes na imagem, se for usada na representação em tabela de cores, ou a imagem pode ser decomposta, e
+para componente é calculado o histograma correspondente. Um exemplo desse caso de histogramas separados para cada
+componente R, G e B é mostrado na Figura abaixo.
+Legenda: HISTOGRAMAS SEPARADOS PARA CADA COMPONENTE R, G E B
+O histograma pode ser visto como uma distribuição discreta de probabilidade, pois o número de pixels para um determinado
+nível de cinza pode ser utilizado para calcular a probabilidade de se encontrar um pixel com aquele valor de cinza na
+imagem. Dessa forma, o histograma 
+  pode ser expresso como
+onde L é o número de níveis de cinza, n é o número total de pixels, P (r ) a probabilidade do k-ésimo nível de cinza e n  o
+número de pixels cujo nível de cinza corresponde a k.
+Como exemplo, considere uma imagem de 10 x 10 pixels com 16 tons de cinza. Inicialmente, é necessário que seja feita a
+contagem de pixels para cada nível de cinza (n ). A partir da resolução da imagem é possível calcular o número total de pixels
+(n) que, nesse caso, é igual a 100. Assim, é possível construir a tabela abaixo.
+r k k
+k
+
+===== PÁGINA 4 =====
+
+A partir desses dados, é possível gerar o gráfico de barras do histograma da imagem, o qual é mostrado na Figura a seguir.
+Legenda: GRáFICO DO HISTOGRAMA
+Prática - Histograma de Imagem no sistema Proeikon
+No programa abaixo é gerado o histograma da imagem de entrada a partir da contagem dos níveis de cinza armazenada no
+vetor "vet_niveis". A imagem do histograma é um bitmap de 350 x 400 pixels. Deve ser passado como argumentos para o
+programa a imagem de entrada (.jpg) e a imagem de saída (.bmp).
+
+===== PÁGINA 5 =====
+
+1. #include <proeikon>
+2. #include <imgpv>
+3.  
+4. int max_vetor (int vet[]){
+5.  
+6.      int i,maior=vet[0];
+7.         
+8.      for (i=0;i<256;i++)
+9.          if (vet[i]>maior)
+10.              maior=vet[i];
+11.              
+12.      return(maior);        
+13. }
+14.  
+15.  
+16. int main(int argc, char** argv)
+17. { 
+18.   IMGGRY a;
+19.   le (a,argv[1]);
+20.   
+21.    if(argc!=3){
+22.    printf("Erro Sintaxe!!\nhistograma img_ent.jpg img_saida.bmp");
+23.    exit(1);
+24.     }
+25.   IMGBIN s (350,400);
+26.   
+27.   int vet_niveis[256];
+28.   int vet_aux[256];
+29.   int maior;
+30.     
+31.   for (int i=0;i<256;i++)
+32.       vet_niveis[i]=0;
+33.  
+34.   for (int l=0; l<a.nl(); l++)
+35.     for (int c=0; c<a.nc(); c++)
+36.        vet_niveis[a(l,c)]=vet_niveis[a(l,c)]+1;
+37.   
+38.   maior = max_vetor(vet_niveis);
+39.    
+
+===== PÁGINA 6 =====
+
+40.   for (int i=0;i<256;i++)
+41.       vet_aux[i] = (int)(((float) vet_niveis[i]/maior)*300);
+42.       
+43.   for (int x=0; x<s.nl();x++)
+44.       for (int y=0;y<s.nc();y++)
+45.             s(x,y)=branco;   
+46.    
+47.    for (int i=0;i<256;i++){
+48.        if (vet_aux[i]!=0){
+49.          for (int j=0;j<vet_aux[i];j++)
+50.               s(350-j,i)=preto;              
+51.        }
+52.    } 
+53.                  
+54.     imp(s,argv[2]);
+55.     return 0;
+56. }
+ATIVIDADE FINAL
+Com relação ao conceito de histogramas, assinale a alternativa que NÃO é
+verdadeira:
+A. fornece informação útil para fazer realce e análise da imagem.
+B. não pode ser utilizado para imagens coloridas.
+C. para imagens em tons de cinza, é representado por um gráfico que dá o número de pixels na imagem para cada nível
+de cinza.
+D. contém informações sobre o percentual de níveis de cinza da imagem.
+REFERÊNCIA
+AZEVEDO, Eduardo; CONCI, Aura; LETA, Fabiana R. Computação Gráfica: teoria e prática - Volume 2. Rio de Janeiro: Ed.
+Campus, 2008.
+PEDRINI, Hélio; SCHWARTZ, William R. Análise de Imagens Digitais: princípios, algoritmos e aplicações. São Paulo:
+Thomson Learning, 2008.
+KIM, Hae Y. "ProEikon: Rotinas e Programas em C++ para Processamento de Imagens e Visão Computacional", disponível
+em http://www.lps.usp.br/~hae/software, acessado em 30/10/2015. 
+
+===== PÁGINA 7 =====
+
+MARQUES FILHO, Ogê; VIEIRA NETO, Hugo. Processamento Digital de Imagens. Rio de Janeiro: Brasport, 1999.

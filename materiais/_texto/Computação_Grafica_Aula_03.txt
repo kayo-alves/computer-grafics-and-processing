@@ -1,0 +1,225 @@
+
+
+===== PÁGINA 1 =====
+
+Dispositivos Gráficos
+APRESENTAR OS DISPOSITIVOS GRÁFICOS MAIS UTILIZADOS EM COMPUTAÇÃO GRÁFICA.
+AUTOR(A): PROF. DANIEL TREVISAN BRAVO
+Introdução
+Toda imagem criada por meio de recursos computacionais deve ser representada em algum dispositivo físico que permita a
+sua visualização. Diversas tecnologias e diferentes tipos de dispositivos são utilizados para gerar representações visuais,
+sendo que o desenvolvimento dessas tecnologias teve um papel fundamental na evolução da Computação Gráfica.
+Tanto para o usuário como para o desenvolvedor de sistemas gráficos é importante conhecer as características de cada uma
+dessas tecnologias para sua melhor utilização. Vamos discutir alguns aspectos da arquitetura e organização dos tipos mais
+comuns dos dispositivos de exibição gráfica, sem entrar em detalhes técnicos.
+Ao contrário do software, que encontra nas novas arquiteturas de CPUs e memórias, um ambiente adequado para sua
+evolução contínua, o hardware enfrenta diversos obstáculos para sua evolução.
+Para facilitar e deixar mais organizado, os dispositivos gráficos serão apresentados de acordo com sua função, que pode ser
+de entrada ou saída.
+ 
+Dispositivos Gráficos de Entrada
+Os dispositivos de entrada são componentes eletrônicos que permitem a movimentação e interação com os sistemas. A cada
+dia surge um novo dispositivo com novas propostas ergonômicas, recursos adicionais que agilizam a tarefa de interação ou
+simplesmente reduzem a quantidade de fios em sua mesa. Os dispositivos de entrada mais comumente utilizados são: teclado,
+mouse, joysticks e tablets. 
+Com a popularização dos sistemas 3D (na maioria dos jogos) e o barateamento dos componentes eletrônicos, surgiu uma
+diversidade de dispositivos de entrada 3D. Em qualquer casa de jogos eletrônicos, e não raramente em lojas de produtos de
+informática, podemos ver simuladores de esqui, skate entre outros. Basicamente, esses dispositivos permitem a
+movimentação e interação dentro de um espaço 3D qualquer. São eles:
+ 
+Digitalizador Tridimensional: Trata-se de um dispositivo vetorial e consiste em uma espécie de braço mecânico com um
+sensor de toque na ponta. A cada vez que o sensor atinge um ponto na superfície de um objeto, a coordenada deste ponto em
+relação a um ponto referencial (origem) é transmitida ao computador.
+ 
+
+===== PÁGINA 2 =====
+
+Scanners Tridimensionais: Existem diversas tecnologias de scanners disponíveis no mercado. As mais baratas utilizam
+câmeras digitais acopladas a uma mesa especial que fornece as coordenadas para os sistemas. Esta tecnologia quase sempre
+requer a intervenção de modeladores para o acabamento das peças. A tecnologia de scanners a laser é sem dúvida a tecnologia
+de dispositivos de entrada que vem atraindo mais atenção no mundo. Suas aplicações são grandes e muitas delas ainda estão
+por se descobrir. Na Figura a seguir é possível observar a utilização do scanner 3D.
+Legenda: EXEMPLO DE UTILIZAçãO DO SCANNER 3D
+Luvas: Luvas para interação 3D são dispositivos que, por meio de sensores, detectam e medem as flexões e pressões dos
+dedos. Os sensores podem ser mecânicos, ópticos ou híbridos.
+ 
+Capacetes: Existem diversos tipos de capacetes para interação em Realidade Virtual disponíveis no mercado. A principal
+característica desses equipamentos é que podem ser: Estereoscópicos ou monoscópicos (isto é, usados com uma ou duas
+cenas); Binoculares ou monoculares (um ou os dois olhos são estimulados); Opacos ou translúcidos (substituem ou
+complementam a realidade).
+ 
+
+===== PÁGINA 3 =====
+
+Roupa de RV: A roupa para Realidade Virtual é uma indumentária que permite a interação com o mundo virtual. A
+comunicação pode ser realizada de várias maneiras, sendo que o acompanhamento óptico de marcadores vem sendo o mais
+utilizado. Essas roupas são usadas para gerar informações do movimento humano, a partir daí surge uma infinidade de
+aplicações para animações, esporte, desenvolvimento de produtos, medicina entre outros.
+ 
+Dispositivos Gráficos de Saída
+É possível classificar os dispositivos de saída em duas principais categorias, segundo a forma pela qual as imagens são
+geradas: vetoriais e matriciais.
+Vetoriais: conseguem traçar segmentos de reta perfeitos entre dois pontos. Como exemplo, podemos citar os Plotters (Figura
+a seguir), que são dispositivos que, de uma forma geral, produzem o desenho pelo movimento de uma caneta na superfície do
+papel. Existem dois tipos, em um, o papel permanece fixo e a caneta produz desenhos sobre o mesmo pela combinação de
+movimentos horizontais e verticais. No outro tipo, o desenho é produzido pela combinação dos movimentos do papel e da
+caneta. Sua aplicação é maior na confecção de desenhos técnicos eletrônicos e peças mecânicas destinadas à fabricação. 
+
+===== PÁGINA 4 =====
+
+Legenda: EXEMPLO DE PLOTTER
+Matriciais: os dispositivos matriciais apenas conseguem traçar pontos. Dessa forma, segmentos de reta são traçados como
+seqüências de pontos próximos. Nesta categoria, a imagem é descrita por um conjunto de células em um arranjo
+bidimensional, uma matriz. Cada célula representa os pixels (ou pontos) da imagem matricial. Os objetos são formados
+usando adequadamente esses pixels. Essa é a representação usualmente empregada para formar a imagem nas memórias e
+telas dos computadores e na maioria dos dispositivos de saída gráficos (impressoras e vídeos). Na Figura a seguir é possível
+observar as formas de descrição de imagens matriciais.
+
+===== PÁGINA 5 =====
+
+Legenda: DESCRIçãO DE IMAGENS MATRICIAIS
+Dentre os dispositivos, será dado um maior destaque aos monitores CRT, com o intuito de mostrar como uma imagem é
+gerada em um dispositivo matricial. Outro dispositivo, que vem sendo muito utilizado atualmente, é o monitor LCD, o qual
+será abordado a seguir.
+ 
+Monitor de varredura (CRT)
+Até há pouco tempo era praticamente o único tipo de vídeo utilizado. Consiste de um tubo de raios catódicos, composto de
+uma fonte de elétrons que os direciona para uma tela recoberta por uma camada de fósforo.
+Na Figura a seguir podem ser observados os principais componentes de um CRT. Tais componentes serão detalhados mais
+adiante.
+
+===== PÁGINA 6 =====
+
+Legenda: COMPONENTES DE UM MONITOR CRT
+1. Canhão de elétrons. Consiste de um filamento aquecido submetido a um potencial positivo. Os elétrons emitidos pelo
+filamento são acelerados através de uma grade negativa, e dirigidos até a tela. Um aquecedor é utilizado para liberar elétrons
+de um catodo, razão pela qual os monitores demoram um pouco para apresentar a primeira imagem depois de ligado.
+2. Eletrodo de controle. Serve para colimar o fluxo de elétrons, isto é, uniformizar a velocidade e o número de partículas. É o
+eletrodo de controle que regula a intensidade de luz emitida num ponto da tela.
+3. Eletrodo de focagem. É o responsável pela nitidez da imagem. Ele atua no feixe de elétrons de forma semelhante a uma
+lente convergente, de tal forma que o fluxo seja focalizado num único ponto da tela. A resolução máxima com a qual um
+monitor CRT pode trabalhar depende de sua habilidade física em focar o feixe de elétrons sobre os pontos de fósforo.
+4. Bobina de varredura. Consiste de duas bobinas que geram campos magnéticos ortogonais entre si e ao fluxo. Submetidas a
+correntes que variam na forma de dentes de serra, fazem com que o feixe de elétrons varra a superfície da tela de forma
+seqüencial, linha após linha.
+5. Tela. É uma fina camada de fósforo que recobre o a parte frontal interior do CRT. Quando o feixe de elétrons atinge a
+camada de fósforo, este torna-se incandescente através de um efeito denominado fluorescência. O fósforo continua a emitir
+luz mesmo depois do feixe de elétrons ter cessado. Este fenômeno é conhecido como fosforescência. O tempo necessário para
+que também o fósforo cesse de emitir luz é denominado de tempo de persistência, e depende da composição química da
+camada. O fósforo possui um determinado tempo de vida, após o qual ele fica queimado e deixa de emitir luz.
+
+===== PÁGINA 7 =====
+
+Nos monitores CRT Coloridos a cor da luz emitida vai depender do fósforo usado. Os monitores monocromáticos, mais
+simples, produzem imagens na cor verde, branco ou âmbar e, durante muito tempo, foram os únicos a oferecer custo acessível
+para o usuário de computadores de mesa. No Brasil, os monitores coloridos tornaram-se populares no início da década de 90.
+Esses modelos usam o padrão RGB (Red, Green e Blue), um sistema de representação de todas as cores com base no
+vermelho, verde e azul (leitura complementar). Na figura a seguir é apresentado o esquema de funcionamento de um monitor
+CRT colorido.
+Legenda: FUNCIONAMENTO DE UM MONITOR CRT COLORIDO
+Para gerar qualquer cor do espectro, os monitores coloridos precisam de três sinais separados, que vão sensibilizar,
+respectivamente, os pontos de fósforo das três cores primárias, suficientemente pequenos para parecer ao olho humano como
+um único ponto de luz.
+Os monitores CRT coloridos empregam uma das três técnicas descritas a seguir para mesclar os trios de fósforo, cada uma
+com suas características específicas. São elas:
+• Shadow mask: Insere uma fina folha de metal perfurada entre a tela e o canhão de elétrons; dessa forma, miram-se os
+respectivos feixes das três cores primárias em um mesmo orifício na placa, que direcionará a formação do ponto colorido na
+tela.
+• Aperture grille: Insere uma grade de fios entre a tela e os canhões de elétrons para realizar a mesma tarefa da shadow mask.
+• Slot mask: Usa também uma shadow mask, mas com orifícios mais compridos e finos. Pode ser considerada uma técnica
+intermediária entre as duas anteriores.
+Cada vez que o CRT varre toda a tela, é completado um ciclo de refrescamento, isto é, todas as células de fósforo foram
+excitadas para emitir luz. É importante que o tempo de refrescamento seja semelhante ao tempo de persistência, para que a
+apresentação das imagens seja realizada de forma contínua. Se o tempo de refrescamento for muito maior que o tempo de
+persistência, surge o efeito de cintilação, que se nota quando a imagem parece piscar. Este efeito é comum quando o CRT
+utiliza modos entrelaçados. Quando o tempo de refrescamento for inferior ao tempo de persistência, então imagens em
+movimento poderão aparecer desfocadas ou com rastros.
+
+===== PÁGINA 8 =====
+
+O sistema de varredura faz com que o feixe de elétrons percorra a tela da esquerda para a direita, até completar uma linha,
+para, em seguida, percorrer a linha seguinte, de cima para baixo. Ao completar toda a tela, o feixe retorna à primeira linha no
+canto superior esquerdo. Todo o processo dura aproximadamente 0.017 segundos, que resulta em 60 refrescamentos por
+segundo, ou 60 Hz. No entanto, esta freqüência vertical de varredura depende muitas vezes do número de linhas e colunas a
+serem mostrados na tela. Numa TV, com aproximadamente 500 linhas (o número de colunas é indeterminado pois o sinal de
+varredura horizontal é analógico) utiliza-se 50 ou 60 Hz. Aumentando ou diminuindo a intensidade do feixe, consegue-se
+controlar o brilho dos pontos de fósforo da tela para gerar a imagem.
+Quando se torna necessário apresentar um número elevado de linhas, a freqüência de varredura horizontal tende a aumentar
+significativamente de forma a manter a taxa de refrescamento aproximadamente constante. Nesta situação, adota-se
+normalmente um modo entrelaçado de apresentação, onde o refrescamento da tela é realizado em duas partes: na primeira
+varre-se apenas as linhas ímpares (1, 3, 5, 7…) e na segunda as linhas pares (2, 4, 6, 8…). Infelizmente, este método embora
+viabilize a apresentação de gráficos em alta resolução tornam o efeito de cintilação evidente, pois o tempo de refrescamento
+das linhas é dobrado. Os aparelhos de TV convencionais operam sempre no modo entrelaçado. Outra desvantagem dessa
+técnica fica por conta do tempo de resposta menor, o que pode ser crítico em aplicações de animação e vídeo, e do possível
+efeito de cintilação. O esquema de entrelaçamento é mostrado na figura a seguir.
+Legenda: ESQUEMA DE ENTRELAçADO DE APRESENTAçãO
+
+===== PÁGINA 9 =====
+
+A varredura da tela não fica restrita apenas à área iluminada. Ela ultrapassa os limites da tela tanto na parte superior quanto
+inferior, esquerda e direita. Durante o prolongamento, o sinal de varredura sincroniza sua freqüência com o sinal do emissor,
+de forma a fazer coincidir pontos alinhados na vertical. A varredura vertical possui o prolongamento superior e inferior,
+enquanto que a varredura horizontal possui os prolongamentos esquerdo e direito. Quando o sinal de varredura volta para o
+início de uma nova linha ou para o início de um novo refrescamento, ocorre a supressão de escrita, onde o eletrodo de
+controle desativa o feixe de elétrons (diminui sua intensidade) de forma a evitar a escrita. O tempo de supressão de escrita é
+muitas vezes menor que o tempo de varredura de uma linha. Existem dois tipos de supressão: a supressão de escrita
+horizontal e a vertical, quando ocorre o retorno à primeira linha.
+Nos CRT’s monocromáticos, a dimensão do ponto está diretamente associada à focalização do feixe de elétrons, ou seja, ao
+diâmetro do feixe e ao tamanho médio dos cristais de fósforo.
+Além da resolução máxima, outro fator que influencia na qualidade final da imagem gerada pelo monitor é o chamado dot
+pitch, que especifica a distância entre dois pontos de fósforo da mesma cor em trios RGB adjacentes. Esse valor é uma
+medida que também deve ser levada em conta para determinar a qualidade de um monitor. De nada adianta uma tela grande,
+com alta resolução, ou seja, muitos pontos RGB, se esses pontos estiverem muito distantes entre si, gerando uma imagem
+reticulada. Assim, quanto menor o dot pitch, mais pontos por polegada terá o monitor e maior sua capacidade de resolução
+máxima. O dot pitch é medido em milímetros, e os valores encontrados nos modelos de monitores mais comuns são de 0,28
+mm ou menores. Existe uma diferença substancial no modo como o dot pitch é medido entre os diversos fabricantes de
+monitores. Por essa razão, tais valores não devem ser comparados diretamente. Algumas vezes, o dot pitch é medido como a
+distância entre dois pontos de fósforo da mesma cor em tríades adjacentes, na diagonal. Diversos fabricantes fazem a medida
+na horizontal, para fornecer um valor mais palpável ao consumidor. Há ainda quem meça a distância entre os orifícios na
+máscara e não entre os pontos de fósforo. O tamanho do dot pitch pode ser aproximadamente obtido através da raiz quadrada
+da área de uma figura que envolva 3 células adjacentes, como mostrado na Figura a seguir. A resolução de uma imagem
+consiste no número de pontos que a compõem, na largura e altura. Uma imagem apresentada num monitor CRT apresenta
+uma combinação de duas resoluções: a resolução adotada para a apresentação da imagem (através da placa de controladora de
+vídeo) e a resolução do próprio monitor. Além destes, a própria figura, no caso de uma foto digitalizada, por exemplo, poderá
+ter uma resolução intrínseca associada.
+Um monitor de 14 polegadas (286 x 215 mm) com dot pitch de 0.28 mm terá então uma resolução máxima Rx de 286 / 0.28 =
+1024 colunas e Ry = 215 / 0.28 = 768 linhas.
+
+===== PÁGINA 10 =====
+
+Legenda: CéLULAS DE UM MONITOR COLORIDO
+Monitores de cristal líquido (LCD)
+As telas de cristal líquido não emitem luz como os dispositivos anteriores. Ao contrário, necessitam de uma fonte de luz
+externa para operarem corretamente. Seu princípio de funcionamento baseia-se no fato de certos cristais alterarem o ângulo
+de polarização da luz quando submetidos a um potencial elétrico. A luz pode ser definida como uma onda que se propaga de
+forma helicoidal, como a trajetória da ponta de uma hélice de um avião em movimento. Certos materiais apresentam
+propriedades de polarização da luz, isto é, a luz, ao atravessá-lo passa a oscilar numa dada direção. Ao atravessar um outro
+material com a mesma direção de polarização, a luz consegue também atravessá-lo. Porém, se esta direção for ortogonal à
+primeira, então toda a luz é absorvida. As telas de cristal líquido (LCD) compõem-se de:
+1. Grade vertical. Atua de forma semelhante à grade de cátodo da tela de plasma.
+2. Camada de cristal líquido. Os cristais desta camada são orientados normalmente numa direção previamente estabelecidas.
+Ao receberem uma tensão, estes cristais alteram a direção de polarização da luz.
+3. Grade horizontal. Semelhante à grade de ânodo da tela de plasma.
+4. Camadas de retenção. Duas camadas de vidro ou plástico que acondicionam em seu interior as grades e a camada de cristal
+líquido.
+5. Película polarizadora externa. Este filme polariza toda a luz externa que entra no LCD. Como a luz é polarizada na direção
+definida pela película, ela não enfrenta obstáculos para sair do LCD. Porém ao passar por uma célula polarizada do cristal, a
+luz sofre um desvio de polarização e não consegue mais sair, sendo absorvida pela película. Este ponto passa então a ser
+observado como um ponto escuro.
+
+===== PÁGINA 11 =====
+
+As telas de LCD possuem um ângulo de observação limitado, perdendo rapidamente a nitidez quando observada de outros
+ângulos. Além disso possuem um elevado tempo de persistência, o que dificulta apresentações de animações neste tipo de
+dispositivo. Entretanto apresenta, assim como a tela de plasma, consumo e dimensões reduzidas e são, portanto, ideais para
+notebooks. Seu preço contudo, é significativamente menor do que as telas de plasma.
+ATIVIDADE FINAL
+Com relação à representação vetorial, assinale a alternativa correta:
+A. a imagem é descrita por um conjunto de células (pixels) em um arranjo espacial bidimensional.
+B. as impressoras de jato de tinta e os monitores são exemplos que se utilizam deste tipo de representação.
+C. não é indicada para desenhar áreas cheias e sombras, pois com ela só é possível traçar retas entre dois pontos.
+D. é a representação usualmente empregada para formar a imagem nas memórias e telas dos computadores.
+REFERÊNCIA
+AZEVEDO, Eduardo; CONCI, Aura. Computação Gráfica: teoria e prática. Rio de Janeiro: Ed. Campus, 2003.
+FREITAS, Marcelo de Souza. Televisores e Monitores de Plasma e LCD. DIssertação de Mestrado. Universidade Federal
+Fluminense. Niterói, RJ. 2006.

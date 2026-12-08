@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aula 1 — O mapa da prova | Computação Gráfica</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+  <script src="../assets/quiz.js" defer></script>
+</head>
+<body>
+  <main class="page">
+
+    <nav class="lesson-nav no-print">
+      <a href="../reference/cheat-sheet.html">Cheat sheet</a>
+      <a href="../PLANO.md">Plano de estudo</a>
+      <a href="../MISSION.md">Missão</a>
+      <a href="../materiais/LEIA-ME.md">Materiais</a>
+    </nav>
+
+    <p class="eyebrow">Computação Gráfica · Aula 1</p>
+    <h1>O mapa da prova</h1>
+    <p class="subtitle">O que estudar quando você tem 17 aulas de material, zero base e uma prova de múltipla escolha hoje às 19:30.</p>
+
+    <div class="meta">
+      <span>Prova hoje, 19:30</span>
+      <span>Múltipla escolha</span>
+      <span>Foco: pontos principais</span>
+      <span>Leitura + quiz: 30–40 min</span>
+    </div>
+
+    <div class="callout">
+      <span class="callout-label">Como usar esta aula</span>
+      <p>Não leia como um livro. Leia cada bloco, feche os olhos e tente repetir a ideia central. Depois faça o quiz <strong>sem consultar</strong>. O erro agora vale muito mais do que o acerto: ele mostra exatamente o que revisar no cheat sheet.</p>
+    </div>
+
+    <p class="lede">O material tem 17 aulas, mas a prova cobra os pontos principais e mais básicos. Isso é uma boa notícia: dá para cobrir o essencial com um mapa pequeno. A aula inteira cabe em seis blocos. Os dois maiores — <strong>processamento de imagens</strong> e <strong>transformações/projeções</strong> — concentram a maior parte das aulas e das atividades.</p>
+
+    <h2>1. O território: seis blocos, não dezessete aulas</h2>
+
+    <p>A tabela abaixo é uma estimativa de prioridade baseada na quantidade de aulas e de exercícios de cada assunto, não uma nota oficial do professor. Use-a para decidir onde gastar seus minutos.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <span class="tag teal">Prioridade alta</span>
+        <h3>Processamento de imagens</h3>
+        <p>Aulas 10 a 16. Filtros, histograma, bordas, segmentação e imagens coloridas. É o bloco com mais conceitos e contas.</p>
+      </div>
+      <div class="card">
+        <span class="tag teal">Prioridade alta</span>
+        <h3>Transformações e projeções</h3>
+        <p>Aulas 7 e 8. Coordenadas homogêneas, matrizes 2D/3D e projeções paralelas versus perspectivas.</p>
+      </div>
+      <div class="card">
+        <span class="tag amber">Prioridade média</span>
+        <h3>Dispositivos, pixel, cor e memória</h3>
+        <p>Aulas 3 a 5. Vetorial versus matricial, RGB/CMYK, profundidade de cor e cálculo de memória de tela.</p>
+      </div>
+      <div class="card">
+        <span class="tag amber">Prioridade média</span>
+        <h3>Algoritmos de rasterização</h3>
+        <p>Aula 6. DDA e Bresenham para retas e circunferências. Entenda o comportamento, não decore o código inteiro.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Prioridade média</span>
+        <h3>Modelagem 3D e VRML</h3>
+        <p>Aulas 9 e 17. Métodos de representação e sintaxe VRML: nós, primitivas, transformações, DEF/USE.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Prioridade de base</span>
+        <h3>Fundamentos e subáreas</h3>
+        <p>Aulas 1 e 2. Definição, histórico e as três subáreas. Poucas questões, mas são fáceis de garantir.</p>
+      </div>
+    </div>
+
+    <h2>2. As ideias que resolvem a maior parte da prova</h2>
+
+    <h3>2.1 Computação Gráfica é transformar dados em imagem</h3>
+    <p>Definição da ISO usada no material: <strong>conjunto de métodos e técnicas para transformar dados em imagem por meio de um dispositivo gráfico via computador</strong>. A direção importa:</p>
+
+    <div class="flow">
+      <div class="flow-step"><strong>Síntese</strong><span>dados → imagem</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><strong>Processamento</strong><span>imagem → imagem</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><strong>Análise</strong><span>imagem → dados/características</span></div>
+    </div>
+
+    <p><strong>Síntese</strong> cria a cena com objetos, câmeras e luzes. <strong>Processamento</strong> melhora a imagem: contraste, foco, ruído, filtros. <strong>Análise</strong> extrai informação: reconhecimento facial, medidas, classificação. Se a questão falar em “criar uma imagem a partir de dados”, é síntese; se falar em “melhorar uma imagem existente”, é processamento.</p>
+
+    <h3>2.2 Vetorial versus matricial</h3>
+    <table>
+      <thead><tr><th>Representação</th><th>Como funciona</th><th>Exemplos</th><th>Limitação</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Vetorial</strong></td><td>Traça segmentos de reta perfeitos entre pontos.</td><td>Plotter, desenho técnico, curvas.</td><td>Não é ideal para áreas cheias, sombras e fotos.</td></tr>
+        <tr><td><strong>Matricial (raster)</strong></td><td>Descreve a imagem por uma matriz de pixels.</td><td>Monitores, impressoras, câmeras.</td><td>Ao ampliar, os pixels ficam visíveis.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Pixel</strong> é a unidade básica da imagem, com posição e cor. Ele é uma unidade lógica, não física: o tamanho físico depende da resolução configurada. <strong>Resolução</strong> é o número de pixels na horizontal e na vertical. A mesma resolução parece melhor em uma tela menor, porque os pixels ficam mais próximos.</p>
+    <p><strong>Rasterização</strong> é a conversão de vetorial para matricial. É o que permite desenhar uma reta “perfeita” em uma tela de pixels: o algoritmo escolhe quais pixels acender.</p>
+
+    <h3>2.3 Cor: RGB aditivo, CMYK subtrativo</h3>
+    <div class="two-col">
+      <div class="callout teal">
+        <span class="callout-label">RGB — luz</span>
+        <p>Usado em monitores e TVs. É <strong>aditivo</strong>: soma de luz. Primárias: vermelho, verde e azul. Preto = ausência de luz; branco = soma máxima dos três canais.</p>
+        <p class="formula">C = r·R + g·G + b·B</p>
+      </div>
+      <div class="callout amber">
+        <span class="callout-label">CMYK — tinta</span>
+        <p>Usado em impressoras. É <strong>subtrativo</strong>: a tinta absorve luz. Ciano, magenta, amarelo e preto. Branco = ausência de tinta; preto = presença de todas.</p>
+      </div>
+    </div>
+    <p><strong>Profundidade de cor</strong> é quantos bits representam a cor de um pixel. 1 bit = binária (2 cores); 8 bits = tons de cinza (256 níveis); 16 bits = high color (65.536 cores); 24 bits = true color (3 canais de 8 bits, ~16,7 milhões de cores).</p>
+
+    <h3>2.4 Memória de tela: a conta que costuma cair</h3>
+    <p>A fórmula do material é:</p>
+    <p class="formula">Memória = R<sub>H</sub> × R<sub>V</sub> × bits por pixel</p>
+    <p>O detalhe importante: o material converte as resoluções para a <strong>potência de 2 imediatamente acima</strong>, porque a memória é organizada em bits. Assim, 640 × 480 vira 2<sup>10</sup> × 2<sup>9</sup>. Para 8 bits por pixel:</p>
+    <p class="formula">2<sup>10</sup> × 2<sup>9</sup> × 8 = 4.194.304 bits = 524.288 bytes = 512 KB</p>
+    <div class="callout amber">
+      <span class="callout-label">Pegadinha</span>
+      <p>Se você multiplicar 640 × 480 × 8, chega a 2.457.600 bits, que não é a resposta do material. A prova segue a convenção das potências de 2. Use 2<sup>10</sup> para 640 e 2<sup>9</sup> para 480.</p>
+    </div>
+
+    <h3>2.5 DDA e Bresenham: como a reta vira pixels</h3>
+    <p>O monitor tem o eixo y invertido em relação ao plano cartesiano: o y cresce para baixo. Por isso o material acende o pixel em <code>(x, y<sub>max</sub> − y)</code>.</p>
+    <table>
+      <thead><tr><th>Algoritmo</th><th>Ideia</th><th>Quando m &gt; 1</th><th>Observação</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Reta simples</strong></td><td>Calcula y = mx + b para cada x.</td><td>Ainda varia x de 1 em 1; y pode dar saltos.</td><td>Faz multiplicação e arredondamento em cada passo.</td></tr>
+        <tr><td><strong>DDA</strong></td><td>Incrementa x e y a partir de dx e dy.</td><td>y varia de 1 em 1; x varia de 1/m.</td><td>Continua precisando arredondar.</td></tr>
+        <tr><td><strong>Bresenham</strong></td><td>Usa um parâmetro de decisão <code>d</code> e só inteiros.</td><td>Escolhe entre (x+1, y) e (x+1, y+1).</td><td>Não arredonda; é o mais eficiente.</td></tr>
+      </tbody>
+    </table>
+    <p>Para circunferências, Bresenham usa a simetria de 8 octantes: calcula um trecho e espelha os outros sete. Isso reduz muito o número de operações.</p>
+
+    <h3>2.6 Transformações: matrizes e coordenadas homogêneas</h3>
+    <p>Em coordenadas homogêneas, o ponto 2D <code>(x, y)</code> vira <code>(x, y, 1)</code>; o ponto 3D <code>(x, y, z)</code> vira <code>(x, y, z, 1)</code>. Isso permite representar translação como multiplicação de matrizes.</p>
+    <table>
+      <thead><tr><th>Transformação 2D</th><th>Efeito</th><th>Matriz (homogênea)</th></tr></thead>
+      <tbody>
+        <tr><td>Translação</td><td>Desloca em Tx e Ty.</td><td><code>[[1,0,Tx],[0,1,Ty],[0,0,1]]</code></td></tr>
+        <tr><td>Rotação anti-horária</td><td>Gira em torno da origem.</td><td><code>[[cos,−sin,0],[sin,cos,0],[0,0,1]]</code></td></tr>
+        <tr><td>Escala</td><td>Amplia ou reduz em Sx e Sy.</td><td><code>[[Sx,0,0],[0,Sy,0],[0,0,1]]</code></td></tr>
+        <tr><td>Espelhamento em x</td><td>Inverte y.</td><td><code>[[1,0,0],[0,−1,0],[0,0,1]]</code></td></tr>
+        <tr><td>Espelhamento em y</td><td>Inverte x.</td><td><code>[[−1,0,0],[0,1,0],[0,0,1]]</code></td></tr>
+      </tbody>
+    </table>
+    <p><strong>Concatenação</strong> é multiplicar matrizes para combinar transformações. A ordem importa: multiplicação de matrizes não é comutativa. Para girar ou escalar em torno de um ponto arbitrário, faça três passos: translade o ponto para a origem, aplique a transformação e translade de volta. O ponto de referência não muda.</p>
+
+    <h3>2.7 Projeções: 3D para 2D</h3>
+    <p>Projeção é o processo de transformar o espaço 3D no plano 2D. Os três elementos são <strong>plano de projeção</strong>, <strong>raios de projeção</strong> e <strong>centro de projeção</strong>.</p>
+    <div class="two-col">
+      <div class="callout teal">
+        <span class="callout-label">Paralela</span>
+        <p>Centro no infinito; raios paralelos. Preserva dimensões em alguns casos, mas não é realista. Pode ser <strong>ortográfica</strong> (raios perpendiculares; isométrica com ângulos de 120°) ou <strong>oblíqua</strong> (raios inclinados; cavaleira a 45°, cabinet com tan = 2, cerca de 63,4°).</p>
+      </div>
+      <div class="callout amber">
+        <span class="callout-label">Perspectiva</span>
+        <p>Centro finito, no observador; objetos próximos parecem maiores. Produz imagem realista, mas não preserva medidas. Pode ter 1, 2 ou 3 pontos de fuga. É a mais usada em softwares de modelagem 3D.</p>
+      </div>
+    </div>
+
+    <h3>2.8 Imagem digital: amostragem e quantização</h3>
+    <p>Uma imagem digital é uma matriz M×N. A <strong>amostragem</strong> discretiza o espaço: define quantos pixels a imagem terá. A <strong>quantização</strong> discretiza a amplitude: define quantos níveis de cinza cada pixel pode assumir, de 0 a 2<sup>n</sup> − 1.</p>
+    <ul>
+      <li><strong>Binária:</strong> 1 bit, valores 0 e 1.</li>
+      <li><strong>Tons de cinza:</strong> 8 bits, valores 0 a 255.</li>
+      <li><strong>Colorida:</strong> três canais RGB, cada um com sua faixa de valores; 24 bits é true color.</li>
+    </ul>
+    <p>O pixel (0,0) fica no canto superior esquerdo; y é positivo para baixo e x para a direita. A <strong>vizinhança-4</strong> são os vizinhos horizontais e verticais; a <strong>vizinhança-8</strong> inclui as diagonais. A conectividade mista (m) existe para evitar caminhos ambíguos da conectividade-8.</p>
+
+    <h3>2.9 Filtros: a tabela que você precisa ter na cabeça</h3>
+    <table>
+      <thead><tr><th>Filtro</th><th>Efeito principal</th><th>Palavra-chave</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Média</strong></td><td>Suaviza e reduz ruído, mas perde bordas e detalhes.</td><td>Máscara com todos os coeficientes iguais; divide pelo número de pixels.</td></tr>
+        <tr><td><strong>Mediana</strong></td><td>Remove ruído impulsivo preservando melhor as bordas.</td><td>Ordena a vizinhança e pega o valor central.</td></tr>
+        <tr><td><strong>Moda</strong></td><td>Remove ruído pontual sem descaracterizar a imagem.</td><td>Valor mais frequente da vizinhança.</td></tr>
+        <tr><td><strong>Passa-baixa</strong></td><td>Suaviza, reduz ruído e borra.</td><td>Atenua altas frequências.</td></tr>
+        <tr><td><strong>Passa-alta</strong></td><td>Realça bordas, detalhes e ruído.</td><td>Centro positivo, vizinhos negativos; soma zero.</td></tr>
+        <tr><td><strong>Sobel / Prewitt</strong></td><td>Detectam bordas horizontais e verticais.</td><td>Sobel dá mais peso ao centro; Prewitt não.</td></tr>
+        <tr><td><strong>Roberts</strong></td><td>Detecção mais simples, orientada a 45°.</td><td>Máscara 2×2.</td></tr>
+        <tr><td><strong>Laplaciano</strong></td><td>Detecta bordas em todas as direções.</td><td>Segunda derivada; sensível a ruído.</td></tr>
+      </tbody>
+    </table>
+    <p>Na convolução, o valor de cada pixel de saída é a soma da vizinhança multiplicada pela máscara. O material manda espelhar a máscara vertical e horizontalmente antes de aplicar. Em imagens coloridas, separe os canais R, G e B, aplique o filtro em cada um e depois recomponha.</p>
+
+    <h3>2.10 Histograma, limiar e segmentação</h3>
+    <p>O <strong>histograma</strong> conta quantos pixels existem em cada nível de cinza. Ele indica contraste e luminosidade: histograma largo = alto contraste; estreito = baixo contraste; deslocado para a direita = imagem clara; para a esquerda = imagem escura. Uma imagem tem um histograma, mas o histograma não identifica a imagem (não guarda informação espacial).</p>
+    <p>Se o histograma é <strong>bimodal</strong>, com dois picos bem separados, o vale entre eles é um bom <strong>limiar</strong> para separar objeto e fundo. A <strong>binarização</strong> transforma tons de cinza em preto e branco. O limiar pode ser fixo (escolhido pelo usuário), automático (calculado, por exemplo por Otsu) ou adaptativo (analisa sub-regiões, útil quando a iluminação não é uniforme).</p>
+
+    <h3>2.11 Bordas: derivada e filtros</h3>
+    <p>Uma borda é a fronteira entre duas regiões com níveis de cinza diferentes. A maioria dos detectores se baseia em <strong>filtragem passa-alta</strong> e no cálculo de derivadas: a taxa de variação é alta perto das bordas e baixa em regiões homogêneas. <strong>Sobel</strong> suaviza e diferencia ao mesmo tempo; <strong>Prewitt</strong> é parecido, mas sem o peso extra no centro; <strong>Roberts</strong> é o mais simples e orientado a 45°; <strong>Laplaciano</strong> é a segunda derivada e realça bordas em todas as direções.</p>
+
+    <h3>2.12 Modelagem 3D: cinco formas de representar um objeto</h3>
+    <table>
+      <thead><tr><th>Método</th><th>Ideia</th><th>Vantagem / limitação</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Wireframe</strong></td><td>Só arestas.</td><td>Rápido, mas ambíguo e não define volume.</td></tr>
+        <tr><td><strong>Malha de polígonos</strong></td><td>Faces fechadas delimitam o interior.</td><td>Boa para superfícies; pode exigir muitos polígonos.</td></tr>
+        <tr><td><strong>Voxels / enumeração espacial</strong></td><td>O espaço é dividido em cubos ocupados ou não.</td><td>Bom para massa e volume; gasta memória.</td></tr>
+        <tr><td><strong>Octrees / quadtrees</strong></td><td>Subdivisão recursiva em 8 (3D) ou 4 (2D) partes.</td><td>Mais detalhe com menos memória; difícil de manipular.</td></tr>
+        <tr><td><strong>CSG</strong></td><td>Combina sólidos com união, interseção e diferença.</td><td>Árvore de operadores e primitivas.</td></tr>
+        <tr><td><strong>Varredura</strong></td><td>Move um contorno ao longo de um caminho.</td><td>Translacional (extrusão) ou rotacional.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>VRML</strong> é uma linguagem de modelagem 3D em ASCII, com arquivos <code>.wrl</code>. O cabeçalho obrigatório é <code>#VRML V2.0 utf8</code>. Usa sistema cartesiano 3D, metros e <strong>radianos</strong>. Um nó <code>Shape</code> tem <code>appearance</code> e <code>geometry</code>. Primitivas: <code>Box</code>, <code>Sphere</code>, <code>Cylinder</code>, <code>Cone</code>. <code>Transform</code> aplica <code>translation</code>, <code>rotation</code> e <code>scale</code>. <code>DEF</code> define um objeto e <code>USE</code> o reaproveita. <code>IndexedLineSet</code> desenha contornos; <code>IndexedFaceSet</code> desenha faces preenchidas; <code>−1</code> em <code>coordIndex</code> termina uma face.</p>
+
+    <h2>3. Pegadinhas que mais derrubam</h2>
+    <table>
+      <thead><tr><th>Se a questão diz…</th><th>Não confunda com…</th></tr></thead>
+      <tbody>
+        <tr><td>“Criar imagem a partir de dados”</td><td>Análise de imagens (que faz o contrário: extrai dados).</td></tr>
+        <tr><td>“RGB, branco”</td><td>CMYK, onde branco é ausência de tinta.</td></tr>
+        <tr><td>“Memória de tela”</td><td>Multiplicação direta da resolução; use potências de 2.</td></tr>
+        <tr><td>“DDA com m &gt; 1”</td><td>Dizer que x e y variam de 1 em 1; só y varia de 1 em 1.</td></tr>
+        <tr><td>“Bresenham”</td><td>Ele não arredonda; usa parâmetro de decisão e inteiros.</td></tr>
+        <tr><td>“Projeção paralela”</td><td>Perspectiva; paralela tem centro no infinito.</td></tr>
+        <tr><td>“Remover ruído preservando borda”</td><td>Média; o filtro é a mediana.</td></tr>
+        <tr><td>“Realçar borda”</td><td>Passa-baixa; é passa-alta.</td></tr>
+        <tr><td>“Histograma bimodal”</td><td>Detecção de borda; é limiar de segmentação.</td></tr>
+        <tr><td>“Wireframe”</td><td>CSG, voxels ou malha de faces; wireframe é só aresta e é ambíguo.</td></tr>
+        <tr><td>“VRML: rotação”</td><td>Graus; a linguagem usa radianos.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>4. Quiz diagnóstico — 15 questões</h2>
+    <p>Responda sem consultar. O placar aparece no topo do quiz. Se errar, leia a explicação e volte ao bloco correspondente. Você não precisa acertar tudo agora; precisa descobrir o que revisar.</p>
+
+    <div class="quiz" data-quiz>
+      <div class="quiz-head">
+        <p class="quiz-title">Diagnóstico relâmpago</p>
+        <span class="quiz-score" data-quiz-score>0 / 0 corretas</span>
+      </div>
+
+      <div class="quiz-question" data-correct="a">
+        <p class="quiz-prompt">1. Segundo a definição da ISO apresentada no material, Computação Gráfica é:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">um conjunto de métodos e técnicas que transformam dados em imagem por meio de um dispositivo gráfico</button>
+          <button class="quiz-option" data-option="b">uma linguagem de programação usada para criar jogos e animações</button>
+          <button class="quiz-option" data-option="c">um processo de digitalização que converte imagens em dados numéricos</button>
+          <button class="quiz-option" data-option="d">uma técnica de compactação que reduz o tamanho de arquivos de imagem</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> A definição fala em transformar dados em imagem. O caminho inverso — imagem em dados — é análise de imagens.</p>
+          <p data-bad><strong>Quase.</strong> A correta é a primeira: métodos e técnicas que transformam dados em imagem por meio de um dispositivo gráfico. As outras descrevem programação, digitalização ou compressão.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="b">
+        <p class="quiz-prompt">2. A subárea que cria uma imagem a partir de objetos, câmeras e luzes é a:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">Análise de Imagens</button>
+          <button class="quiz-option" data-option="b">Síntese de Imagens</button>
+          <button class="quiz-option" data-option="c">Processamento de Imagens</button>
+          <button class="quiz-option" data-option="d">Segmentação de Imagens</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> Síntese = dados → imagem. Processamento = imagem → imagem. Análise = imagem → dados/características.</p>
+          <p data-bad><strong>Quase.</strong> É a Síntese de Imagens. Análise extrai informação; processamento transforma uma imagem existente; segmentação é uma etapa de processamento/análise.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="b">
+        <p class="quiz-prompt">3. Um plotter é um dispositivo de saída do tipo:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">matricial, porque forma a imagem com pixels</button>
+          <button class="quiz-option" data-option="b">vetorial, porque traça segmentos de reta entre pontos</button>
+          <button class="quiz-option" data-option="c">de entrada, porque captura coordenadas 3D</button>
+          <button class="quiz-option" data-option="d">de armazenamento, porque guarda a imagem em memória</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> Plotter é o exemplo clássico de saída vetorial: ele desenha linhas contínuas, não uma matriz de pixels.</p>
+          <p data-bad><strong>Quase.</strong> Plotter é vetorial: traça segmentos de reta entre pontos. Quem trabalha com matriz de pixels é o dispositivo matricial (monitor, impressora).</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="b">
+        <p class="quiz-prompt">4. No sistema RGB, a cor branca é obtida:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">pela ausência total de luz nos três canais</button>
+          <button class="quiz-option" data-option="b">pela mistura máxima de vermelho, verde e azul</button>
+          <button class="quiz-option" data-option="c">pela mistura de ciano, magenta e amarelo</button>
+          <button class="quiz-option" data-option="d">pela presença apenas do canal verde</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> RGB é aditivo: branco é a soma máxima dos três canais; preto é a ausência de luz.</p>
+          <p data-bad><strong>Quase.</strong> Em RGB, branco = R, G e B no máximo. Ausência de luz é preto; ciano/magenta/amarelo pertencem ao CMYK, que é subtrativo.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="c">
+        <p class="quiz-prompt">5. Uma imagem <em>true color</em> usa quantos bits por pixel?</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">8 bits</button>
+          <button class="quiz-option" data-option="b">16 bits</button>
+          <button class="quiz-option" data-option="c">24 bits</button>
+          <button class="quiz-option" data-option="d">32 bits</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> True color = 3 canais (R, G, B) × 8 bits = 24 bits por pixel, cerca de 16,7 milhões de cores.</p>
+          <p data-bad><strong>Quase.</strong> São 24 bits: 8 para vermelho, 8 para verde e 8 para azul. 8 bits é tons de cinza; 16 é high color.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="b">
+        <p class="quiz-prompt">6. Pela convenção do material (resoluções convertidas para potências de 2), uma imagem 640 × 480 com 8 bits por pixel ocupa:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">256 KB</button>
+          <button class="quiz-option" data-option="b">512 KB</button>
+          <button class="quiz-option" data-option="c">1 MB</button>
+          <button class="quiz-option" data-option="d">2 MB</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> 640 vira 2<sup>10</sup> e 480 vira 2<sup>9</sup>. Então 2<sup>10</sup> × 2<sup>9</sup> × 8 = 4.194.304 bits = 524.288 bytes = 512 KB.</p>
+          <p data-bad><strong>Quase.</strong> A conta do material é 2<sup>10</sup> × 2<sup>9</sup> × 8 = 4.194.304 bits = 512 KB. Multiplicar 640 × 480 diretamente não segue a convenção da aula.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="c">
+        <p class="quiz-prompt">7. No algoritmo DDA, quando o coeficiente angular m é maior que 1:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">x e y variam sempre de 1 em 1</button>
+          <button class="quiz-option" data-option="b">x varia de 1 em 1 e y varia de acordo com m</button>
+          <button class="quiz-option" data-option="c">y varia de 1 em 1 e x varia de acordo com 1/m</button>
+          <button class="quiz-option" data-option="d">x e y variam de acordo com 1/m</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> Com m &gt; 1, a reta é mais “vertical”: y avança de 1 em 1 e x avança de 1/m.</p>
+          <p data-bad><strong>Quase.</strong> Com m &gt; 1, y varia de 1 em 1 e x varia de 1/m. A alternativa com x de 1 em 1 vale para m &lt; 1.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="a">
+        <p class="quiz-prompt">8. A principal vantagem do algoritmo de Bresenham para retas é:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">usar apenas valores inteiros, sem arredondamento a cada passo</button>
+          <button class="quiz-option" data-option="b">desenhar circunferências com simetria de 8 octantes</button>
+          <button class="quiz-option" data-option="c">calcular a equação da reta com multiplicações</button>
+          <button class="quiz-option" data-option="d">permitir traçar retas com qualquer espessura</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> Bresenham usa um parâmetro de decisão inteiro e evita arredondamentos, por isso é mais eficiente.</p>
+          <p data-bad><strong>Quase.</strong> A vantagem é trabalhar só com inteiros e não arredondar. A simetria de 8 octantes é do Bresenham para circunferências, não o ponto principal para retas.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="b">
+        <p class="quiz-prompt">9. Em coordenadas homogêneas, o ponto 2D (x, y) é representado por:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">(x, y, 0)</button>
+          <button class="quiz-option" data-option="b">(x, y, 1)</button>
+          <button class="quiz-option" data-option="c">(x, y, x + y)</button>
+          <button class="quiz-option" data-option="d">(x, y, −1)</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> Com M = 1, a volta para o cartesiano é direta: (x, y, 1) → (x, y).</p>
+          <p data-bad><strong>Quase.</strong> É (x, y, 1). O 1 permite representar a translação na matriz sem perder a posição do ponto.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="a">
+        <p class="quiz-prompt">10. A projeção paralela é caracterizada por:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">centro de projeção no infinito e raios de projeção paralelos</button>
+          <button class="quiz-option" data-option="b">centro de projeção finito e objetos próximos maiores</button>
+          <button class="quiz-option" data-option="c">pontos de fuga múltiplos e imagem realista</button>
+          <button class="quiz-option" data-option="d">raios que partem do observador em direção à cena</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> Na paralela, o centro está no infinito e os raios são paralelos. As outras alternativas descrevem a perspectiva.</p>
+          <p data-bad><strong>Quase.</strong> Paralela = centro no infinito e raios paralelos. Centro finito, proximidade maior e pontos de fuga são características da perspectiva.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="b">
+        <p class="quiz-prompt">11. Para atenuar ruído impulsivo preservando melhor as bordas, o filtro mais indicado é:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">média 3 × 3</button>
+          <button class="quiz-option" data-option="b">mediana 3 × 3</button>
+          <button class="quiz-option" data-option="c">passa-alta 3 × 3</button>
+          <button class="quiz-option" data-option="d">laplaciano 3 × 3</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> A mediana ordena a vizinhança e substitui o pixel pelo valor central; isso remove impulsos e preserva melhor as bordas que a média.</p>
+          <p data-bad><strong>Quase.</strong> É a mediana. A média suaviza tudo e borra bordas; passa-alta e laplaciano realçam bordas e ruído, não atenuam ruído.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="a">
+        <p class="quiz-prompt">12. Um histograma bimodal, com dois picos bem separados, é mais útil para:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">escolher um limiar de segmentação entre os picos</button>
+          <button class="quiz-option" data-option="b">calcular a memória de vídeo da imagem</button>
+          <button class="quiz-option" data-option="c">detectar bordas com o operador de Sobel</button>
+          <button class="quiz-option" data-option="d">converter RGB em CMYK</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> Dois picos = duas populações (objeto e fundo). O vale entre eles é o limiar natural para separar as regiões.</p>
+          <p data-bad><strong>Quase.</strong> O histograma bimodal ajuda a escolher o limiar de segmentação. Memória, Sobel e conversão de cor são outros assuntos.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="b">
+        <p class="quiz-prompt">13. O filtro passa-alta tem como efeito principal:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">suavizar a imagem e reduzir ruído</button>
+          <button class="quiz-option" data-option="b">realçar bordas e detalhes, podendo enfatizar ruído</button>
+          <button class="quiz-option" data-option="c">binarizar a imagem em preto e branco</button>
+          <button class="quiz-option" data-option="d">reduzir o número de cores da imagem</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> Passa-alta realça altas frequências: bordas, linhas, detalhes — e também ruído. Suavizar é papel do passa-baixa.</p>
+          <p data-bad><strong>Quase.</strong> Passa-alta realça bordas e detalhes, mas enfatiza ruído. Suavização é passa-baixa; binarização é limiarização; redução de cores é quantização.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="b">
+        <p class="quiz-prompt">14. Na representação <em>wireframe</em>, o objeto é descrito por:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a">voxels que ocupam o volume</button>
+          <button class="quiz-option" data-option="b">arestas que definem as bordas, podendo gerar ambiguidade</button>
+          <button class="quiz-option" data-option="c">operações booleanas entre sólidos</button>
+          <button class="quiz-option" data-option="d">faces fechadas que delimitam o interior</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> Wireframe = só arestas. É rápido, mas ambíguo e não informa volume. Voxels, CSG e faces fechadas são outros métodos.</p>
+          <p data-bad><strong>Quase.</strong> Wireframe usa arestas e pode ser ambíguo. Voxels são enumeração espacial; operações booleanas são CSG; faces fechadas são malha de polígonos.</p>
+        </div>
+      </div>
+
+      <div class="quiz-question" data-correct="a">
+        <p class="quiz-prompt">15. Em VRML, o cabeçalho obrigatório e a unidade de ângulos são, respectivamente:</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-option="a"><code>#VRML V2.0 utf8</code> e radianos</button>
+          <button class="quiz-option" data-option="b"><code>&lt;VRML 2.0&gt;</code> e graus</button>
+          <button class="quiz-option" data-option="c"><code>#VRML 1.0 ascii</code> e radianos</button>
+          <button class="quiz-option" data-option="d"><code>&lt;?xml version="1.0"?&gt;</code> e graus</button>
+        </div>
+        <div class="quiz-feedback" hidden>
+          <p data-good><strong>Isso.</strong> O cabeçalho é <code>#VRML V2.0 utf8</code> e a linguagem usa radianos, não graus.</p>
+          <p data-bad><strong>Quase.</strong> O correto é <code>#VRML V2.0 utf8</code> e radianos. A versão 1.0 e XML não são o cabeçalho do material; graus também não.</p>
+        </div>
+      </div>
+
+      <button class="quiz-reset" data-quiz-reset>Refazer o quiz</button>
+    </div>
+
+    <div class="callout teal">
+      <span class="callout-label">Placar ideal</span>
+      <p>Se você acertou 10 ou mais, já tem uma base boa para a prova. Se acertou menos de 10, não entre em pânico: volte aos blocos das questões erradas e leia o cheat sheet. O quiz é um mapa de lacunas, não uma sentença.</p>
+    </div>
+
+    <h2>5. Depois desta aula</h2>
+    <ul class="checklist">
+      <li>Leia o <a href="../reference/cheat-sheet.html">cheat sheet</a> de 1–2 páginas e marque o que ainda não entendeu.</li>
+      <li>Faça o simulado de 20 questões (próxima etapa) com cronômetro de 30 minutos.</li>
+      <li>Refaça apenas as questões erradas e explique em voz alta por que a correta é correta.</li>
+      <li>Na última hora antes da prova, releia só as tabelas e as pegadinhas.</li>
+    </ul>
+
+    <div class="callout amber">
+      <span class="callout-label">Se algo não fizer sentido</span>
+      <p>Me pergunte. Esta aula é uma conversa, não um PDF. Posso explicar de outro jeito, resolver uma conta passo a passo ou criar mais questões sobre o tópico que travou. O objetivo é você chegar às 19:30 reconhecendo o padrão das questões.</p>
+    </div>
+
+    <p class="small">Fonte primária desta aula: material da disciplina, aulas 1 a 17 (prof. Daniel Trevisan Bravo), baseado em Azevedo &amp; Conci, <em>Computação Gráfica: Teoria e Prática</em>.</p>
+
+  </main>
+</body>
+</html>

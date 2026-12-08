@@ -1,0 +1,148 @@
+
+
+===== PÁGINA 1 =====
+
+Modelagem e representação de objetos
+APRESENTAR AS FORMAS MAIS UTILIZADAS PARA A MODELAGEM E REPRESENTAÇÃO DE OBJETOS
+TRIDIMENSIONAIS (3D).
+AUTOR(A): PROF. DANIEL TREVISAN BRAVO
+Introdução
+Quando modelamos um objeto, devemos sempre observar as limitações resultantes das técnicas disponíveis. As atuais
+técnicas de modelagem, apesar de eficientes para determinadas situações, podem representar um problema para outras. Se
+tomarmos um objeto complexo, por exemplo, uma cabeça humana, veremos que este poderá ser inviável para utilização em
+aplicações de tempo real (como Games e Realidade Virtual). Uma cabeça com riqueza de detalhes terá, no mínimo, 300.000
+polígonos. Podemos, ainda, citar diversas outras dificuldades relacionadas com a representação de um rosto, como as
+expressões faciais realistas ou custo de renderização.
+A seguir, serão apresentados os principais métodos de representação e modelagem 3D, sendo cada qual com suas vantagens e
+desvantagens. Uma solução ideal poderá ser uma forma híbrida, isto é, uma mistura de alguns desses métodos.
+Representação Aramada ou por "Wire Frame"
+Nesta representação os objetos são descritos por um conjunto de arestas que definem as bordas do objeto. O método nada
+mais é do que uma extensão 3D do método de representação de objetos 2D por arestas.
+A principal vantagem desta técnica é a sua velocidade na exibição dos modelos pois é necessário apenas exibir um conjunto
+de linhas.
+Porém, há sérios inconvenientes no uso da representação aramada:
+Ela gera uma representação "ambígua". Ou seja, quando o modelo é exibido pode dar margem a mais de uma interpretação.
+Na Figura a seguir o problema é exemplificado. Em "a" tem-se a representação aramada e, em "b" e "c", duas possíveis
+interpretações. O problema não reside propriamente no fato de que a simples exibição das linhas gera ambigüidades, mas
+sim, na constatação de que o modelo não fornece informações suficientes para que estas sejam eliminadas(no exemplo seria
+necessário remover as arestas da parte traseira do objeto);
+É bastante difícil, e em alguns casos impossível, realizar certas operações como a determinação de massa, volume, inclusão
+ou não de pontos, etc.
+
+===== PÁGINA 2 =====
+
+Legenda: REPRESENTAçãO DE UM CUBO PELA TéCNICA WIREFRAME
+Representação por malha de polígonos (ou superfícies limitantes)
+Esta técnica consiste em definir um modelo através de um conjunto de polígonos que delimitam uma região fechada do
+espaço. Esta região define o interior do modelo. Aos polígonos que limitam a região dá-se o nome de FACES. O objeto
+formado por esta técnica é normalmente chamado de POLIEDRO, ou seja, composto de muitos DIEDROS (diedro = semi-
+espaço).
+Esta técnica também pode ser considerada uma extensão (mais inteligente) da modelagem 2D por arestas. Como naquele
+caso, onde há, pelo menos, duas formas de armazenamento das arestas, neste, é possível fazer uma analogia com as faces, que
+podem ser representadas de duas formas básicas:
+ 
+Lista de vértices explícitos, na forma
+FACE: (x1, y1, z1)-(x2, y2, z2)- .... - (xn, yn, zn);
+ 
+Duas listas, numa onde é dada a topologia da face (apenas o número dos vértices que a compõem), na forma
+FACE: v1, v2, v3, ...., vn
+ 
+E noutra, onde é definida a geometria da face, com a explicitação das coordenadas de cada vértice do modelo, na forma
+           VÉRTICES:
+           1 - (x1, y1, z1)
+           2 - (x2, y2, z2)
+
+===== PÁGINA 3 =====
+
+           .... .... ....
+           n - (xn, yn, zn)  
+ 
+Representação por Enumeração de Ocupação Espacial
+Também conhecidos como Modelos de Subdivisão (ou Decomposição) do Espaço, esta classe de formas de armazenagem
+decompõem o sólido em "pedaços".  
+Decomposição em células ou partes: Um sólido é visto como uma coleção de partes mais simples. O problema é saber o que
+significa uma parte mais simples. Na modelagem de um computador, por exemplo, o teclado pode ser uma das partes e o
+monitor outra.
+ 
+Enumeração Exaustiva/Enumeração de Ocupação Espacial: A ideia é dividir o espaço em regiões e definir o objeto através
+das regiões que ele ocupa neste espaço. Esta técnica é bastante útil quando se deseja calcular propriedades de massa, pois
+basta saber, por exemplo, o volume de uma das partes em que o espaço foi dividido e multiplicar este valor pelo número de
+divisões ocupadas pelo objeto.O espaço é subdivido em cubos formando um GRADE TRIDIMENSIONAL. A cada um
+destes cubos dá-se o nome de voxel. Codifica-se um sólido determinando quais os voxels pertencem a ele (Figura a seguir).
+Legenda: REPRESENTAçãO POR ENUMERAçãO DE OCUPAçãO ESPACIAL
+
+===== PÁGINA 4 =====
+
+Representação por Octrees e Quadtrees
+Considerada um caso particular da Enumeração de Ocupação Espacial, a técnica "representação por OCTREE" (ou árvore
+com 8 filhos) envolve o objeto, que em seguida é dividido em 8 cubos menores de igual tamanho (OCTANTES). Cada um
+destes é então classificado em: 
+Cheio, caso o objeto ocupe todo o cubo.
+Vazio, caso o objeto não ocupe nenhuma parte do cubo.
+Cheio-Vazio, caso o objeto ocupe parte do cubo.
+Quando um octante for classificado em "Cheio-Vazio" ele é novamente dividido em 8 partes iguais e o processo de
+classificação é refeito para as novas partes. Este algoritmo repete-se até que só hajam cubos com as duas primeiras
+classes. Esta forma de armazenamento é um caso especial de Enumeração Espacial. Neste caso, os voxels passam a ser cubos
+de dimensões variáveis.
+Para o armazenamento de objetos 2D, usa-se as QUADTREEs. Nelas divide-se o plano onde está o objeto em 4 partes iguais
+e classifica-se cada parte da mesma forma que com octrees. 
+Em geral armazena-se a estrutura de octrees e quadtrees em forma de árvore, como pode ser observado na Figura a seguir.
+ 
+Legenda: REPRESENTAçãO DE OCTREES E QUADTREES
+Vantagens
+
+===== PÁGINA 5 =====
+
+Tem as mesmas vantagens da Enumeração Espacial.
+Permite um representação mais detalhada com um gasto menor de memória.
+Desvantagem
+ São mais trabalhosas para manipular. 
+ 
+Geometria Sólida Construtiva (CSG-Contrutive Solid Geometry)
+Método de CSG consiste em construir um objeto a partir da combinação operatória (união, intersecção e diferença) de dois ou
+mais sólidos. Nesse caso, o objeto é armazenado como uma árvore de operadores (nós) e primitivas simples. Alguns nós
+representam operadores booleanos, e outros representam translação, rotação, escala etc.
+A figura abaixo exemplifica o uso desta técnica. No exemplo, pode-se observar a realização de uma diferença entre um
+retângulo e uma elipse.
+ 
+Legenda: EXEMPLO DA APLICAçãO DA TéCNICA CSG
+Modelagem por Varredura (sweeping)
+A representação por varredura cria objetos a partir de curvas matemáticas em movimento de translação, escalonamento e
+rotação. As curvas são denominadas CONTORNOS ou GERATRIZES e a direção da translação/escalonamento e o eixo de
+rotação são conhecidos como CAMINHO OU DIRETRIZ. As varreduras podem ser por translação, por escalonamento ou por
+rotação.
+ 
+
+===== PÁGINA 6 =====
+
+Varredura Translacional(Extrusão)
+Um objeto "O" definido por varredura translacional é obtido pela translação de uma curva C ao longo de um vetor V, por um
+distância D. A figura abaixo exemplifica a criação de dois objetos por esta técnica. A varredura translacional de um retângulo
+gera um paralelepípedo, de uma circunferência gera um cilindro.
+Legenda: EXEMPLO DA APLICAçãO DA EXTRUSãO
+Varredura Rotacional
+Neste tipo de modelagem por varredura, a superfície do objeto é descrita por uma curva que gira em torno de um eixo. Na
+figura abaixo temos, à esquerda, uma curva C e à direita o objeto gerado pela rotação de C em torno do eixo Y. 
+
+===== PÁGINA 7 =====
+
+Legenda: EXEMPLO DA APLICAçãO DA VARREDURA ROTACIONAL
+ 
+Instanciamento de Primitivas (justaposição de sólidos primitivos)
+Esta técnica de modelagem cria novos objetos por meio do posicionamento de objetos por transformações geométricas
+Outra forma de criar objetos com esta técnica é o uso de Primitivas Parametrizáveis. Com isso, pode-se criar, por exemplo,
+um conjunto de peças mecânicas ou roupas, com apenas alguns comandos. 
+Na figura a seguir, pode-se observar uma cadeira que foi modelada pela justaposição de paralelepípedos e uma sala modelada
+pela justaposição de cadeiras e de uma mesa.
+
+===== PÁGINA 8 =====
+
+Legenda: EXEMPLO DA APLICAçãO DE INSTANCIAMENTO DE PRIMITIVAS
+ATIVIDADE FINAL
+Na representação de objetos 3D conhecida como "wire frame", pode-se dizer que:
+A. esta técnica de representação 3D decompõem o sólido em "pedaços".
+B. há uma representação "ambígua", ou seja, quando o modelo é exibido pode dar margem a mais de uma interpretação.
+C. consiste em envolver o objeto, que em seguida é dividido em 8 cubos menores de igual tamanho (OCTANTES).
+D. um objeto é construído a partir da combinação operatória (união, intersecção e diferença) de dois ou mais sólidos.
+REFERÊNCIA
+AZEVEDO, Eduardo; CONCI, Aura. Computação Gráfica: teoria e prática. Rio de Janeiro: Ed. Campus, 2003.

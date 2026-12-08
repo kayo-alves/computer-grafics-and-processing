@@ -1,0 +1,468 @@
+
+
+===== PÁGINA 1 =====
+
+Fundamentos de imagens digitais
+APRESENTAR OS CONCEITOS INICIAIS SOBRE IMAGENS DIGITAIS, BEM COMO AS OPERAÇÕES QUE PODEM
+SER REALIZADAS COM ELAS. ALÉM DISSO, SERÁ FEITA UMA INTRODUÇÃO AO SISTEMA PROEIKON, QUE É
+DESTINADO À MANIPULAÇÃO DE IMAGENS DIGITAIS.
+AUTOR(A): PROF. DANIEL TREVISAN BRAVO
+ Introdução
+Uma imagem pode ser considerada uma distribuição de energia luminosa em uma posição espacial. Na Figura abaixo, pode-se
+observar que a iluminação distribui energia sobre o objeto. Parte dessa energia luminosa é absorvida pelo objeto, parte é
+transmitida e parte é refletida, sendo capturada pela câmera.
+Legenda: FORMAçãO DA IMAGEM POR MEIO DE CâMERA
+Dessa forma, tem-se que a imagem formada na câmera pode ser expressa por uma função de cada ponto (x,y):
+                                                                               
+
+
+===== PÁGINA 2 =====
+
+onde i(x,y) é a quantidade de luz que incide e r(x,y) a quantidade de luz refletida. A função f(x,y) descreve a energia luminosa
+da imagem na coordenada espacial (x,y). Essa função é convertida em sinal elétrico pelo dispositivo de captura e transmitida
+para um computador.
+Uma imagem, para ser processada pelo computador, deve ser representada em um formato adequado: matriz de números
+inteiros não-negativos. Para tanto, deve ser feita a digitalização da imagem, na qual o sinal analógico deve ser submetido a
+uma discretização espacial e em amplitude.
+Dentro desse contexto, existem dois conceitos importante relacionados à imagem digital: amostragem da imagem
+e quantização de cada um dos seus pixels.
+A amostragem é o processo de discretização espacial. A imagem analógica é convertida em uma matriz MxN, cada qual
+denominado pixel, sendo que maiores valores de MxN implicam em uma imagem de maior resolução. Dessa forma, a taxa de
+amostragem determina quantos pixels terá a imagem. Para tanto, é feita uma amostragem de f(x,y) nas direções x e y, gerando
+a seguinte matriz:
+Nessa representação de uma imagem como uma matriz de pixels bidimensional, os índices da matriz são valores inteiros que
+especificam a linha e a coluna na matriz. O pixel (0,0) está localizado no canto superior esquerdo da imagem. As posições
+dos pontos no plano da imagem têm coordenadas x e y. A coordenada y corresponde à direção vertical, e a
+coordenada x corresponde à direção horizontal. O eixo y é positivo para baixo e o eixo x positivo para a direita. A Figura
+abaixo mostra essas direções. Nela, a posição do pixel preto indicado pela seta é (7,7).
+
+===== PÁGINA 3 =====
+
+Legenda: REPRESENTAçãO DOS EIXOS X E Y DE UMA IMAGEM
+Tendo a matriz da imagem, representada por f(x,y), em seguida deve ser realizado processo de discretização em amplitude
+(faixa de valores), o qual é denominado quantização. Tal processo consiste em fazer com que cada um destes valores
+de f(x,y) assuma um valor inteiro, na faixa de 0 a 2  – 1, onde n refere-se ao número de bits que cada pixel ocupará na
+memória.
+Com apenas um bit (n = 1) representando o valor do pixel da imagem, podem-se representar imagens descritas apenas por
+duas cores distintas (preto ou branco). Essas imagens em preto e branco são chamadas de imagens binárias. Na Figura abaixo
+é mostrado um exemplo de uma imagem binária, sendo o pixel na cor preta representado por 0 (zero) e o na cor branca por 1
+(um). Embora os computadores tenham cada vez mais capacidade quanto à representação de cores, sistemas binários ainda
+são bastante úteis. Isso porque muitos algoritmos para obtenção de propriedades de imagens binárias são mais facilmente
+entendidos e despendem menos tempo e memória, sendo mais rápidos do que aqueles que envolvem imagens em tons de
+cinza ou coloridas.
+n
+
+===== PÁGINA 4 =====
+
+Legenda: EXEMPLO DE IMAGEM BINáRIA
+Se for usado 1 byte (8 bits) para cada pixel da imagem, pode haver 256 tons diferentes, na faixa de 0 a 2 - 1, ou seja, de 0
+(preto) a 255 (branco). A essas imagens dá-se o nome de imagens em tons de cinza. Na Figura abaixo podem ser observados
+os valores dos pixels da região 5x5 indicada na imagem em tons de cinza.
+Legenda: EXEMPLO DE IMAGEM EM TONS DE CINZA
+8 
+
+===== PÁGINA 5 =====
+
+Para ser possível imagens com maior variedade de tons, é necessário aumentar o número de bits para representar o valor do
+pixel. Quando uma imagem é representada pela composição de três bandas visíveis (RGB) tem-se uma imagem colorida aos
+olhos humanos.
+Imagens coloridas são imagens nas quais os pixels possuem três canais, cada um assumindo uma faixa de valores de acordo
+com o número de bits usado para descrevê-la. Uma imagem de 24 bits bits utiliza três planos de cores separados, com 8 bits
+em cada um, sendo chamada de true color. Uma banda pode especificar a quantidade de vermelho no pixel, enquanto as
+outras bandas registram as cores verde e azul, e assim pode-se criar 2  cores no sistema RGB (aproximadamente 16
+milhões). Na Figura abaixo é possível observar os valores dos pixels, com 3 valores para cada componente do RGB, da região
+indicada na imagem colorida.
+Legenda: EXEMPLO DE UMA IMAGEM COLORIDA
+Propriedades de uma imagem digital
+Definindo formalmente, imagem digital é uma imagem f(x,y) discretizada tanto espacialmente (dimensão MxN) quanto em
+amplitude (valor dos pixels). É uma matriz cujas linhas e colunas identificam um ponto na imagem, cujo valor corresponde ao
+valor de cor da imagem naquele ponto.
+Os relacionamentos entre pixels em uma imagem são importantes. Dentre eles pode-se citar a vizinhança e a conectividade
+entre os pixels, os quais serão abordados a seguir.
+24
+
+===== PÁGINA 6 =====
+
+ 
+Vizinhança entre pixels
+Um pixel p nas coordenadas (x,y) possui quatro vizinhos horizontais e verticais, cujas coordenadas são dadas por
+(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1).
+Esse conjunto de pixels, chamado vizinhanca-de-4 de p, é representado por N (p) e pode ser observado na Figura abaixo.
+Cada pixel está a uma unidade de distância de (x,y), sendo que alguns dos vizinhos de p ficarão fora da imagem digital
+se (x,y) estiver na borda da imagem.
+Os quatro vizinhos diagonais de p (Figura abaixo) possuem como coordenadas
+(x + 1, y+1), (x + 1, y - 1), (x - 1, y + 1), (x - 1, y - 1)
+e são denotados por N (p).
+A união dos pontos de N (p) e N (p) são chamados de vizinhança-de-8 de p (Figura abaixo), representada por N (p).
+Conectividade entre pixels
+A conectividade entre pixels é um conceito importante usado no estabelecimento das bordas de objetos e componentes de
+regiões em uma imagem. Para estabelecer se dois pixels estão conectados, é preciso determinar se eles são, de alguma forma,
+adjacentes (vizinhos-de-4, por exemplo) e se seus níveis de cinza satisfazem um certo critério de similaridade (se são iguais,
+4
+d
+4 d 8
+
+===== PÁGINA 7 =====
+
+por exemplo). Por exemplo, em uma imagem binária com valores 0 e 1, dois pixels podem ser vizinhos-de-4, mas eles não
+são ditos conectados a menos que tenham o mesmo valor.
+Seja V o conjunto de valores de níveis de cinza usados para definir conectividade; por exemplo, em uma imagem binária, V =
+{1} para a conectividade de pixels com valor 1. Consideraremos três tipos de conectividade:
+1. conectividade-de-4: dois pixels p e q, assumindo valores em V, são conectados-de-4 se q está no conjunto N (p).
+2. conectividade-de-8: dois pixels p e q, assumindo valores em V, são conectados-de-8 se q está no conjunto N (p).
+3. conectividade-de-m: dois pixels p e q, assumindo valores em V, são conectados-de-m se
+(a) q está em N (p), ou
+(b) q está em N (p) e o conjunto 
+  for vazio.
+A conectividade mista é uma modificação da conectividade-de-8 introduzida para eliminar as conexões por múltiplos
+caminhos, que frequentemente aparecem quando a conectividade-de-8 é usada. Por exemplo, considere a distribuição de
+pixels mostrada na Figura abaixo em (a). Para V = {1}, os caminhos entre os vizinhos-de-8 do pixel central são mostrados por
+linhas tracejadas na Figura abaixo em (b). Note a ambiguidade nos caminhos de conexão que resultam da conectividade-de-8.
+Essa ambiguidade é removida ao se utilizar a conectividade-de-m, como mostrado na Figura abaixo em (c).
+Operações em Imagens
+Existem três grandes classes distintas de operações em imagens: aquelas que são realizadas pontualmente nos pixels, as que
+são feitas em partes da imagem e aquelas realizadas em toda a imagem.
+As operações em imagens ainda podem ser classificadas quanto ao tipo de operação em aritmética, geométrica, booleana, de
+convolução, linear, não-linear, morfológica etc. A seguir, algumas operações serão abordadas independentemente da forma de
+classificação.
+Operações Pontuais
+Operações pontuais são operações em que um pixel na posição (x , y ), da imagem resultante, depende apenas do pixel, na
+imagem original, que se encontra nas mesmas coordenadas. Na Figura abaixo é mostrado um esquema dessas operações
+pontuais em imagens, sendo Op uma operação qualquer e P refere-se a essa operação como pontual em função apenas da
+posição do pixel (x , y ) e seu tom f(x , y ).
+4
+8
+4
+d
+i i
+i i i i
+
+===== PÁGINA 8 =====
+
+Legenda: ESQUEMA DE OPERAçõES PONTUAIS EM IMAGENS
+Dentre as operações pontuais em imagens, destacam-se as funções aplicadas para o realce de imagens. O realce de imagens é
+utilizado, principalmente, para obter imagens que sejam melhor percebidas pelo sistema visual humano. As funções mais
+utilizadas são: negativo, o operador logarítmico e o operador da potência.
+Negativo da imagem
+A ideia desse tipo de operação pontual é reverter os tons de cinza da imagem. Para codificar esse tipo de transformação deve-
+se determinar a operação OpP(f(x , y )) e aplicar pixel a pixel. Assim, a operação é definida como:
+                                                             
+Na Figura abaixo, em (a), é mostrada a imagem original e, em (b), é mostrada a imagem resultante da aplicação da operação
+negativo.
+i i
+
+===== PÁGINA 9 =====
+
+Legenda: EXEMPLO DA APLICAçãO DO NEGATIVO EM IMAGENS
+Operador logarítmico
+A ideia desse tipo de operação pontual é realçar pixels com valores mais baixos. Para codificar esse tipo de transformação
+deve-se determinar a operação OpP(f(x , y )) e aplicar pixel a pixel. Assim, a operação é definida como:
+                                                                               
+onde c é uma constante que pode ser definida com base na intensidade máxina encontrada na imagem.
+Na Figura abaixo é mostrada a imagem original (entrada) e é mostrada a imagem resultante (saída) da aplicação da operação
+logarítmica.
+i i
+
+===== PÁGINA 10 =====
+
+Legenda: EXEMPLO DA APLICAçãO LOGARíTMICO EM IMAGENS
+Operador potência
+Funciona de forma semelhante à logarítmica, normalmente realçando pontos de baixa intensidade luminosa. Para codificar
+esse tipo de transformação deve-se determinar a operação OpP(f(x , y )) e aplicar pixel a pixel. Assim, a operação é definida
+como:
+                                                                               
+onde c é uma constante e 
+  é a potência a qual se deseja elevar o nível de intensidade luminosa de f(x,y).
+Na Figura abaixo, em (a), é mostrada a imagem original e, em (b), é mostrada a imagem resultante da aplicação da operação
+potência.
+i i
+
+===== PÁGINA 11 =====
+
+Legenda: EXEMPLO DA APLICAçãO DO OPERADOR DE POTêNCIA EM IMAGENS
+Operações Aritméticas e Lógicas em imagens
+Pode-se manipular numericamente uma imagem empregando operações aritméticas diretamente nos valores dessas matrizes.
+As operações locais pixel a pixel de duas imagens podem ser descritas pela expressão:
+                                                                           Z = X OpP Y
+onde X e Y são imagens (na forma de matrizes), Z é uma matriz ou imagem resultante e OpP é um operador aritmético (como
+soma, subtração, multiplicação, resto ou divisão).
+Considere, como exemplo, que X e Y sejam as matrizes que identificam o valor de cada pixel de duas pequenas imagens de
+mesmas dimensões, mostradas na Figura abaixo.
+
+===== PÁGINA 12 =====
+
+Legenda: EXEMPLO DA OPERAçãO DE ADIçãO DE IMAGENS
+O processamento pixel a pixel dessas imagens com um operador aritmético produzirá uma terceira imagem Z cujos pixels
+serão o resultado de X OpP Y para cada elemento de X e Y resultante da operação OpP.
+A Figura abaixo apresenta duas imagens em tons de cinza. Na Figura, em (a), denominada X, pode-se observar a forma de um
+cálice no tom 160 sobre um fundo no tom 128. Já, na Figura, em (b), denominada Y, há um círculo no tom 64, também sobre
+um fundo mais escuro, no tom 32.
+Legenda: REPRESENTAçãO DE DUAS IMAGENS EM TONS DE CINZA (X E Y)
+Na Figura abaixo, os números nas diversas regiões da representam os valores dos níveis de cinza correspondentes na região
+após as operações de soma (em a) e subtração (em b). Quando as imagens possuem ruído aleatório, a contribuição do ruído
+não se soma; logo, ao se somarem as imagens, esse ruído tende a diminuir. O principal uso da adição de imagens é realizar
+
+===== PÁGINA 13 =====
+
+uma média de imagens com o objetivo de diminuir o efeito do ruído. Quando uma imagem possui um objeto em um ambiente
+com iluminação irregular, a subtração de uma imagem apenas do ambiente iluminado irregularmente sem o objeto ajuda a
+corrigir o efeito irregular da iluminação.
+Legenda: AS OPERAçõES DE ADIçãO E SUBTRAçãO COM AS IMAGENS X E Y
+De forma análoga às operações aritméticas, as operações lógicas (ou booleanas) realizadas sobre a imagem também são feitas
+pixel a pixel. Tais operações podem ser aplicadas em imagens com qualquer número de níveis de cinza, mas são mais bem
+compreendidas quando vistas em imagens binárias (0 e 1).
+As operações lógicas são ferramentas básicas no processamento de imagens para extração de características e análise de
+formas. Todas as operações lógicas conhecidas podem ser aplicadas entre imagens, inclusive a operação do complemento
+(NOT), que é uma operação unária, isto é, que requer apenas um operando.
+As imagens da Figura abaixo correspondem às mesmas utilizadas para exemplificar as operações de soma e subtração, mas
+agora vistas na forma binária, sendo que os dois objetos representados com o tom preto têm valor zero, e o fundo, valor um.
+Em seguida, são mostradas as imagens resultantes das operações binárias entre as imagens X e Y.
+
+===== PÁGINA 14 =====
+
+Legenda: OPERAçõES BOOLEANAS EM IMAGENS
+Prática - Introdução ao sistema Proeikon
+O sistema ProEikon foi desenvolvido pelo Departamento de Engenharia de Sistemas Eletrônicos da USP e é composto por um
+conjunto de classes, rotinas e ?operadores sobrecarregados? para processamento de imagens e visão computacional (PAIV)
+escrito em C++. O manual do sistema, bem como as instruções para instalação está disponível
+em http://www.lps.usp.br/hae/software/manual-proeikon.pdf (http://www.lps.usp.br/hae/software/manual-proeikon.pdf).
+
+===== PÁGINA 15 =====
+
+O Sistema ProEikon está dividido em duas partes: Biblioteca ProEikon e Programas ProEikon. A Biblioteca ProEikon
+consiste de rotinas para PAIV. Utilizando a Biblioteca ProEikon, já foram escritos quase 300 programas para PAIV. Estes
+programas constituem Programas ProEikon. As categorias que serão utilizadas aqui são as seguintes:
+Categoria BIN: Programas para processar imagens binarias.
+Categoria GRY: Programas para processar imagens grayscale.
+Categoria COR: Programas para processar imagens coloridas.
+Funções para leitura e impressão de imagens 
+A Biblioteca ProEikon lê uma imagem por meio da função "le" e grava por meio da função "imp". A função "le" identifica o
+formato de imagem por meio do cabeçalho (sem recorrer ao sufixo do nome do arquivo) e faz as conversões internas
+necessárias para armazenar ?razoavelmente? a imagem lida dentro da classe especificada.
+Por exemplo, suponha que foi lida uma imagem binária "imgbinaria.bmp" e armazenada numa classe IMGBIN. A função "le"
+faz a leitura da imagem pelo arquivo e a converte, automaticamente, em uma matriz, denominada neste exemplo por "img". 
+IMGBIN img;
+le(img,"imgbinaria.bmp");
+A função "imp" identifica o formato de imagem de saída desejado, analisando a classe de imagem e o sufixo do nome do
+arquivo especificado. A imagem "imgsaida.bmp" é gerada, a partir da matriz "img", no mesmo diretório onde o arquivo-fonte
+está armazenado.
+IMGBIN img;
+imp(img,"imgsaida.bmp"); 
+Os mesmos procedimentos para leitura e escrita são aplicados às imagens em tons de cinza (IMGGRY) e coloridas
+(IMGCOR).
+Manipulação de imagens binárias no sistema Proeikon
+No programa abaixo é criada uma imagem binária 240x320. Esta imagem é preenchida com listras verticais e é impressa na
+imagem resultante em ?imgbin.bmp? (Figura abaixo). A declaração IMGBIN a(240,320) cria imagem binária 240x320. As
+funções membros a.nl() e a.nc() informam número de linhas e de colunas da imagem a. Valor 0 ou false indica preto. Valor 1
+ou true indica branco. A imagem binária pode ser impressa em formato BMP (não-compactado 1 bit por pixel) ou TXT ou
+PBM (PBM=binário e PBM1=texto). O formato de saída é especificado pelo sufixo do nome do arquivo. Os formatos TXT e
+PBM-texto podem ser lidos e editados em qualquer editor de textos.
+
+===== PÁGINA 16 =====
+
+1. #include <proeikon>
+2. int main()
+3. { 
+4.  IMGBIN a(240,320);
+5.  for (int l=0; l<a.nl(); l++)
+6.     for (int c=0; c<a.nc(); c++)
+7.       if (c%5==0) a(l,c)=preto;
+8.       else a(l,c)=branco;
+9.  imp(a,"imgbin.bmp");
+10. }
+Manipulação de imagens em tons de cinza no sistema Proeikon
+O programa abaixo lê a imagem "imgbin.bmp", criada pelo programa anterior, e converte-a numa imagem grayscale (tons de
+cinza). Esta conversão é automática, sendo que basta ler uma imagem binária na classe IMGGRY. A Biblioteca-ProEikon
+detecta automaticamente o formato de imagem de leitura pela informação de cabeçalho da imagem (não leva em conta o
+sufixo do arquivo). Os formatos de imagens grayscale que podem ser lidos para IMGGRY são: TXT, TGA (não-compactado 1
+byte por pixel com ou sem palette), JPG e PGM (binário ou texto). Outros tipos de imagens podem ser lidos para IMGGRY
+com conversão automática (como a imagem BMP binária do exemplo).
+Depois de ler, cria degradê de tonalidades de cinza.
+Finalmente, imprime a imagem obtida em “imggry.tga” (Figura abaixo). IMGGRY pode ser impresso em formato TXT, TGA
+(não-compactado sem palette), JPG e PGM (PGM=binário ou PGM1=texto). O formato de imagem é especificado pelo
+sufixo. 
+
+===== PÁGINA 17 =====
+
+1. #include <proeikon>
+2. int main()
+3. { 
+4. IMGGRY a;
+5.   le(a,"imgbin.bmp");
+6.   for (int l=0; l<a.nl(); ++l)
+7.     for (int c=0; c<a.nc(); ++c)
+8.       if (a(l,c)==255)
+9.         a(l,c)=(16*l)%256;
+10.   imp(a,"imggry.tga");
+11. }
+Manipulação de imagens coloridas no sistema Proeikon
+O programa abaixo lê a imagem "imggry.tga" gerada pelo programa anterior, converte-a numa imagem colorida, cria degradê
+colorido, e grava a imagem resultante em 'imgcor.jpg" (Figura abaixo). 
+A função "le" identifica automaticamente o tipo de arquivo (imagem grayscale) e faz conversão conveniente para torná-lo
+imagem colorida. Os formatos de imagens coloridas que podem ser lidos para IMGCOR são: TXT, TGA não-compactado 3
+bytes por pixel, TGA não-compactado 1 byte por pixel com palette, JPG e PPM (binária ou texto). Outros tipos de imagens
+podem ser lidos para IMGCOR com conversão automática.
+As componentes de cor R, G e B são acessadas por meio das funções-membros r(), g() e b().
+Uma classe IMGCOR pode ser impressa como TXT, TGA não-compactado 3 bytes por pixel, JPG e PPM (PPM=binário,
+PPM1=texto). O formato é especificado pelo sufixo do nome do arquivo. No caso de JPG, a imagem pode ser gravada com
+qualidade de 1 (muita compressão, pouca qualidade) até 99 (pouca compressão, boa qualidade). A qualidade deve ser
+especificada após o sufixo. Se a qualidade não for especificada, a imagem será gravada com qualidade 90, por default. 
+
+===== PÁGINA 18 =====
+
+1. #include <proeikon>
+2. int main()
+3. { 
+4. IMGCOR a;
+5.   le(a,"imggry.tga");
+6.   for (int l=0; l<a.nl(); ++l)
+7.     for (int c=0; c<a.nc(); ++c) {
+8.       a(l,c).r()=(5*c)%256;
+9.       a(l,c).g()=(10*c)%256;
+10.     }
+11.   imp(a,"imgcor.jpg");
+12. }
+Operações pontuais no sistema Proeikon
+A seguir, serão demonstrados exemplos de programas que realizam as seguintes operações pontuais: negativo, operador
+logarítmico e operador potência.
+Negativo da imagem
+No programa abaixo é aplicada a transformação de negativo na imagem. Para tanto, deve ser passado como argumentos para o
+programa a imagem de entrada e  a imagem de saída. A categoria IMGFLT converte os valores dos pixels (0 a 255) em
+valores reais de 0 a 1.
+ 
+
+===== PÁGINA 19 =====
+
+1. #include <proeikon>
+2.  
+3. int main(int argc, char** argv)
+4. { 
+5. IMGFLT r;
+6. le(r,argv[1]);
+7. IMGFLT s(r.nl(),r.nc());
+8. if(argc!=3){
+9.    printf("Erro Sintaxe!!\nNeg img_ent.jpg img_saida.jpg");
+10.    exit(1);
+11.         }
+12.  //Calcula a Transformacao Negativo para todos os pixels da imagem de entrada 
+13.  //armazenando-os na imagem de saida 
+14.    for(int x=0 ; x<r.nl() ; x++){
+15.           for(int y=0 ; y<r.nc() ; y++){
+16.        s(x,y)=1.0-r(x,y);
+17.           }
+18.  }
+19.  imp(s,argv[2]);
+20.   return 0;
+21. }
+Operador logarítmico no sistema Proeikon
+No programa abaixo é aplicada a transformação de logaritmo na imagem. Para tanto, deve ser passado como argumentos para
+o programa a imagem de entrada, a imagem de saída e a constante C.
+
+===== PÁGINA 20 =====
+
+1. #include <proeikon>
+2.  
+3. int main(int argc, char** argv)
+4. { 
+5. float c=1.0;
+6. IMGFLT r;
+7. le(r,argv[1]);
+8. IMGFLT s(r.nl(),r.nc());
+9. if(argc!=4){
+10.    printf("Erro Sintaxe!!\nlog img_ent.jpg img_saida.jpg const");
+11.    exit(1);
+12.     }
+13.     else{
+14.   sscanf(argv[3],"%f",&c);
+15.     }
+16.  //Calcula a Transformacao Logaritmo para todos os pixels da imagem de entrada 
+17.  //armazenando-os na imagem de saida 
+18.    for(int x=0 ; x<r.nl() ; x++){
+19.           for(int y=0 ; y<r.nc() ; y++){
+20.            s(x,y)=c*(float)log10(1+abs(r(x,y)));
+21.           }
+22. }
+23.  imp(s,argv[2]);
+24.   return 0;
+25. }
+Operador potência no sistema Proeikon
+No programa abaixo é aplicada a transformação de potência na imagem. Para tanto, deve ser passado como argumentos para o
+programa a imagem de entrada, a imagem de saída, a constante C e o expoente beta.
+
+===== PÁGINA 21 =====
+
+1. #include <proeikon>
+2.  
+3. int main(int argc, char** argv)
+4. { 
+5. float c=1.0, beta=0.9;
+6. IMGFLT r;
+7. le(r,argv[1]);
+8. IMGFLT s(r.nl(),r.nc());
+9. if(argc!=5){
+10.    printf("Erro Sintaxe!!\npot img_ent.jpg img_saida.jpg const beta");
+11.    exit(1);
+12.     }
+13.     else{
+14.   sscanf(argv[3],"%f",&c);
+15.   sscanf(argv[4],"%f",&beta);
+16.     }
+17.  //Calcula a Transformacao Potencia para todos os pixels da imagem de entrada 
+18.  //armazenando-os na imagem de saida 
+19.    for(int x=0 ; x<r.nl() ; x++){
+20.           for(int y=0 ; y<r.nc() ; y++){
+21.        s(x,y)=c*(float)pow((double)r(x,y),(double)beta);
+22.           }
+23. }
+24.  imp(s,argv[2]);
+25.   return 0;
+26. }
+Operação lógica em imagens binárias no sistema Proeikon
+No programa abaixo é aplicada a operação lógica de negação em uma imagem binária. Para tanto, deve ser passado como
+argumentos para o programa a imagem de entrada e a imagem de saída.
+
+===== PÁGINA 22 =====
+
+1. #include <proeikon>
+2.  
+3. int main(int argc, char** argv)
+4. {  
+5.   IMGBIN a; 
+6.   le(a,argv[1]);
+7.  
+8.   if(argc!=3){
+9.    printf("Erro Sintaxe!!\nnegacao img_ent.bmp img_saida.bmp");
+10.    exit(1);
+11.     }
+12.  
+13.   for (int l=0; l<a.nl(); l++)
+14.     for (int c=0; c<a.nc(); c++)
+15.          a(l,c)=!a(l,c);
+16.  
+17.  
+18.     imp(a,argv[2]);
+19.     return 0;
+20. }
+ATIVIDADE
+Com relação às imagens  em tons de cinza com 8 bits por pixel, assinale a
+alternativa que NÃO é verdadeira:
+A. cada pixel da imagem será composto por somente um valor.
+B. os valores de níveis de cinza irão variar entre 0 e 255.
+C. o valor do tom de cinza não deve ser negativo
+D. são também conhecidas como imagens binárias.
+ATIVIDADE FINAL
+Quantização consiste em
+A. converter uma imagem analógica em uma matriz com valores negativos.
+B. converter uma imagem analógica em uma imagem com extensão .jpg.
+
+===== PÁGINA 23 =====
+
+C. converter uma imagem analógica em uma matriz MxN, onde M é o número de linhas e N o número de colunas.
+D. escolher o número inteiro L de níveis de cinza permitidos para cada pixel da imagem.
+REFERÊNCIA
+AZEVEDO, Eduardo; CONCI, Aura; LETA, Fabiana R. Computação Gráfica: teoria e prática - Volume 2. Rio de Janeiro: Ed.
+Campus, 2008.
+KIM, Hae Y. "ProEikon: Rotinas e Programas em C++ para Processamento de Imagens e Visão Computacional", disponível
+em http://www.lps.usp.br/~hae/software, acessado em 30/10/2015. 
+MARQUES FILHO, Ogê; VIEIRA NETO, Hugo. Processamento Digital de Imagens. Rio de Janeiro: Brasport, 1999.
+GONZALEZ, Rafael C.; WOODS, Richard E. Processamento de imagens digitais. São Paulo: Edgard Blucher, 2000.

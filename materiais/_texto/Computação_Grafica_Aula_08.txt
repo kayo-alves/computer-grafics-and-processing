@@ -1,0 +1,108 @@
+
+
+===== PÁGINA 1 =====
+
+Projeções geométricas
+APRESENTAR O CONCEITO, OS TIPOS E APLICAÇÕES DE PROJEÇÕES GEOMÉTRICAS EM COMPUTAÇÃO
+GRÁFICA.
+AUTOR(A): PROF. DANIEL TREVISAN BRAVO
+Introdução
+Na maioria das aplicações de Computação Gráfica, as imagens são visualizadas em dispositivos gráficos bidimensionais (2
+dimensões). Dentre os dispositivos mais usados, destacam-se os monitores, onde as imagens são apresentadas em uma grade
+de pixels, que é uma matriz bidimensional.
+A primeira pergunta que vem à mente é: como apresentar figuras tridimensionais (3D) em um dispositivo bidimensional
+(2D)? A resposta é: aplicar uma projeção. 
+Projeção é o processo de transformação do espaço 3D para o plano 2D. Dessa forma, deve ser criada uma imagem em duas
+dimensões (2D) a partir da cena em três dimensões (3D) que contém os objetos.
+Para gerar a imagem de um objeto 3D, precisamos converter as coordenadas 3D em coordenadas 2D, que correspondam a
+uma visão do objeto de uma posição específica. Esse processo pode ser observado na Figura a seguir.
+ 
+Legenda: EXEMPLO DE PROJEçãO DE UM OBJETO 3D
+
+===== PÁGINA 2 =====
+
+Para que seja feita uma projeção, devem ser considerados três elementos básicos: plano de projeção, raio projetante e centro
+de projeção, os quais são definidos a seguir.
+Plano de projeção: é a superfície onde será projetado o objeto, ou seja, onde ele será representado em 2D.
+Raios de projeção: são as retas que passam pelos pontos do objeto e pelo centro de projeção.
+Centro de projeção: é o ponto fixo de onde os raios de projeção partem.
+Na Figura a seguir um raio de projeção é representado pela reta que une o ponto P à origem do sistema de eixos. Um ponto se
+projeta no plano de projeção quando o raio de projeção intercepta o plano de projeção. Assim, todos os pontos visíveis do
+objeto devem ser projetados no plano de projeção.
+Legenda: ELEMENTOS DO PROCESSO DE PROJEçãO
+Classificação das Projeções
+As projeções geométricas são classificadas conforme o organograma representado pela Figura a seguir.
+
+===== PÁGINA 3 =====
+
+Legenda: CLASSIFICAçãO DAS PROJEçõES
+Projeção Paralela
+Nas projeções paralelas, o centro de projecÌ§aÌ¿o eÌÂ localizado no infinito e todas as linhas de projecÌ§aÌ¿o saÌ¿o
+paralelas entre si. As projeções definidas por raios de projeção paralelos são tradicionalmente usadas em Engenharia e
+desenhos técnicos. Em alguns casos, elas preservam as verdadeiras dimensões do objeto, mas não produzem uma imagem
+realista.
+Elas podem ser oblíquas e ortográficas. 
+Ortográficas: as linhas de projeção são paralelas entre si e perpendiculares ao plano de projeção (Figura a seguir).
+
+
+===== PÁGINA 4 =====
+
+Legenda: PROJEçãO PARALELA ORTOGRáFICA
+ 
+As projeções axonométricas consideram as medidas antes e depois das projeções. Dependendo de como as medidas do objeto
+aparecem no plano de projeção, recebem denominações especiais: isométrica, dimétrica ou trimétrica. Das projeções
+axonométricas, a mais comum e utilizada é a projeção isométrica, na qual o plano de projeção está posicionado em relação
+aos planos do objeto de maneira tal que os três eixos do objeto parecerão ter a mesma mudança nas métricas. Assim, se o
+objeto for um cubo, seus três lados parecerão continuar tendo a mesma medida quando projetados. Na projeção isométrica, os
+ângulos no plano de projeção entre os eixos principais projetados são iguais entre si, e iguais a 120 .
+ 
+Oblíquas: são produzidas por um conjunto de linhas de projeção inclinadas em relação ao plano de projeção de qualquer
+ângulo (Figura a seguir).
+ 
+Legenda: PROJEçãO PARALELA OBLíQUA
+ 
+Quando as linhas de projeção fazem um ângulo de 45 graus com o plano de projeção, os pontos projetados preservam sua
+medida original nas direções não-paralelas ao plano de projeção (Figura a seguir). Essa projeção é chamada de cavaleira e,
+para aplicar esse tipo de projeção, as coordenadas x e y são obtidas por:
+o
+
+===== PÁGINA 5 =====
+
+Legenda: PROJEçãO PARALELA OBLíQUA CAVALEIRA
+ 
+Outro tipo de projeção oblíqua é a cabinet, que faz um ângulo específico com o plano de projeção, de modo a reproduzir
+objetos com uma dimensão da metade do tamanho original. Esse ângulo é tal que tenha tangente=2, ou seja, é de
+aproximadamente 63,4  (Figura a seguir).
+Legenda: PROJEçãO PARALELA OBLíQUA CABINET
+o
+
+===== PÁGINA 6 =====
+
+Projeções Perspectivas
+A projeção perspectiva, ao contrário da projeção paralela, produz uma imagem realista, porém não pode reproduzir suas
+verdadeiras medidas. Nesse tipo de projeção, supõe-se que o observador esteja num ponto (chamado de ponto de referência
+ou ponto de fuga) e que partem linhas imaginárias desse ponto para o interior da cena. Os pontos dos objetos são projetados
+ao longo dessas linhas, e a ilusão de profundidade se dá porque os objetos mais próximos do observador são representados
+maiores do que os objetos mais distantes (Figura a seguir).
+Legenda: PROJEçãO PERSPECTIVA
+Projeções perspectivas com um e dois pontos de fuga (quando um ou dois eixos principais são interceptados pelo plano de
+projeção) são mais comumente usadas em arquitetura e desenho publicitário. Já as projeções com três pontos de fuga são bem
+menos utilizadas, pois adicionam um certo surrealismo à cena, talvez só ocorram ao se visualizar a esquina de um prédio
+altíssimo, quando até mesmo as linhas na direção de sua altura deixarão de ter a aparência de paralelas.
+As projeções perspectivas são as mais utilizadas nos softwares e linguagens para modelagem 3D.
+ 
+Exercício sobre Projeções
+Considerando o objeto 3D representado pela Figura abaixo, calcule os pontos 2D utilizando a projeção paralela oblíqua
+cavaleira:
+
+===== PÁGINA 7 =====
+
+ATIVIDADE FINAL
+Com relação à definição de projeção paralela, assinale a alternativa verdadeira:
+A. as linhas de projeção partem de um ponto específico em direção ao centro de projeção
+B. o centro de projeção é localizado no infinito e todas as linhas de projeção são paralelas entre si
+C. os objetos que ficam paralelos ao centro de projeção sempre ficam deformados
+D. supõe-se que o observador esteja num ponto (ponto de fuga) e que partem linhas imaginárias desse ponto para o
+interior da cena
+REFERÊNCIA
+AZEVEDO, Eduardo; CONCI, Aura. Computação Gráfica: teoria e prática. Rio de Janeiro: Ed. Campus, 2003.

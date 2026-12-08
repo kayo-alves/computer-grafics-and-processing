@@ -1,0 +1,207 @@
+
+
+===== PÁGINA 1 =====
+
+Introdução à Computação Gráfica
+INTRODUZIR OS CONCEITOS INICIAIS SOBRE A COMPUTAÇÃO GRÁFICA, BEM COMO O HISTÓRICO E AS
+APLICAÇÕES.
+AUTOR(A): PROF. DANIEL TREVISAN BRAVO
+Introdução
+A conhecida frase “Uma imagem vale mais do que mil palavras” já era proferida muito antes do nascimento dos
+computadores e, portanto, em épocas em que era difícil imaginar a possibilidade de que desenhos poderiam um dia vir a ser
+criados e interpretados automaticamente. Hoje, por meio da Computação Gráfica, isto, e muito mais, faz parte do dia-a-dia de
+inúmeras pessoas, desde os apaixonados por videogames até os projetistas de aviões. Existe uma característica do ser
+humano, comprovada não só na prática como em estudos científicos, e que é utilizada pela Computação Gráfica: o homem
+consegue absorver e transmitir um número muito maior de informações quando estas se encontram sob a forma de imagens.
+ 
+Definições sobre Computação Gráfica
+A Computação Gráfica é uma área muito ampla e diversificada. Quem pensa que esta é uma área que se resume somente a
+editores gráficos e criação de logotipos, está muito enganado. Formalmente, segundo a ISO, a Computação Gráfica é definida
+como um conjunto de métodos e técnicas para transformar dados em imagem por meio de um dispositivo gráfico via
+computador. A Figura a seguir ilustra a definição sobre a Computação Gráfica. 
+Legenda: DEFINIçãO DE COMPUTAçãO GRáFICA: CONVERSãO DE DADOS EM IMAGENS
+
+===== PÁGINA 2 =====
+
+A maioria destes métodos e técnicas são algoritmos que foram idealizados a partir de definições matemáticas que estudamos
+na geometria analítica e espacial. Um bom exemplo disso se dá pela seguinte questão: Como uma reta é traçada no monitor?
+Aparentemente parece simples desenhar uma reta, mas o que está por trás deste desenho são algoritmos cuja fundamentação
+está baseada na teoria da equação da reta. A matemática pode parecer um monte de números aglomerados em equações que se
+destinam apenas à construção de objetos concretos, mas isso não é verdade. De acordo com Stephen Hawking, a matemática é
+a linguagem do homem com a natureza, e é exatamente aí que entram os computadores. A habilidade de simular a natureza
+em computadores tem sido objeto de atenção e curiosidade de toda a comunidade científica. 
+Mas não se preocupe em ter que se aprofundar na matemática para entender a Computação Gráfica, pois este curso está
+focado na utilização destes algoritmos para a geração de imagens. 
+Hoje em dia, a Computação Gráfica proporciona um maior poder de abstração, ajudando na criação de imagens complexas e,
+em muitos casos, não imaginadas. Muitas imagens que, às vezes, são quase que impossíveis de serem expressas no papel,
+podem ser geradas por meio de algoritmos que se utilizam de fórmulas matemáticas extremamente difíceis de serem
+resolvidas manualmente. É por este e por vários motivos que esta é uma área que vem sendo estudada e aprimorada no
+decorrer dos anos e isso pode ser notado pela análise do histórico, que será apresentado no tópico a seguir.
+ 
+Histórico
+Quem acha que a Computação Gráfica é recente está muito equivocado. Desde a década de 50, esta área vem se
+desenvolvendo e se tornando muito utilizada, principalmente no entretenimento. Atualmente, a Computação Gráfica é
+altamente interativa: o usuário controla o conteúdo, a estrutura e a aparência dos objetos e suas imagens visualizadas na tela,
+usando dispositivos como o teclado e o mouse. Entretanto, até o início dos anos 80, a Computação Gráfica era uma disciplina
+restrita e altamente especializada. Devido principalmente ao alto custo do hardware, poucos programas aplicativos
+exploravam gráficos. O advento dos computadores pessoais de baixo custo, como o IBM-PC e o Apple Macintosh, com
+terminais gráficos de varredura (raster graphics displays), popularizou o uso de gráficos na interação usuário-computador.
+Devido ao barateamento dos computadores, começou o desenvolvimento de impressoras e da tecnologia CRT, base dos
+dispositivos de exibição. Podemos dizer, então, que a Computação Gráfica evoluiu juntamente com a tecnologia, pois quanto
+mais qualidade os equipamentos adquiriam, mais pesquisas eram feitas para aprimorar os algoritmos a fim de gerar imagens
+com qualidade compatível e este fato vem acontecendo no decorrer das décadas.
+ 
+Década de 50:
+Parece existir consenso entre os pesquisadores da história da Computação Gráfica de que o primeiro computador a possuir
+recursos gráficos de visualização de dados numéricos foi o Whirlwind, desenvolvido pelo MIT. Na Figura abaixo é mostrado
+este equipamento, que foi desenvolvido por volta de 1950, com finalidades acadêmicas e, também, possivelmente militares,
+pois na mesma década o comando de defesa aérea dos Estados Unidos desenvolveu um sistema de monitoramento e controle
+de vôos, SAGE (Semi-Automatic Ground Environment), que convertia as informações capturadas pelo radar em imagem em
+um tubo de raios catódicos (na época uma invenção recente), utilizando ainda uma caneta luminosa (light pen).
+
+===== PÁGINA 3 =====
+
+ 
+Década de 60:
+Uma das mais importantes publicações de Computação Gráfica até hoje, a tese do Dr. Ivan Sutherland (Sketchpad – a man-
+Machine Graphical Communication System), no início da década de 60, chamou a atenção das indústrias automobilísticas e
+aeroespaciais americanas.
+Os conceitos de estruturação de dados, bem como o núcleo da noção de Computação Gráfica interativa levaram a General
+Motors a desenvolver o precursor dos primeiros programas de CAD.
+Logo em seguida, diversas outras grandes corporações americanas seguiram este exemplo sendo que no final da década de 60
+praticamente toda a indústria automobilística e aeroespacial utilizava-se de softwares CAD.
+Em 1967, surge o primeiro simulador de vôo desenvolvido pela NASA. Em 1969 a Xerox desenvolve a Interface gráfica
+(GUI). O primeiro vídeo game foi o PONG, da Atari.
+ 
+Década de 70:
+Na década de 70, outro fator foi fundamental para o desenvolvimento da Computação Gráfica: o surgimento da tecnologia de
+circuitos integrados. Isto permitiu o barateamento e a conseqüente popularização das máquinas, em especial dos PC’s
+(Personal Computer). Com o fim da idéia de que os fabricantes de computadores deveriam fornecer apenas a máquina e o
+sistema operacional e que os usuários é que deveriam escrever seus próprios aplicativos, houve a popularização dos
+aplicativos prontos e integrados como planilhas, editores gráficos, processadores de imagens, bancos de dados, entre outros.
+Isto permitiu a popularização da Computação Gráfica, na medida em que estes aplicativos possibilitaram que um usuário
+comum, sem conhecimento ou tempo para desenvolver aplicativos gráficos (nem sempre tão simples de serem programados),
+pudesse utilizar as facilidades dos mesmos.  Além disso, vários pesquisadores desenvolveram novas técnicas e algoritmos que
+são utilizados até hoje. Outros fatos importantes dessa década foram: o reconhecimento da Computação Gráfica como área
+específica da Ciência da Computação e o surgimento dos congressos específicos na área.
+ 
+Década de 80:
+A maior contribuição para o desenvolvimento da Computação Gráfica na década de 80 foi o surgimento, e a queda de preço
+no final da década, das estações de trabalho (workstations), como a SUN e a Silicon Graphics, e o surgimento de dispositivos
+para interação em três dimensões. Nessa mesma época, surgiram diversas técnicas de iluminação e a criação, em 1987, da
+cabeça falante Max Headroom, utilizada em um programa de TV da Inglaterra para simular expressões faciais humanas e
+apresentar o programa.
+ 
+Década de 90:
+Na década de 90, houve um crescimento da capacidade das estações gráficas e começaram a ser popularizados os dispositivos
+para interação em 3D (realidade virtual). Outro fato importante foi o amadurecimento da Computação Gráfica com imagens
+impressionantes como no filme Jurassic Park, em 1993. Quem não se lembra da perfeição nas cenas de movimentos dos
+
+===== PÁGINA 4 =====
+
+dinossauros? Não poderíamos deixar de citar o filme O Exterminador do Futuro 2, com a utilização de um personagem
+computadorizado, e ToyStory, o primeiro longa-metragem 3D, em 1995.
+ 
+2001 até os dias atuais:
+Em 2001, são lançados diversos sucessos, como Shrek, com novos métodos de criação e animação de imagens 3D, além dos
+filmes Final Fantasy e Matrix Reloaded, sendo este último com personagens virtuais, dentre outras coisas, para cenas de
+risco. Um dos segmentos que mais tem se desenvolvido e fornecido suporte para o desenvolvimento e o aperfeiçoamento de
+novas tecnologias na área de computação gráfica é o dos jogos. Utilizando-se dos mais modernos recursos de computação
+gráfica disponíveis e alicerçando financeiramente o desenvolvimento de novas tecnologias, a indústria dos jogos em
+computador tem contribude diversas maneiras para a melhoria da qualidade de vida da humanidade. O desenvolvimento da
+computação gráfica baseado nessas atividades tem realimentado o avanço em áreas como a medicina, a exploração espacial e
+do planeta, as artes, a pesquisa histórica, a visualização científica, a segurança pública, a educação, para citar umas poucas.
+Em verdade, é praticamente impossível eleger uma ramo da atividade humana em que a computação gráfica não tenha ou
+possa vir a ter um importante papel a desempenhar.
+ 
+Aplicações
+            A Computação Gráfica não é mais uma raridade: é parte essencial de qualquer interface com o usuário, é
+indispensável para a visualização de dados em 2D e 3D e tem aplicações em áreas como educação, ciências, engenharia,
+medicina, publicidade, lazer, militar, entre outros. Além disso, ela está a um passo de um mundo novo, repleto de aplicações,
+ainda desconhecidas, e muitas oportunidades de trabalho para designers, modeladores, animadores, iluminadores e
+programadores. Isso acaba impulsionando-a para o desenvolvimento de diversas aplicações 3D, hoje restritas a jogos. Para
+tanto, foram criadas, em diversos países, inclusive no Brasil, ferramentas capazes de simular fenômenos físicos, facilitar a
+criação de cenários, entre outros infinitos recursos que podem ser criados por qualquer pessoa.
+            Algumas das aplicações mais evidentes no momento são os mercados em realidade virtual para projetos
+arquitetônicos. É consenso que os ambientes 3D estão modificando os atuais sistemas operacionais, os bancos de dados e
+todos os componentes de interface que deverão ser recriados para esse novo mundo.
+A seguir estão listadas algumas das principais aplicações da Computação Gráfica:
+ 
+CAD: sem dúvida a mais importante área da Computação Gráfica, o CAD consiste basicamente de sistemas capazes de
+auxiliar um projetista (mecânico, elétrico, civil, etc.) a desenvolver suas idéias de forma mais rápida. Os sistemas de CAD
+são normalmente entendidos como programas capazes de fazer desenhos, pois com um CAD o processo de criação e,
+principalmente, de alteração de desenhos fica muito facilitado. Porém, CAD não é somente isto. Um dos principais avanços
+que alguns destes sistemas trazem em relação ao processo original do projeto é sua capacidade de fazer simulações. Por
+exemplo, existem sistemas capazes de determinar o comportamento de uma laje de concreto quando esta for submetida a um
+
+===== PÁGINA 5 =====
+
+certo esforço, outros programas podem mostrar como ficaria a iluminação de uma sala com a colocação de uma janela em
+uma certa parede.
+ 
+CAM: é um complemento importantíssimo do CAD. Por exemplo, com o programa de CAM é possível, a partir das
+especificações feitas em um CAD, comandar uma serra para cortar uma chapa de metal com grande precisão.
+ 
+Desktop Publishing: em português Editoração Eletrônica, o Desktop Publishing consiste na editoração de publicações por
+computador, com a mesma qualidade que o processo convencional. Com os programas de Editoração Eletrônica é possível,
+antes de ter-se o material impresso por uma gráfica, obter-se uma idéia precisa de como ficará o produto final. Desta maneira,
+as alterações podem ser feitas com facilidade antes mesmo da impressão do primeiro exemplar. O que, sem dúvida, diminui
+os custos de produção e aumenta a qualidade da publicação.
+ 
+Visualização: este campo é de grande importância dentro da Computação Gráfica e consiste basicamente na geração, na tela,
+de imagens a partir de um conjunto de dados. Quando estes são tridimensionais exigem a determinação de um ponto de vista
+e de um tipo de projeção, podendo a imagem ser apresentada com diferentes níveis de realismo. A Visualização Científica,
+aplicação de técnicas sofisticadas da Computação Gráfica para produzir imagens de fenômenos/dados físicos complexos, está
+emergindo como uma forte ferramenta permitindo que cientistas e pesquisadores simulem os problemas em estudo,
+interpretem seus dados e progridam na compreensão da solução. A visualização é freqüentemente o único meio pelo qual os
+cientistas podem trabalhar com a grande quantidade de dados bi e tridimensionais gerados por laboratórios ou obtidos através
+de dispositivos de medida. A quantidade de dados é tão grande que entendê-los sem visualizá-los é quase impossível.
+ 
+Animação e Simulação: filmes animados por computador que representam o comportamento de objetos reais ou simulados
+estão tornando-se muito populares. A produção de desenhos animados também já está utilizando os computadores para acabar
+com alguns trabalhos rotineiros. Os simuladores geram visões não só de uma cena fixa onde há, por exemplo, carros em
+movimento, mas também de efeitos especiais como nuvens, fogo, entre outros.
+ 
+Interfaces com o usuário: a maioria dos aplicativos que rodam em computadores pessoais ou workstations (estações de
+trabalho), e até aqueles que rodam em terminais conectados a computadores compartilhados e servidores, têm interfaces com
+o usuário que se baseiam em sistemas de janelas para selecionar itens de menu, ícones e objetos na tela; a digitação é
+necessária apenas para introduzir texto a ser armazenado e manipulado. Processadores de texto, planilhas e programas de
+desktop publishing são aplicações típicas que tiram vantagem das tais técnicas de interface.
+ 
+Cartografia e Sensoriamento remoto: a Computação Gráfica é usada para produzir representações esquemáticas e precisas de
+fenômenos geográficos e naturais a partir de dados medidos. Exemplos incluem mapas geográficos, mapas de relevo, etc.
+ 
+Controle de processos: sistemas de controle de tráfego aéreo e espacial, sistemas de controle de refinarias e de usinas de
+energia mostram graficamente os dados coletados por sensores conectados a componentes críticos dos sistemas, de forma que
+os operadores possam responder adequadamente a condições críticas.
+ 
+
+===== PÁGINA 6 =====
+
+Arte: A arte por computador vem crescendo imensamente nos últimos anos. É possível utilizar novos recursos de
+Computação Gráfica para produzir efeitos artísticos, como a extração de texturas, padrões e estruturas a partir de fotos
+digitalizadas.
+ 
+Gráficos de Apresentação (Presentation Graphics): a utilização de técnicas gráficas para demonstração de resultados, idéias e
+gráficos, com o intuito de mostrar ou transmitir conhecimento específico como, por exemplo, em uma aula, ou reunião, ou na
+construção de material didático.
+ 
+Além dessas aplicações citadas, a área médica encontra na Computação Gráfica uma poderosa aliada. É possível simular o
+corpo humano e obter conclusões a partir disso. Utilizando uma combinação de dados, como os de ressonância magnética,
+ultra-som, ou tomográficos, é possível reconstituir tridimenssionalmente qualquer parte do corpo, focalizando seus elementos
+e possíveis doenças ou distúrbios.
+ATIVIDADE FINAL
+Com relação ao contexto histórico da Computação, assinale a alternativa cuja todas
+as afirmações sejam verdadeiras:
+I - A Computação Gráfica foi reconhecida como área específica da Computação na
+década de 50.
+II – Na década de 80 deu-se início à animação a partir de simulações de expressões
+faciais humanas.
+III – O precursor dos primeiros programas de CAD foi idealizado na década de 60.
+IV – Os primeiros congressos científicos na área surgiram na década de 70. 
+A. I, II e IV.
+B. II, III e IV.
+C. somente a I.
+D. todas as afirmações.
+REFERÊNCIA
+AZEVEDO, Eduardo; CONCI, Aura. Computação Gráfica: teoria e prática. Rio de Janeiro: Ed. Campus, 2003.

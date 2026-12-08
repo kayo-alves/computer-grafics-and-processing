@@ -1,0 +1,116 @@
+
+
+===== PÁGINA 1 =====
+
+Conceitos iniciais: Pixel, Resolução e
+rasterização
+APRESENTAR ALGUNS CONCEITOS INICIAIS ESSENCIAIS PARA QUALQUER SISTEMA E DISPOSITIVO
+GRÁFICO EM COMPUTAÇÃO GRÁFICA.
+AUTOR(A): PROF. DANIEL TREVISAN BRAVO
+Pixel
+É uma palavra criada a partir da expressão em inglês "picture element", que representa a unidade básica da imagem, que pode
+ser controlada individualmente e contém informações sobre cores e intensidade (brilho). Um pixel é um objeto concreto, e
+não abstrato. Isso significa que um pixel pode ter uma superfície, que é dada pela construção física do dispositivo no qual o
+pixel está sendo desenhado. O dispositivo também determina a forma do pixel, e a maioria deles utiliza o sistema cartesiano,
+sendo que sua forma é retangular.
+As propriedades de um pixel são:
+sua posição no plano gráfico e
+sua cor.
+O pixel deve ser encarado como uma unidade lógica e não física. O tamanho físico de um pixel vai depender como a
+resolução da tela foi configurada. Assim, se estiver sendo usada a resolução máxima, um pixel será equivalente a uma
+unidade física do monitor. Porém, para resoluções menores do que a máxima, um pixel será composto por mais de um ponto
+físico na tela.
+ 
+Resolução
+Descreve a quantidade de informação que o equipamento pode apresentar em um determinado instante. A resolução pode ser
+descrita pelo número de pixels apresentados na tela de um monitor, expressos no eixo horizontal e vertical. 
+A forma de uma imagem na tela depende da resolução e do tamanho do monitor. A mesma resolução produzirá uma imagem
+de melhor qualidade, menos reticulada, em um monitor menor, e perderá gradualmente a forma, a medida que forem usados
+modelos maiores. Isso acontece, pois o número de pixels terá de ser espalhado por uma área maior da tela.
+Existe uma relação estreita entre a resolução usada e o tamanho do monitor, a qual pode ser observada na Tabela abaixo.
+
+===== PÁGINA 2 =====
+
+ 
+Sistemas de Cores
+Um sistema de cores é um modelo que explica as propriedades ou o comportamento das cores em um contexto particular. Os
+sistemas de cores podem ser aditivos ou subtrativos. Dentre os sistemas de cores existentes, os mais utilizados são o RGB
+(monitores) e o CMYK (impressoras coloridas).
+ 
+1. Sistemas de cores RGB
+ 
+É o sistema usado nos monitores de vídeo e televisão, no qual a cor é gerada pela mistura de vários comprimentos de onda
+luminosa provocando uma sensação de cor quando atinge e sensibiliza o olho. É caracterizado como um sistema aditivo de
+cores.
+As cores primárias do sistema RGB são: vermelho, verde e azul. No processo de geração de cores, o preto é gerado pela
+ausência de qualquer cor, indicando que nenhuma luz está sendo transmitida; o branco é a mistura de todas elas, o que indica
+que uma quantidade máxima de vermelho, verde e azul está sendo transmitida (Figura a seguir). 
+Legenda: REPRESENTAçãO DAS CORES PRIMáRIAS NO MODELO RGB
+
+===== PÁGINA 3 =====
+
+Em uma imagem colorida, a representação da cor C de cada pixel da imagem pode ser obtida matematicamente por:
+C = r.R + g.G + b.B,
+Onde R, G e B são as três cores primárias e r, g e b são coeficientes de mistura correspondentes a cada uma das intensidades
+associadas a cada um dos canais RGB. Esses coeficientes de mistura podem ser números reais ou inteiros. A primeira forma é
+mais utilizada para transformação entre espaços de cor, ou consultas em tabelas. A segunda, valores inteiros, é utilizada nas
+aquisições de imagens digitais e em sua armazenagem na forma de arquivos de imagens.
+ 
+2. Sistemas de cores CMYK
+ 
+É um modelo complementar ao modelo RGB, porém destinado a produtos e dispositivos não emissores de luz, tais como as
+impressoras. As cores complementares desse sistema são: Ciano (C), Magenta (M), Amarelo (Y) e Preto (K). No processo
+subtrativo, o branco corresponde a ausência de qualquer cor e o preto é a presença de todas. Outros tipos de cores ainda
+podem ser obtidos por meio de combinação. As cores secundárias, por exemplo, são obtidas pela combinação das
+complementares, duas a duas, em proporções iguais (Figura abaixo). Já as terciárias, podem ser obtidas pela combinação de
+duas primárias em proporções diferentes.
+
+===== PÁGINA 4 =====
+
+Legenda: REPRESENTAçãO DAS CORES PRIMáRIAS NO MODELO CMYK
+Profundidade de Cor
+Descreve a quantidade de bits usados para representar a cor de um único pixel em uma imagem. Este conceito é conhecido
+também como bits por pixel (bpp), particularmente quando especificado junto com o número de bits usados. Quanto maior a
+quantidade da profundidade da cor presente na imagem, maior é a escala de cores disponível.
+A seguir, seguem exemplos de imagens, as quais são classificadas conforme a quantidade de bits por pixel.
+Gray Scale (Tons de Cinza): 8 bits por pixel, ou seja, 2  tons de cinza.8
+
+===== PÁGINA 5 =====
+
+Legenda: EXEMPLO DE IMAGEM COM 256 NíVEIS DE CINZA (GRAY SCALE)
+High Color: 16 bits por pixel, ou seja, 2  cores (65.536 cores).
+ 
+Legenda: EXEMPLO DE IMAGEM COM 65.536 CORES (HIGH COLOR) RGB 16BITS PALETTE" BY RICARDO
+CANCHO NIEMIETZ - OWN WORK. LICENSED UNDER PUBLIC DOMAIN VIA COMMONS -
+HTTPS://COMMONS.WIKIMEDIA.ORG/WIKI/FILE:RGB_16BITS_PALETTE.PNG#/MEDIA/FILE:RGB_16BITS_PALET
+TE.PNG
+16
+
+===== PÁGINA 6 =====
+
+True Color: 24 bits por pixel, ou seja, 2  cores (aproximadamente 16 milhões de cores).
+ 
+Legenda: EXEMPLO DE IMAGEM TRUE COLOR (APROX. 16 MILHõES DE CORES)
+Rasterização
+É o processo de conversão da representação vetorial para a matricial. Grande parte dos dispositivos de entrada e saída usam a
+tecnologia matricial, também denominada tecnologia raster.
+Na Figura a seguir é possível observar a conversão da representação de um triângulo na forma vetorial para a matricial.
+Legenda: PROCESSO DE RASTERIZAçãO DE UMA FIGURA
+ATIVIDADE
+Quantos bits por pixel são necessários para se representar uma imagem TrueColor?
+A. 8 bits.
+B. 24 bits.
+C. 16 bits.
+D. 1 bit.
+24
+
+===== PÁGINA 7 =====
+
+ATIVIDADE FINAL
+Com relação aos sistemas de cores, pode-se dizer que:
+A. no sistema RGB, a cor preta se dá pela presença de todas as cores primárias.
+B. o sistema CMYK é um sistema aditivo de cores.
+C. no sistema RGB, a cor branca se dá pela presença de todas as cores primárias.
+D. no sistema CMYK, a cor branca se dá pela presença de todas as cores que compõem o sistema.
+REFERÊNCIA
+AZEVEDO, Eduardo; CONCI, Aura. Computação Gráfica: teoria e prática. Rio de Janeiro: Ed. Campus, 2003.

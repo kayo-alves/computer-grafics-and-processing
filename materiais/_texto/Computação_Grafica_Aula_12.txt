@@ -1,0 +1,365 @@
+
+
+===== PÁGINA 1 =====
+
+Filtros Digitais
+APRESENTAR O CONCEITO DA OPERAÇÃO DE CONVOLUÇÃO COM MÁSCARAS E, EM SEGUIDA, OS FILTROS
+DIGITAIS MAIS UTILIZADOS EM PROCESSAMENTO DE IMAGENS. NA PARTE PRÁTICA, SERÃO
+APRESENTADOS EXEMPLOS DAS APLICAÇÕES DOS FILTROS NO SISTEMA PROEIKON.
+AUTOR(A): PROF. DANIEL TREVISAN BRAVO
+Introdução
+Além das operações pontuais, que são executadas pixel a pixel, existem operações realizadas em processamentos orientados à
+vizinhança. Tipicamente, esse tipo de processamento utiliza as operações de convolução com máscaras, em que os termos
+janela e filtros são frequentemente utilizados como sinônimos de máscara. A ideia principal na utilização de máscaras é fazer
+com que o valor atribuído a um pixel seja uma função do seu próprio valor e dos valores de seus vizinhos.
+Antes da apresentação dos principais filtros digitais, será abordado o conceito da operação de convolução com máscaras.
+Operação de Convolução com Máscaras
+Este tipo de operação é realizado pixel a pixel na matriz da imagem por meio da aplicação de uma máscara (janela ou kernel).
+A máscara, na maioria das vezes, é uma matriz com um número ímpar de elementos (por exemplo, uma matriz 3x3).
+A operação de convolução deve ser aplicada à imagem, da esquerda para direita e de cima para baixo, desde o primeiro pixel
+no canto superior esquerdo (0,0) até o último pixel no canto inferior direito. O valor de cada pixel da imagem resultante será
+determinado pela soma dos valores de entrada ao redor do pixel, cada um multiplicado pelo termo correspondente da
+máscara. Para calcular o próximo valor do pixel, a máscara deve ser deslocada e a operação soma deve ser repetida. O
+processo de convolução pode ser representado em imagens digitais como:
+onde n x m é o tamanho da máscara retangular, 0<= (x - i) < n, e 0<= (y - j) < m, e h(i,j) representam cada um dos valores da
+máscara.
+Na Figura abaixo é ilustrado um exemplo da operação de convolução com máscara. Um novo valor, denotado por g(x,y), é
+calculado para o pixel f(x,y) da imagem original a partir da aplicação da máscara S.
+
+===== PÁGINA 2 =====
+
+Legenda: EXEMPLO DA OPERAçãO DE CONVOLUçãO COM MáSCARAS
+Vale ressaltar que a aplicação de uma máscara em cada pixel da imagem é uma tarefa de alto custo computacional. Por
+exemplo, a aplicação de uma máscara de dimensões 3x3 em uma imagem de 256x256 pixels requer nove multiplicações e oito
+adições para cada pixel, resultando em um total de 589.824 multiplicações e 524.288 adições.
+Para reforçar o conceito de convolução com máscaras, abaixo segue um exemplo onde A é a matriz que representa um trecho
+de uma imagem em tons de cinza e B é uma matriz 3x3 que representa a máscara. A matriz C será resultante da aplicação da
+convolução.
+A convolução é realizada em 2 passos:
+1. Espelhamento da máscara: 
+(a) vertical: deve ser feita a troca entre os elementos extremos para cada coluna da matriz. Na matriz B é feita a troca entre o
+valor da posição B(0,0) com o da posição B(2,0); da posição B(0,1) com o da posição B(2,1) e da posição B(0,2) com o da
+posição B(2,2). A matriz B', após o espelhamento vertical, é
+
+
+===== PÁGINA 3 =====
+
+(b) horizontal: deve ser feita a troca entre os elementos extremos para cada linha da matriz B'. Na matriz B' é feita a troca
+entre o valor da posição B'(0,0) com o da posição B'(0,2); da posição B'(1,0) com o da posição B'(1,2) e da posição B'(2,0)
+com o da posição B'(2,2). A matriz B'', após o espelhamento horizontal, é
+ 
+2. A matriz B'', resultante do espelhamento de B, deve ser deslocada da esquerda para a direita e de cima para baixo. O valor de
+cada pixel da imagem resultante, representada pela matriz C, será determinado pela soma dos valores de entrada ao redor do
+pixel de referência na posição (x,y), cada um multiplicado pelo termo correspondente da máscara. Para calcular o próximo
+valor do pixel, a máscara deve ser deslocada e a operação soma deve ser repetida.
+(a)
+ 
+
+
+===== PÁGINA 4 =====
+
+(b)
+
+
+===== PÁGINA 5 =====
+
+DICA SOBRE CONVOLUÇÃO COM MÁSCARAS
+Para cada pixel, o cálculo da convolução deve ser feito sempre considerando a matriz original da imagem.
+Filtragem de Imagens
+O uso de filtros em imagens objetiva, principalmente, melhorar a qualidade das imagens por meio da ampliação do seu
+contraste, eliminação de padrões periódicos ou aleatórios (ruídos ou imperfeições das imagens provenientes do processo de
+aquisição, transmissão ou compressão), melhoria no seu foco e acentuação de características.
+Em linhas gerais, pode-se entender filtragem de uma imagem como técnicas de transformações aplicadas a essa imagem,
+pixel a pixel, levando em conta os níveis de cinza de cada pixel e os níveis de cinza dos pixels vizinhos. As técnicas de
+filtragem podem ser divididas em dois tipos: filtragem no domínio espacial e no domínio da frequência.
+Aqui, serão abordadas as técnicas de filtragem no domínio espacial, por serem mais utilizadas e de fácil compreensão.
+Filtragem no domínio espacial
+Os métodos de filtragem que trabalham no domínio espacial operam diretamente sobre os pixels, normalmente utilizando
+operações de convolução com máscaras. O uso de máscaras nas imagens no domínio espacial é usualmente chamado de
+filtragem espacial, e as máscaras são chamadas de filtros espaciais.
+A filtragem de imagem no domínio espacial pode ser expresa como:
+onde f(x ,y ) representa cada pixel da imagem de entrada a ser filtrada, g(x ,y ) cada pixel da imagem na saída, processada, e
+T é um operador sobre f, definido em alguma vizinhança do pixel de posição (x ,y ).
+A escolha dos valores das máscaras é fundamental na determinação do efeito que será produzido pela filtragem. São eles que
+determinam se ela suavizará o ruído, ampliará o contraste ou acentuará formas básicas como pontos, linhas ou contornos.
+Existem vários tipos de filtros espaciais utilizados na suavização e redução dos ruídos entre eles. Dentre os filtros, destacam-
+se os filtros estatísticos (média, moda e mediana), o filtro passa-baixa e o passa-alta.
+Filtro da Média
+O filtro da média é implementado construindo-se uma máscara de convolução n x m com todos seus coeficientes iguais a 1 e
+depois dividindo-se o valor obtido pelo número de pixels da máscara. O objetivo deste filtro é suavizar as imagens, com a
+finalidade de reduzir os ruídos. A desvantagem é que o filtro não preserva as bordas e nem os detalhes finos das imagens.
+i i i i
+i i
+
+===== PÁGINA 6 =====
+
+As máscaras mais utilizadas para a aplicação do filtro da média possuem a dimensão 3x3 e 5x5. São elas:
+Observa-se que, quanto maior a máscara, maior será a área de redução de contraste e maior será a perda de definição da
+imagem. Na Figura abaixo, em (b) e (c), pode-se observar as imagens resultantes da aplicação do filtro da média com as
+máscaras 3x3 e 5x5, respectivamente, sobre a imagem (a) da Figura.
+Legenda: EXEMPLO DA APLICAçãO DO FILTRO DA MéDIA
+Filtro da Moda
+No filtro da moda, as intensidades dos pontos da vizinhança do pixel (x,y), dentro de uma janela da imagem, são ordenadas e
+é tomado como novo valor para f(x,y) o valor g(x,y) mais frequente da vizinhança. Este tipo de filtro elimina ruídos pontuais
+sem alterar as informações da imagem. Mais uma vez, a nova intensidade do pixel g(x,y) será um valor existente na
+vizinhança do pixel ou no próprio pixel, o que colabora para não descaracterizar as cores da imagem.
+Considerando a matriz abaixo como uma subárea de uma imagem, a moda é 20, pois é o valor que mais ocorre dentre os
+valores dos pixels.
+
+
+===== PÁGINA 7 =====
+
+Filtro da Mediana
+No uso do filtro de mediana, o tom do pixel central da janela é substituído pela mediana da intensidade dos pixels situados
+em sua vizinhança. A mediana m de um conjunto de n elementos é o valor tal que metade dos n elementos do conjunto situa-
+se abaixo de m e a outra metade acima de m. Quando n é ímpar, a mediana é o próprio elemento central do conjunto
+ordenado. Se n é par, a mediana é calculada pela média aritmética dos dois elementos mais próximos do centro. Abaixo,
+seguem exemplos do cálculo da mediana para conjuntos de valores.
+ 
+Para n par: conjunto de elementos: 10,2,3,4,9,6
+Ordena-se os elementos: 2,3,4,6,9,10
+Para n par calcula-se a média dos 2 mais próximos do centro: 
+ 2,3,4,6,9,10. Logo, (4 + 6)/2 = 5 é a mediana do
+conjunto.
+ 
+Para n ímpar: conjunto de elementos: 20,15,10,5,2
+Ordena-se os elementos: 2,5,10,15,20. Logo 10 é a mediana do conjunto.
+ 
+Este filtro não faz convolução, mas sim ordena a intensidade dos pixels dentro da área da máscara em ordem crescente ou
+decrescente, atribuindo ao pixel da imagem correspondente à posição central da máscara, o valor da intensidade do pixel que
+corresponde à posição do meio do respectivo intervalo ordenado.
+O resultado de sua aplicação depende diretamente do tamanho da janela utilizada. Apresenta excelente resultado na filtragem
+de ruídos com valores muito diferentes dos pixels vizinhos, como pode ser observado, em (b), na Figura abaixo, na qual se vê
+o resultado da sua aplicação na imagem degradada com ruído na Figura, em (a).
+
+===== PÁGINA 8 =====
+
+Legenda: EXEMPLO DA APLICAçãO DO FILTRO DA MEDIANA
+Filtro passa-alta
+Filtros passa-alta atenuam ou eliminam as baixas frequências, realçando as altas frequências. São normalmente usados para
+realçar os detalhes na imagem. Destacam características como bordas, linhas, curvas e manchas, que indicam uma mudança
+súbita do nível de intensidade de duas regiões relativamente homogêneas. O efeito obtido é, em geral, o de tornar mais nítidas
+as transições entre regiões diferentes (como os contornos), realçando o contraste. O efeito indesejado desses filtros é o de
+enfatizar também o ruído presente na imagem. A maioria dos operadores de detecção de bordas baseia-se em uma filtragem
+passa-alta.
+A máscara para este filtro deve apresentar coeficientes positivos nas proximidades de seu centro e negativos longe dele. No
+caso da máscara 3x3 abaixo, significa projetar uma máscara com pixel central positivo e todos seus 8 vizinhos negativos.
+Na Figura abaixo, em (b), é mostrada a imagem após a aplicação do filtro passa-alta na imagem original, em (a).
+
+===== PÁGINA 9 =====
+
+Legenda: EXEMPLO DA APLICAçãO DO FILTRO PASSA-ALTA
+Filtro passa-baixa
+O efeito visual de um filtro passa-baixa é o de suavização da imagem pela redução das variações nos níveis de cinza que dão
+a aparência de serrilhado nos patamares de intensidade. Mas, com seu uso, também as altas frequências, que correspondem às
+transições abruptas, são atenuadas. Assim, a suavização com um filtro passa-baixa tende a minimizar ruídos, mas faz a
+imagem perder a nitidez.
+Abaixo são mostradas as máscaras mais utilizadas para a aplicação deste filtro:
+Na Figura abaixo, em (b), é mostrada a imagem após a aplicação do filtro passa-baixa na imagem original, em (a).
+
+===== PÁGINA 10 =====
+
+Legenda: EXEMPLO DA APLICAçãO DO FILTRO PASSA-BAIXA
+Prática - Filtro da Média no sistema Proeikon
+No programa abaixo, é feita a aplicação do filtro da média numa imagem considerando janela de 3x3. Deve ser passado como
+argumentos para o programa a imagem de entrada e a imagem de saída.
+
+===== PÁGINA 11 =====
+
+1. #include <proeikon>
+2.  
+3. int main(int argc, char** argv)
+4. { 
+5. int i, j, l,c;
+6. int soma;
+7. IMGFLT e;
+8. le(e,argv[1]);
+9. IMGGRY s(e.nl(),e.nc());
+10. IMGFLT m(3,3,0.0,0.0,-1.0,0.0,1.0,0.0,0.0,0.0,0.0);
+11. 
+12. e.backg()=255;
+13. if(argc!=3){
+14.    printf("Erro Sintaxe!!\nmedia img_ent.jpg img_saida.jpg");
+15.    exit(1);
+16.     }
+17.  //Aplica filtro media na imagem de entrada considerando janela 3x3
+18.  //gerando a imagem de saida
+19.  for(l=0 ; l<e.nl() ; l++){
+20.        for(c=0 ; c<e.nc() ; c++){
+21.        soma=0;
+22.     for(i=l-1 ; i<=l+1 ; i++)
+23.        for(j=c-1 ; j<=c+1 ; j++)
+24.           soma+=e(i,j)*m(i,j);
+25.                    //atribui o valor da media para s(l,c)
+26.     s(l,c)=soma;
+27. }
+28. }
+29. imp(s,argv[2]);
+30.     return 0;
+31. }
+Prática - Filtro da Mediana no sistema Proeikon
+No programa abaixo, é feita a aplicação do filtro da mediana numa imagem considerando janela de 3x3. Deve ser passado
+como argumentos para o programa a imagem de entrada e a imagem de saída.
+
+===== PÁGINA 12 =====
+
+1. #include <proeikon>
+2.  
+3. int mediana(int v[],int q){
+4. int i,j, aux;
+5. //ordena vetor
+6.     for(i=0 ; i<q-1 ; i++)
+7.        for(j=i+1 ; j<q ; j++)
+8.       if(v[j]<v[i]){
+9.       aux=v[j];
+10.       v[j]=v[i];
+11.       v[i]=aux;
+12.       }
+13. /*verifica se a qtd. de elem. do vetor e 
+14.   par ou impar e retorn a mediana*/
+15. if(q%2==0) return (v[q/2-1]+v[q/2])/2;
+16. else return v[q/2];
+17. }
+18.  
+19. int main(int argc, char** argv)
+20. { 
+21. int i, j, l, c,k,v[9];
+22. int soma;
+23. IMGGRY e;
+24. le(e,argv[1]);
+25. IMGGRY s(e.nl(),e.nc());
+26. e.backg()=255;
+27. if(argc!=3){
+28.    printf("Erro Sintaxe!!\nmediana img_ent.jpg img_saida.jpg");
+29.    exit(1);
+30.     }
+31.  //Aplica filtro mediana na imagem de entrada considerando janela 3x3
+32.  //gerando a imagem de saida
+33.  for(l=0 ; l<e.nl() ; l++){
+34.        for(c=0 ; c<e.nc() ; c++){
+35.        soma=0;k=0;
+36.        //pega os valores da janela e coloca no vetor v 
+37.     for(i=l-1 ; i<=l+1 ; i++){
+38.        for(j=c-1 ; j<=c+1 ; j++){
+39.           v[k]=e(i,j);
+
+===== PÁGINA 13 =====
+
+40.           k++;
+41.        }
+42.  }
+43.  //atribui o valor da mediana da janela para s(l,c)
+44.  s(l,c)=mediana(v,9);
+45.  }
+46. }
+47. imp(s,argv[2]);
+48.     return 0;
+49. }
+Prática - Filtro da Passa-alta no sistema Proeikon
+No programa abaixo, é feita a aplicação do filtro passa-alta numa imagem considerando janela de 3x3. Deve ser passado
+como argumentos para o programa a imagem de entrada e a imagem de saída.
+
+===== PÁGINA 14 =====
+
+1. #include <proeikon>
+2.  
+3. int main(int argc, char** argv)
+4. { 
+5. int i, j, l,c;
+6. int dx,dy;
+7. IMGFLT e;
+8. le(e,argv[1]);
+9. IMGFLT s(e.nl(),e.nc());
+10. e.backg()=1;
+11. if(argc!=3){
+12.    printf("Erro Sintaxe!!\np_alta img_ent.jpg img_saida.jpg");
+13.    exit(1);
+14.     }
+15.  //Aplica filtro passa-alta na imagem de entrada considerando janela 3x3
+16.  //gerando a imagem de saida
+17.  for(l=0 ; l<e.nl() ; l++){
+18.        for(c=0 ; c<e.nc() ; c++){
+19.            s(l,c)=(float)(((e(l-1,c-1)*-1)+(e(l-1,c)*-1)+(e(l-1,c+1)*-1)+(e(l,c-1)*-1
+20. }
+21. }
+22. imp(s,argv[2]);
+23.     return 0;
+24. }
+Prática - Filtro da Passa-baixa no sistema Proeikon
+No programa abaixo, é feita a aplicação do filtro passa-baixa numa imagem considerando janela de 3x3. Deve ser passado
+como argumentos para o programa a imagem de entrada e a imagem de saída.
+
+===== PÁGINA 15 =====
+
+1. #include <proeikon>
+2.  
+3. int main(int argc, char** argv)
+4. { 
+5. int i, j, l,c;
+6. int dx,dy;
+7. IMGFLT e;
+8. le(e,argv[1]);
+9. IMGFLT s(e.nl(),e.nc());
+10. e.backg()=1;
+11. if(argc!=3){
+12.    printf("Erro Sintaxe!!\np_alta img_ent.jpg img_saida.jpg");
+13.    exit(1);
+14.     }
+15.  //Aplica filtro passa-baixa na imagem de entrada considerando janela 3x3
+16.  //gerando a imagem de saida
+17.  for(l=0 ; l<e.nl() ; l++){
+18.        for(c=0 ; c<e.nc() ; c++){
+19.            s(l,c)=(float)(e(l-1,c-1)*0)+(e(l-1,c)*1/5)+(e(l-1,c+1)*0)+(e(l,c-1)*1/5)+
+20. }
+21. }
+22. imp(s,argv[2]);
+23.     return 0;
+24. }
+ATIVIDADE
+Em uma imagem, é necessário fazer um realce nas bordas para que um algoritmo
+possa extrair informações mais precisas como, por exemplo, as partes da foto que
+correspondem às regiões com terra firme. Analisando esta situação, indique a
+alternativa que represente o tipo de filtro que deverá ser aplicado na imagem:
+A. filtro da média.
+B. filtro passa-baixa.
+C. filtro passa-alta.
+D. filtro da mediana.
+
+===== PÁGINA 16 =====
+
+ATIVIDADE
+Dado o trecho de imagem com 256 tons de cinza, representado por uma matriz 3x3,
+assinale a alternativa que corresponda ao valor resultante da aplicação do filtro da
+mediana para o pixel de referência assinalado na matriz.
+A. 111.
+B. 100.
+C. 130.
+D. 50.
+Exercício sobre Convolução com Máscaras
+ 
+Considerando o trecho de imagem com 256 tons de cinza (matriz A) e a máscara (matriz B), efetue o cálculo da operação de
+convolução com máscaras para o pixel de referência assinalado em A:
+ATIVIDADE FINAL
+Em uma imagem médica, necessita-se fazer uma suavização, com o objetivo de
+atenuar os ruídos, levando-se em consideração que as bordas devem ser
+preservadas. Em seguida, as bordas devem ser realçadas para que um algoritmo de
+Visão Computacional possa extrair informações para uma aplicação específica.
+Sabe-se que existem diversos tipos de filtros digitais que preparam a imagem para
+que algoritmos possam conseguir fazer análises por meio de informações pictórias
+das imagens. Analisando esta situação, assinale a alternativa que diga quais filtros
+espaciais devem ser aplicados (um em seguida do outro) para tal finalidade.
+
+===== PÁGINA 17 =====
+
+A. Inicialmente aplica-se o filtro da média e, em seguida, o passa-baixa.
+B. Inicialmente aplica-se o filtro da mediana e, em seguida, o passa-alta.
+C. Inicialmente aplica-se o filtro passa-alta e, em seguida, o da média.
+D. Inicialmente aplica-se o filtro mediana e, em seguida, o passa-baixa.
+REFERÊNCIA
+AZEVEDO, Eduardo; CONCI, Aura; LETA, Fabiana R. Computação Gráfica: teoria e prática - Volume 2. Rio de Janeiro: Ed.
+Campus, 2008.
+KIM, Hae Y. "ProEikon: Rotinas e Programas em C++ para Processamento de Imagens e Visão Computacional", disponível
+em http://www.lps.usp.br/~hae/software, acessado em 30/10/2015. 
+PEDRINI, Hélio; SCHWARTZ, William R. Análise de Imagens Digitais: princípios, algoritmos e aplicações. São Paulo:
+Thomson Learning, 2008.
+MARQUES FILHO, Ogê; VIEIRA NETO, Hugo. Processamento Digital de Imagens. Rio de Janeiro: Brasport, 1999.

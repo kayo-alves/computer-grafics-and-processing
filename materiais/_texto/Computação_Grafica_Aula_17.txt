@@ -1,0 +1,811 @@
+
+
+===== PÁGINA 1 =====
+
+Modelagem 3D
+INTRODUZIR OS PRINCIPAIS ASPECTOS SOBRE MODELAGEM 3D UTILIZANDO A LINGUAGEM VRML. SERÁ
+DESTACADA UMA BREVE DESCRIÇÃO SOBRE A VRML, COMO A LINGUAGEM É ESTRUTURADA E OS
+CONCEITOS INICIAIS SOBRE MODELAGEM 3D.
+AUTOR(A): PROF. DANIEL TREVISAN BRAVO
+Introdução
+Modelagem tridimensional (ou modelagem 3D) é uma área da Computação Gráfica que tem como objetivo a geração de
+entidades em três dimensões, geração de cena estática, imagem em movimento (animação) com ou sem interatividade.
+É basicamente a criação de formas, objetos, personagens e cenários. Para elaboração são utilizadas ferramentas
+computacionais avançadas e direcionadas para este tipo de tarefa. Existem diversos profissionais habilitados na área.
+A modelagem em 3 dimensões conta com uma enorme variedade de ferramentas genéricas, permitindo uma comunicação
+mais fácil entre dois programas diferentes e usuários iguais. Todas elas são realizadas através da criação de uma malha
+complexa de segmentos que dão forma ao objeto.
+Antes de iniciarmos o estudo sobre os princípios para a modelagem 3D, é necessário conhecer um pouco sobre a linguagem
+que iremos utilizar. A linguagem VRML foi escolhida por ser extremamente simples lidar com ela. Isto deve-se ao fato de que
+não é preciso saber nenhuma outra linguagem de programação como pré-requisito. Inicialmente, serão apresentados conceitos
+iniciais sobre a estruturação da linguagem e, em seguida, os princípios sobre a modelagem 3D em VRML.
+ 
+A linguagem VRML
+A linguagem VRML (Virtual Reality Modeling Language) surgiu em 1994, a partir da ideia de se levar a realidade virtual
+para a Internet. Criada pela Silicon Graphics, a linguagem é interpretada por qualquer browser (navegador para internet,
+como o Internet Explorer) que suporte a visualização de mundos virtuais ou que contenham um plug-in para tal finalidade. O
+plug-in pode ser obtido em http://www.cortona3d.com/cortona3d-viewers (http://www.cortona3d.com/cortona3d-viewers).
+A Silicon Graphics é conhecida do grande público, especialmente por dezenas de filmes produzidos por Steven Spielberg,
+George Lucas, e Estúdios Walt Disney, onde os efeitos especiais produzidos em sistemas Silicon Graphics tornaram-se
+verdadeiros personagens. Essa é, no entanto, apenas uma das faces desta empresa, que é líder mundial em computação gráfica
+e supercomputação, ao lado de sua subsidiária Cray Research. A Silicon Graphics é um dos principais fornecedores de
+workstations (estações de trabalho), servidores e supercomputadores, com aplicações nas mais diferentes áreas como
+manufatura, bancos de dados, geociências, telecomunicações, Web/Intranet, medicina, simulação visual, realidade virtual e,
+obviamente, entretenimento, em que se encaixam as áreas de TV/filme/animação.
+ 
+
+===== PÁGINA 2 =====
+
+Estrutura dos arquivos VRML 2.0
+ 
+Tudo que se precisa para escrever um código VRML é um editor de textos. Uma vez editados, os arquivos são gravados em
+formato ASCII com a extensão .wrl. Na verdade, a linguagem apenas descreve como os ambientes tridimensionais serão
+representados pelo browser. O arquivo não precisa ser compilado e não é executado por ninguém. Pode-se, por exemplo, criar
+um cubo e gravá-lo em um arquivo chamado cubo.wrl. O código VRML para este cubo descreverá as características do
+ambiente, como coordenadas, luz, cores, sombreamento etc. Também, pode-se colocar em um mundo objetos que estão
+localizados remotamente em outros lugares na internet, além de links que levam a outros homeworlds ou homepages.
+Os arquivos-fonte em VRML possuem obrigatoriamente o seguinte cabeçalho na primeira linha:
+ 
+#VRML V2.0 utf8
+ 
+Este cabeçalho indica que o programa está escrito na versão 2.0 da linguagem VRML e “utf8”, que é um padrão mundial para
+especificação de arquivos-texto, aceitando caracteres de todos os tipos (desde caracteres japoneses até caracteres acentuados
+em português, espanhol, etc.).
+A VRML usa o sistema cartesiano 3D. A seqüência dos eixos é X,Y,Z. A medida para distância não é definida formalmente,
+mas pode-se adotar o metro como unidade para que mundos diferentes feitos por usuários diferentes possam ser
+eventualmente unidos em um só mundo. A unidade de medida para ângulos é o radiano.
+O sistema de coordenadas tem as seguintes características: o eixo-X positivo está para a direita, o eixo-Y positivo está para
+cima e o eixo-Z positivo está perpendicular aos dois anteriores. Os eixos X, Y e Z formam o sistema de coordenadas 3D, cuja
+origem consiste na coordenada espacial (0.0, 0.0, 0.0). Agora, uma "caneta virtual" pode ser movida para esquerda e para
+direita, para cima e para baixo e para frente e para trás. Para facilmente identificar como o eixo Z é posicionado em relação a
+X e Y pode-se utilizar a regra da mão direita para os eixos 3D. Nesta regra a mão direita deve ficar reta com o indicador
+apontando para direção positiva de Y (para cima), o polegar apontando para a direção positiva de X (para o lado) e com o
+dedo do meio apontando para a direção positiva de Z (para frente). A figura abaixo mostra o "funcionamento" da regra da
+mão direita.
+
+===== PÁGINA 3 =====
+
+ 
+Nodes
+O paradigma para a criação de mundos VRML é baseado em conceitos de nós (ou node em inglês), que são conjuntos de
+abstrações de objetos e de certas entidades do mundo real, tais como formas geométricas, luz e som. Um nó Shape, por
+exemplo, contém um nó (geometry) que indica a forma do objeto e outro (appearance) que controla a sua aparência. Estes nós
+podem, por sua vez, conter outros, e assim por diante.
+Além dos nós que têm um efeito visual óbvio, em VRML estão definidos uma série de nós que provêm alguns recursos
+especiais, como ligações com outros arquivos hyperlinking), a inclusão de objetos definidos em outros arquivos, e a detecção
+de colisões. Cada nó contém campos que mantêm os dados que o caracterizam como um elemento único dentro do arquivo.
+Um mundo VRML é um grafo hierárquico em forma de árvore (Figura abaixo). As hierarquias são criadas através de nós de
+agrupamento, os quais contêm um campo chamado “children” que engloba uma lista de nós filhos. Há vários tipos de nós em
+VRML.
+Os nós podem ser classificados em dois tipos principais: nós de agrupamento e nós-filhos. No entanto, podemos classificá-los
+de modo mais específico de acordo com a função que desempenham no arquivo.
+ 
+
+===== PÁGINA 4 =====
+
+Nós-filhos
+Inicialmente, será apresentado o nó-filho que iremos utilizar para construir as primeiras cenas em VRML. Existem vários
+outros nós-filhos, os quais serão discutidos conforme a necessidade.
+ 
+Node Shape
+Escrever um arquivo VRML com apenas um node não fará nada. O node especifica apenas a forma de um objeto e não sua
+aparência (cor). A VRML tem também um node "Appearance", que será detalhado mais adiante, que define a cor. Quando se
+tem um geometry (forma) e Appearance (cor) já se tem o suficiente para definir um objeto VRML. Isso é feito com o node
+"Shape", e sua definição é essa:
+ 
+Shape {
+                        appearance (recebe o node Appearance)
+                       geometry (recebe os nodes Box, Cylinder, Cone, Sphere, IndexedFaceSet ou IndexedLineSet)
+}
+ 
+O valor padrão é "NULL" para ambos os campos (appearance e geometry), que significa que contém NADA. Um campo
+geometry NULL não faz muito para nós, mas o appearance NULL faz o geometry aparecer branco puro. Mesmo assim, uma
+cena simples em VRML se parece com isto:
+ 
+                                     Shape {
+                                            geometry Cone { }
+                                     }
+ 
+Primitivas gráficas 3D em VRML (Nodes de desenho)
+As primitivas gráficas 3D são elementos básicos na Computação Gráfica. Por meio deles, outros objetos mais complexos
+podem ser construídos.   Em VRML, as primitivas são criadas a partir dos nodes de desenho, os quais são definidos dentro do
+node geometry. Os nodes de desenho mais utilizados serão conhecidos nos tópicos a seguir.
+ 
+Cubo
+Este node desenha um cubo ou paralelepípedo, dependendo das medidas atribuídas. Possui o campo size que receberá 3
+valores (Figura abaixo):
+
+===== PÁGINA 5 =====
+
+- x: largura do objeto;
+- y: altura do objeto;
+- z: profundidade do objeto.
+Box {
+      size x y z (onde x, y e z receberão os valores de largura, altura e profundidade do cubo)
+}
+ 
+Esfera
+Este node desenha uma esfera e seu único campo é o valor do raio da esfera (Figura abaixo).
+Sphere {
+          radius (raio da esfera)           
+}
+
+===== PÁGINA 6 =====
+
+ 
+Cilindro
+Este node desenha um cilindro, com medidas de altura, raio e habilitação das faces do topo, base e lados (Figura abaixo).
+Cylinder {
+            bottom*(TRUE ou FALSE, habilita a  base)
+           height    (altura)
+           radius    (raio do cilindro)
+           side*     (TRUE ou FALSE, habilita o lado)
+           top*      (TRUE ou FALSE, habilita topo)
+}           
+*campos opcionais que podem ser omitidos.
+ 
+Cone
+Este node desenha um cone, onde podem ser definidas as medidas de raio da base, altura (Figura abaixo). Além disso, há a
+possibilidade de habilitar a existência ou não de lado e base (faces). Se forem omitidas as medidas, será desenhado um cone
+com todas as medidas com valor 1 (esta propriedade também é válida para o node Cylinder, Box e Sphere).
+
+===== PÁGINA 7 =====
+
+Cone {
+                        bottomRadius (raio da base) 
+                        height (altura)
+                        side* (TRUE ou FALSE, habilita o lado)
+                        bottom* (TRUE ou FALSE, habilita a base)
+}
+ 
+*campos opcionais que podem ser omitidos.
+ 
+Aparência
+É possível controlar a aparência de qualquer shape, especificando-se atributos do material a partir do qual ele é feito.
+Atributos do material incluem cor, quando ele brilha e qual é a cor do brilho, quando e o quanto ele é transparente, etc.
+Usando os nós Appearance e Material é possível controlar estes atributos. Como já visto, shapes VRML são definidos por
+meio de dois campos, geometria (geometry) e aparência (appearance), onde o valor utilizado é o nó Appearance.
+Similarmente, os atributos deste nó são separados nos nós Material e de textura. 
+ 
+Appearance {
+            material                  NULL
+            texture                    NULL
+            textureTransform    NULL  
+}
+Material {
+            ambientIntensity       0.2
+            diffuseColor                0.8 0.8 0.8
+            emissiveColor                        0.0 0.0 0.0
+            shininess                    0.2
+
+===== PÁGINA 8 =====
+
+            specularColor             0.0 0.0 0.0
+            transparency              0.0
+}
+As cores em VRML são descritas de uma maneira mais precisa, combinando porções de vermelho, verde e azul (ou RGB).
+Cores RGB contêm três valores de ponto flutuante que variam de 0.0 (não possui a cor) a 1.0 (cor máxima). A cor refletida
+pelo objeto é especificada através do campo diffuseColor. Já o campo emissiveColor, por sua vez, possibilita a obtenção de
+efeitos de brilho, pois por meio dele é possível especificar-se a cor emitida pelo objeto. É importante salientar que através
+deste campo não é possível iluminar shapes próximas, ele só indica que o shape é mais brilhante do que o usual.
+O valor do campo transparency determina um fator de transparência entre 0.0 (opaco) e 1.0 (transparente), e ambientIntensity
+determina como o material é afetado pelo nível de luz ambiente do "mundo" VRML. Quanto mais baixo for o valor, menor é
+o efeito da luz sobre o material. specularColor especifica a cor da luz refletida pelo shape, isto é, a cor do brilho. O valor
+default para este campo é preto, que desabilita a reflexão especular. Finalmente, shininess controla a intensidade do brilho,
+sendo que 0.0 torna-o mais escuro. O efeito visual para este campo consiste na redução do tamanho da reflexão especular. É
+importante salientar que os navegadores VRML incluem automaticamente uma headlight que move-se de acordo com a
+posição do observador.
+Suponha que se queira construir um cubo com dimensão 2 na cor laranja. Esta cor pode ser obtida fazendo o seguinte cálculo:
+na paleta de cores do Windows, as cores são definidas com valores entre 0 e 255 (Figura abaixo). Basta tomar o valor de cada
+componente e dividir por 255. A cor pretendida possui os valores 255, 128 e 0 , respectivamente, para R, G e B. Fazendo os
+cálculos, teremos os valores 1 = 255/255, 0.501 = 128/255 e 0 = 0/255.
+Definindo-se a cor e o objeto a ser criado, eis aqui o primeiro programa em VRML
+
+===== PÁGINA 9 =====
+
+1. #VRML V2.0 utf8
+2.  
+3. Shape {
+4. appearance Appearance {
+5. material Material {
+6. diffuseColor  1  0.501  0
+7. }
+8. }
+9. geometry Box{
+10. size  2  2  2
+11. }
+12. }
+Nodes de agrupamento
+Nós de agrupamento são usados para criar grafos de transformações gráficas hierárquicas. Eles têm um campo children que
+contém uma lista de nós que são os descendentes da transformação do grupo. Cada nó de agrupamento define um espaço de
+coordenadas para seus filhos, que é relativo ao espaço de coordenadas do seu nó-pai, ou seja, as transformações são
+cumulativas no sentido da descendência dos nós na hierarquia do grafo de cena. Inicialmente será apresentado o nó
+Transform, sendo que existem vários outros nós de agrupamento, os quais serão discutidos conforme a necessidade.
+ 
+Node Transform
+O node Transform permite que transformações geométricas sejam aplicadas aos objetos criados em VRML. As
+transformações geométricas são operações matemáticas que permitem alterações uniformes de uma figura definida em um
+sistema de coordenadas, agindo  sobre o conjunto de coordenadas dos pontos que compõe a figura. Em VRML, as
+transformações que iremos utilizar são as seguintes: translação, rotação e escala.
+ 
+Translação
+Consiste na movimentação da figura pelo deslocamento de suas coordenadas. Tal movimentação pode ser realizada em x, y
+ou z, utilizando o comando translation. No exemplo abaixo é possível observar uma translação de 3 unidades em x e -2
+unidades em y.
+ 
+
+===== PÁGINA 10 =====
+
+1. #VRML V2.0 utf8
+2.  
+3. Transform{
+4. translation 3  -2  0
+5. children Shape{
+6. appearance Appearance {
+7.                material Material {
+8.                    diffuseColor 0 0 1
+9. }
+10.   }
+11. geometry Cone{
+12. bottomRadius 0.5
+13. height 2
+14. }
+15. }
+Escala
+Consiste na ampliação ou redução de uma figura, obtida pela multiplicação das coordenadas por fatores de escala. Tal
+operação pode ser realizada em x, y ou z, utilizando o comando scale. No exemplo abaixo é possível observar uma escala de
+2 unidades em x e 4 unidades em y.
+1. #VRML V2.0 utf8
+2.  
+3. Transform{
+4. scale  3  -2  0
+5. children Shape{
+6. appearance Appearance {
+7.                material Material {
+8.                    diffuseColor 0 0 1
+9. }
+10.  }
+11. geometry Cone{
+12. bottomRadius 0.5
+13. height 2
+14. }
+15. }
+
+===== PÁGINA 11 =====
+
+Rotação
+A partir de um ângulo de rotação, as coordenadas de uma figura têm o posicionamento alterado por meio de um deslocamento
+angular no sentido anti-horário. Tal operação pode ser realizada em x, y ou z, utilizando o comando rotation. Para configurar
+qual ou quais eixos sofrerão a transformação, basta definir 1 para o eixo escolhido e 0 para o não escolhido. Isso deve ser
+feito nos 3 primeiros parâmetros do comando. Além de escolher o eixo de rotação, deve-se definir quantos graus o objeto irá
+girar. Como já foi dito anteriormente, os graus são definidos em radianos.
+Vejamos um exemplo: PI equivale a 180 graus, então 45 graus equivale a PI/4. Sabendo que o valor de PI, em radianos, é
+aproximadamente 3.1415, então o valor de 45 graus em radianos é 0.78 (3.1415/4). Este valor é definido no 4º. parâmetro do
+comando. No exemplo abaixo é possível observar uma rotação em y de 45 graus.
+1. #VRML V2.0 utf8
+2.  
+3. Transform{
+4. rotation  0  1  0  0.78
+5. children Shape{
+6. appearance Appearance {
+7.                material Material {
+8.                    diffuseColor 0 0 1
+9. }
+10.        }
+11. geometry Cone{
+12. bottomRadius 0.5
+13. height 2
+14. }
+15. }
+Modelagem de objetos mais complexos a partir das primitivas
+gráficas
+Em VRML, é possível se modelar objetos mais elaborados a partir das primitivas gráficas Box, Cone, Sphere e Cylinder. Uma
+característica que deve ser levada em conta é que o posicionamento dos objetos no mundo virtual é baseado no sistema de
+referência, que é determinado por um ponto 3D, conhecido como pivô. Todos os objetos têm um pivô. Você pode pensar sobre
+o pivô como o centro do objeto ou o centro de coordenadas locais. Na Figura abaixo é mostrado que, quando criamos um
+objeto qualquer em VRML, o pivô é posicionado (por default) no seu centro.
+
+===== PÁGINA 12 =====
+
+Suponha que você queira colocar um Cilindro sobre um Cubo. Utilizando a informação de que o Cubo tem dimensão 2 e está
+localizado em (0,0,0), como posicionar o Cilindro se ele tem altura 3 e raio 0.5? Como o Cubo está na origem do sistema de
+coordenadas e tem duas unidades de altura, considera-se que há uma unidade para cima e uma para baixo do pivô, como
+mostrado na Figura abaixo. Além disso, a altura do Cilindro também deve ser levada em conta, sendo 1.5 unidades para cima
+e para baixo do pivô. 
+Portanto, para colocar o Cilindro sobre o Cubo é necessário considerar uma unidade acima do pivô do Cubo mais 1.5
+unidades abaixo do pivô do Cilindro totalizando 2.5 unidades, conforme ilustrado pela Figura abaixo. Logo abaixo desta
+Figura é mostrado o código fonte.
+
+
+===== PÁGINA 13 =====
+
+1. #VRML V2.0 utf8
+2.  
+3. Transform {
+4. children Shape {
+5. appearance Appearance {
+6. material Material {
+7. diffuseColor 0 0 1
+8. }
+9. }
+10. geometry Box{
+11. size 2 2 2
+12. }
+13. }
+14. }
+15.  
+16. Transform {
+17. translation 0 2.5 0
+18. children Shape {
+19. appearance Appearance {
+20. material Material {
+21. diffuseColor 1 0 0
+22. }
+23. }
+24. geometry Cylinder{
+25. radius 0.5
+26. height 3
+27. }
+28. }
+29. }
+Reaproveitamento de objetos (comandos DEF e USE)
+Estes comandos servem para o aproveitamento de um objeto criado anteriormente, reinserindo-o no mundo virtual numa
+posição diferente daquela em que o mesmo fora criado. Para isto, no objeto original escrevemos DEF antes de Shape para
+definirmos um objeto. Para replicá-lo em outro local, basta escrever USE e este será inserido na posição desejada,
+determinada pelo campo translation do node Transform. Isso poupa o trabalho de definir vários objetos idênticos a serem
+inseridos num mundo. No código abaixo é mostrado um exemplo do uso destes comandos.
+
+===== PÁGINA 14 =====
+
+1. #VRML V2.0 utf8
+2.  
+3. Transform {
+4.   translation -2 -2 0
+5.   children DEF Pe_Mesa Shape {
+6.  appearance Appearance {
+7. material Material {
+8. diffuseColor 1 1 1
+9. }
+10.          }
+11.        geometry Cylinder { 
+12.    radius 0.2
+13.    height 4
+14.                      }
+15.   }
+16. }
+17.  
+18. Transform {
+19. translation -2 -2 -4
+20.         children USE Pe_Mesa
+21. }
+Este comando também pode ser útil para outras finalidades. Por exemplo: se com os comandos acima você cria uma mesa,
+não seria interessante poder replicar a mesa inteira em outro local? Isto é possível usando o comando Group, que agrupa
+vários objetos e permite que este grupo seja copiado para outro local do mundo virtual. Veja a codificação e a Figura abaixo,
+que representa a mesa com as quatro cadeiras.
+
+===== PÁGINA 15 =====
+
+
+
+===== PÁGINA 16 =====
+
+1. DEF Mesa Group {
+2. children [
+3. #Mesa
+4. Transform {
+5. translation 0 0 -2 
+6. children Shape {
+7. appearance Appearance {
+8. material Material {
+9. diffuseColor 0 0 1
+10. }
+11. }
+12. geometry Box { 
+13. size 5 0.5 5
+14. }
+15. }
+16. }
+17.  
+18. #Pes da mesa
+19. Transform {
+20. translation -2 -2 0
+21. children DEF Pe_Mesa Shape {
+22. appearance Appearance {
+23. material Material {
+24. diffuseColor 0 0 1
+25. }
+26. }
+27. geometry Cylinder { 
+28. radius 0.2
+29. height 4
+30. }
+31. }
+32. }
+33.  
+34. Transform {
+35. translation -2 -2 -4
+36. children USE Pe_Mesa
+37. }
+38. Transform {
+39. translation 2 -2 -4
+
+===== PÁGINA 17 =====
+
+40. children USE Pe_Mesa
+41. }
+42. Transform {
+43. translation 2 -2 0
+44. children USE Pe_Mesa
+45. } ]
+46. }
+47. Transform {
+48. translation 8 0 0
+49. children USE Mesa
+50. }
+Modelagem de objetos 3D ponto a ponto (somente contorno ou
+sólido)
+Vimos que algumas primitivas gráficas já são definidas pela VRML, sendo que é necessário se definir apenas os parâmetros
+requeridos para a geração destes objetos. A modelagem de tais primitivas é feita implicitamente pela linguagem por meio da
+utilização de uma estrutura de vértices e polígonos (faces) conhecida como wireframe (aramado de ferro). Na Figura abaixo é
+mostrado o wireframe que representa uma esfera cujo raio é 2. 
+Em Computação Gráfica, os objetos 3D são construídos a partir de uma lista de vértices (coordenadas 3D) e os índices, que
+definem como os vértices serão interligados para gerar os polígonos. Na Figura abaixo é mostrada uma pirâmide de base
+quadrangular, definida por 5 vértices (0 a 4), os quais são definidos, juntamente com a lista de índices (Tabela abaixo) .
+
+===== PÁGINA 18 =====
+
+Em VRML, existem comandos específicos para a modelagem ponto a ponto. Estes nodes possuem a função de criar objetos
+(planos ou tridimensionais) que não são pré-definidos, como o cubo, esfera, cilindro e cone, que possuem nodes próprios.
+Estes nodes são chamados no campo geometry do node Shape. O node IndexedLineSet desenha um objeto somente com o seu
+contorno (ligação entre os pontos), já o IndexedFaceSet desenha um objeto com as faces preenchidas (sólidas).
+ 
+IndexedLineSet
+Este node possibilita a representação de contornos de objetos, através da definição de seus vértices. 
+IndexedLineSet {
+            exposedField  SFNode color             NULL
+            exposedField  SFNode coord             NULL
+            field         MFInt32 colorIndex        []
+            field         SFBool  colorPerVertex    TRUE
+            field         MFInt32 coordIndex        []
+}
+
+===== PÁGINA 19 =====
+
+ 
+OBS: Caso o campo color seja NULL e haja um node Material definido no nodo Appearance, afetando o IndexedLineSet, o
+campo emissiveColor de Material deverá ser usado para desenhar as linhas. Porém, para o caso de color não ser NULL,
+procede-se da seguinte maneira:
+ 
+a) Se colorPerVertex é FALSE:
+1- Se o campo colorIndex não está vazio, então, uma cor é usada para cada linha  do IndexedLineSet. Deve haver tantos
+índices no colorIndex, quantas forem as linhas do IndexedLineSet. Além disso, se o maior índice em colorIndex é N, então,
+deve haver N + 1 cores no node Color. O campo colorIndex não pode conter valores negativos.
+2- Se o campo colorIndex está vazio, as cores no nodo Color são aplicadas a cada uma das linhas do IndexedLineSet em
+ordem. Deve haver tantas cores quantas forem as linhas.
+b) Se colorPerVertex é TRUE:
+1- Se colorIndex não está vazio, as cores são aplicadas aos vértices do IndexedLineSet da mesma maneira que o campo
+coordIndex é usado para fornecer as coordenadas de cada vértice no node Coordinate. O campo colorIndex deve conter o
+mesmo número de índices do campo coordIndex e também "marcadores de fim de linha (-1)" nos mesmos lugares em que
+aparecem no campo coordIndex. Se o maior índice em colorIndex for N, deverá haver N+1 cores no node Color.
+2- Se colorIndex está vazio, então, o campo coordIndex é usado para escolher as cores do node Color. Se o maior índice em
+coordIndex for N, deverá haver N+1 cores no node Color.
+Descreve-se, neste nodo, um objeto construído a partir de uma série de segmentos de linhas formadas a partir de vértices
+posicionados em coordenadas fornecidas. Esse node é essencialmente parecido com o IndexedFaceSet, porém, aqui, em vez
+de polígonos, é visualizado um conjunto de linhas. Os segmentos são definidos a partir de índices do campo coordIndex. Um
+"indice -1" indica o término de uma série de segmentos conectados e que uma nova série será iniciada.
+O exemplo abaixo permite gerar uma pirâmide utilizando o node IndexedLineSet.
+
+===== PÁGINA 20 =====
+
+1. #VRML V2.0 utf8 
+2.  
+3.  Group { 
+4.   children [ 
+5.       Transform { 
+6.            children Shape { 
+7.                 appearance Appearance{
+8.                  material Material{
+9.                emissiveColor 1 1 1
+10.                  }
+11.            }
+12.         geometry IndexedLineSet { 
+13.                  coord Coordinate { 
+14.                               point       [ -5 -5 0,   # Vertice 0 
+15.                                                 5 -5 0,   # Vertice 1 
+16.                                                  5 5 0,    # Vertice 2 
+17.                                                 -5 5 0,    # Vertice 3 
+18.                                                  0 0 5 ]   # Vertice 4 
+19.                  } 
+20.    
+21.    # Note que o maior indice = 4, logo, deve haver 5 pontos em point 
+22.    # O indice "-1" indica que o conj. de vertices precedentes forma uma face, ou seja,
+23.                   coordIndex    [ 0, 1, 4, -1,    # Face 0: lado 
+24.                                           1, 2, 4, -1,    # Face 1: lado 
+25.                                           2, 3, 4, -1,    # Face 2: lado 
+26.                                           3, 0, 4, -1,    # Face 3: lado 
+27.                                       3, 2, 1, 0, -1 ]   # Face 4: base 
+28.    
+29.           } 
+30.       } 
+31.     } 
+32.   ] 
+33. }
+
+===== PÁGINA 21 =====
+
+IndexedFaceSet
+Este node representa uma figura 3D construída a partir de polígonos gerados de um conjunto de vértices localizados em
+coordenadas fornecidas (especificadas pelo node Coordinate). Neste node, suas faces poligonais são especificadas como
+listas de índices no campo coordIndex. O "índice -1" indica o término de uma face e que a próxima face será iniciada a
+seguir.
+  IndexedFaceSet {          
+           exposedField  SFNode color NULL
+           exposedField  SFNode coord NULL
+           exposedField  SFNode texCoord NULL
+           field         SFBool  ccw               TRUE
+           field         MFInt32 colorIndex        []
+           field         SFBool  colorPerVertex    TRUE
+           field         SFBool  convex            TRUE
+           field         MFInt32 coordIndex        []
+           field         SFFloat creaseAngle       0
+           field         MFInt32 normalIndex       []
+           field         SFBool  normalPerVertex   TRUE
+           field         SFBool  solid             TRUE
+           field         MFInt32 texCoordIndex     []
+}
+OBS: Caso o campo color seja NULL, o objeto geométrico deverá ser renderizado normalmente, usando-se um nodo Material
+e uma textura definidos no node Appearance. Porém, para o caso de color não ser NULL, procede-se da seguinte maneira:
+a) Se colorPerVertex é FALSE, as cores são aplicadas a cada uma das faces como a seguir:
+1- Se o campo colorIndex não está vazio, então, uma cor é usada para cada face do IndexedFaceSet. Deve haver tantos
+índices no colorIndex, quantas forem as faces do IndexedFaceSet. Além disso, se o maior índice em colorIndex é N, então,
+deve haver N+1 cores no node Color. O campo colorIndex não pode conter valores negativos.
+2- Se o campo colorIndex está vazio, as cores no nodo Color são aplicadas a cada uma das faces do IndexedFaceSet em
+ordem. Deve haver tantas cores quantas forem as faces.
+b) Se colorPerVertex é TRUE, as cores são aplicadas a cada um dos vértices, como a seguir:
+1- Se colorIndex não está vazio, as cores são aplicadas aos vértices do IndexedFaceSet da mesma maneira que o campo
+coordIndex é usado para fornecer as coordenadas de cada vértice no nodo Coordinate. O campo colorIndex deve conter o
+mesmo número de índices do campo coordIndex e também "marcadores de fim de face (-1)" nos mesmos lugares em que
+aparecem no campo coordIndex. Se o maior índice em colorIndex for N, deverá haver N+1 cores no node Color.
+2- Se colorIndex está vazio, então, o campo coordIndex é usado para escolher as cores do nodo Color. Se o maior índice em
+coordIndex for N, deverá haver N+1 cores no node Color.
+
+===== PÁGINA 22 =====
+
+O exemplo abaixo permite gerar uma pirâmide com cada face definida por uma cor.
+
+===== PÁGINA 23 =====
+
+1. #VRML V2.0 utf8 
+2.  
+3.  Group { 
+4.   children [ 
+5.       Transform { 
+6.              children Shape { 
+7.                    appearance NULL 
+8.                    geometry IndexedFaceSet { 
+9.                               coord Coordinate { 
+10.                                     point       [ -5 -5 0,   # Vertice 0 
+11.                                                       5 -5 0,   # Vertice 1 
+12.                                                       5 5 0,    # Vertice 2 
+13.                                                     -5 5 0,    # Vertice 3 
+14.                                                       0 0 5 ]   # Vertice 4 
+15.                               } 
+16.                                color Color { 
+17.                                      color       [ 1 0 0,   # Cor (vermelho) para a fa
+18.                                                       0 1 0,   # Cor (verde) para a fa
+19.                                                       0 0 1,   # Cor (azul) para a fac
+20.                                                       1 1 0,   # Cor (amarelo) para a 
+21.                                                       0 1 1 ]  # Cor (cyan) para a fac
+22.                               } 
+23.    # Note que o maior indice = 4, logo, deve haver 5 pontos em point 
+24.    # O indice "-1" indica que o conj. de vertices precendes forma uma face, ou seja, o
+25.           coordIndex    [ 0, 1, 4, -1,    # Face 0: lado 
+26.                           1, 2, 4, -1,    # Face 1: lado 
+27.                           2, 3, 4, -1,    # Face 2: lado 
+28.                           3, 0, 4, -1,    # Face 3: lado 
+29.                        3, 2, 1, 0, -1 ]   # Face 4: base 
+30.    normal NULL 
+31.    texCoord NULL 
+32.          colorPerVertex        FALSE      # Colorir "por face" 
+33.  } 
+34.       } 
+35.     } 
+36.   ] 
+37. } 
+
+===== PÁGINA 24 =====
+
+Mapeamento de texturas
+Até agora vimos somente como configurar a aparência dos objetos em VRML por meio da escolha de cores. No mundo real,
+materiais reais apresentam uma diversidade de cores e padrões que vão além da definição de cores, brilho e transparência.
+É possível modelar alguns detalhes com o acréscimo de detalhes na geometria da superfície, mas isso é inviável devido ao
+esforço computacional e à complexidade na modelagem do objeto. Na prática, esses efeitos são modelados com o uso de
+mapas de textura.
+Textura é a aparência de um tecido ou trama, podendo significar ainda o grau de aspereza de uma superfície ao tato.
+Na Figura abaixo é possível observar uma cena 3D sem aplicação de texturas sobre os objetos. Na mesma figura foi utilizada
+a técnica de mapeamento de texturas e é visível que as texturas adicionam mais realismo a qualquer tipo de ambiente.
+ 
+Mapeamento dinâmico
+Em VRML qualquer objeto pode ser “envolvido” com uma textura utilizando-se o node texture. Nesse caso, o mapeamento de
+textura é feito de forma dinâmica, ou seja, a textura se adapta ao objeto de acordo com suas características geométricas.
+O valor do campo texture do node Material consiste num node que especifica a imagem da textura a ser aplicada a um shape.
+ImageTexture {
+          url [ ]                     
+}
+O campo url especifica uma lista de URLs ordenadas por prioridade. O navegador tenta abrir a primeira URL especificada na
+lista, se não encontrar, ele pega a próxima e assim por diante. Quando uma URL pode ser aberta, o arquivo é lido e mapeado
+como textura do shape. O arquivo que contém a textura pode ter formato JPEG ou PNG. Alguns navegadores também aceitam
+o formato GIF. O código apresentado abaixo mostra um cubo com dimensão 2, com uma textura mapeada sobre ele. Nesse
+caso, a textura foi associada ao objeto uitlizando o mapeamento de texturas dinâmico (Figura abaixo).
+
+===== PÁGINA 25 =====
+
+1. #VRML V2.0 utf8
+2.  
+3. Shape{
+4. appearance Appearance {
+5. texture ImageTexture {
+6. url "Tijolo.jpg"
+7. }
+8. }
+9. geometry Box{
+10. size 2 2 2
+11. }
+12. }
+
+===== PÁGINA 26 =====
+
+DICA
+Armazene os arquivos de textura que serão utilizados, de preferência, no mesmo diretório onde o arquivo .wrl
+estiver localizado. Com isso, você evitará a descrição de todo o caminho onde o arquivo de textura está armazenado
+(exemplo: url “C:\Documents and Settings\Usuario\Meus documentos\Minhas imagens\Tiojolo.jpg”).
+Mapeamento estático
+Existe outro tipo de mapeamento denominado estático. Tal tipo é aplicado em situações em que se conhecem os vértices que
+compõem o wireframe que representa o objeto 3D. A ideia é que cada vértice 3D tenha seu correspondente no mapa de
+textura. Na Figura abaixo é mostrado o procedimento no qual é feita a correspondência entre 3 vértices de uma face 3D e a
+textura facial, seguido do preenchimento dos polígonos com os valores de cor obtidos a partir da textura.
+Para discutir a respeito dos detalhes do mapeamento entre coordenadas dos vértices 3D e os pixels da textura, alguma
+terminologia deve ser introduzida. As coordenadas de textura determinam a localização de pontos na textura que deverão ser
+relacionados com seus respectivos vértices 3D. Elas variam de 0 a 1 nas duas dimensões (altura e largura), como mostra a
+Figura abaixo. Um pixel dentro de uma imagem, que é utilizado para o mapeamento de textura, é denominado texel.
+
+===== PÁGINA 27 =====
+
+Eis que surge uma pergunta: Como são calculadas as coordenadas de textura? Sabendo-se a resolução da imagem (altura: h e
+comprimento: w) e a localização dos pixels (x e y) escolhidos como coordenadas a serem mapeadas, é possível calcular as
+coordenadas de textura (tx e ty) de acordo com as seguintes expressões:
+Na Tabela abaixo são mostradas as coordenadas de textura para os 3 vértices ilustrados na Figura acima, assumindo que a
+resolução da imagem é 440 x 200.
+ 
+TextureCoordinate
+Ao se mapear uma imagem bidimensional sobre um objeto 3D, nem sempre o resultado obtido é o esperado, perdendo-se em
+verossimilhança, sobretudo se o objeto ou superfície for muito irregular como o são geralmente aqueles definidos através dos
+nodes IndexedFaceSet. Nesses casos, prefere-se utilizar o node TextureCoordinate que exatamente confere um aspecto mais
+realístico às superfícies, uma vez que o mapeamento é feito através da definição dos vértices da figura. Este node possui um
+campo point no qual devem ser definidas as coordenadas de textura (0 a 1).  Além disso, devem ser definidos os índices das
+coordenadas de textura que são utilizados para determinar a seleção para cada face através do campo texCoordIndex. Vale
+
+===== PÁGINA 28 =====
+
+ressaltar que a ordem em que os tais índices são inseridos deve ser igual à ordem estabelecida pelo campo coordIndex
+(índices dos vértices do objeto). No campo point, as coordenadas da textura devem ser definidas na forma de pares (s t), a
+serem mapeados para os vértices de IndexedFaceSet.
+ 
+TextureCoordinate {
+  exposedField MFVec2f point  []
+}
+ 
+No exemplo abaixo, considere a pirâmide de base triangular modelada ponto a ponto em VRML. Suponha que, em cada face
+(lado) do objeto, se quer mapear uma textura com uma aparência diferente (Figura abaixo).
+ 
+
+===== PÁGINA 29 =====
+
+1. #VRML V2.0 utf8
+2.  
+3. Shape {
+4.   appearance Appearance {
+5.     material Material {
+6.       diffuseColor 1 1 1
+7.     } 
+8.     texture ImageTexture {
+9.       url ["texExemplo.gif"]
+10.     } 
+11.   } 
+12.   geometry IndexedFaceSet {
+13.     solid FALSE
+14.     coord Coordinate {
+15.       point [
+16.         -2 0  2,     # 0
+17.          0 0 -2,     # 1
+18.          2 0 2,     # 2
+19.          0 2  1     # 3
+20.         ]
+21.     }
+22. #coordenadas de textura
+23. texCoord TextureCoordinate {
+24.       point [
+25.         0   1,  #0 superior esquerdo
+26.        0 .5  1,  #1 metade superior
+27.         1   1,  #2 superior direito
+28.         0   0 .5, #3 metade do lado esquerdo
+29.         0.5 0 .5, #4 centro
+30.         1  0 .5  #5 metade do lado direito
+31.         0   0,  #6 inferior esquerdo
+32.        0 .5   0,  #7 metade inferior
+33.         1   0,  #8 inferior direito
+34.       ]
+35.     } 
+36. coordIndex [ 
+37.       0 1 2 -1, #base 
+38.       0 3 1 -1,   # lado esquerdo 
+39.       1 3 2 -1,   # lado direito 
+
+===== PÁGINA 30 =====
+
+40.      0 3 2 -1   # frente 
+41.    ]
+42.     #índice das coordenadas de textura
+43.      texCoordIndex[
+44.         #textura para a base (madeira)
+45.         4 0 3 -1,
+46.         #textura para o lado esquerdo (céu)
+47.         6 4 7 -1,
+48.         #textura para o lado direito (grama)
+49.         7 5 8 -1,
+50.         #textura para frente (tijolo)
+51.         4 1 5 -1
+52.     ]
+53.  }
+54. } 
+Exercícios - Modelagem 3D em VRML
+ 
+1. Baseado na Figura abaixo, nas dimensões dos objetos no ambiente virtual e na localização de um deles no ambiente 3D,
+escreva o código em VRML:
+(a) â¿¿Pinheiro
+    
+- Box (base da figura):
+            dimensões: comprimento: 5, altura: 0.25 e profundidade: 3.
+            localização no ambiente virtual: x: 0, y: 0 e z:0.
+- Cilindro (troco do pinheiro): 
+
+===== PÁGINA 31 =====
+
+            dimensões: altura: 2 e raio: 0.25.
+- Cone (copa do pinheiro): 
+            dimensões: altura: 4 e raio da base: 2.
+2. Baseado na Figura abaixo (pirâmide de base hexagonal) e nas coordenadas (2, 0, 2) do vértice 0 (zero) indicado, escreva o
+código em VRML:  
+ATIVIDADE FINAL
+Sabe-se que na linguagem VRML é possível aplicar transformações geométricas
+nos objetos virtuais. Com base nessa informação, assinale a alternativa correta que
+apresente a aplicação das seguintes transformações no trecho de código abaixo:
+Transformações geométricas:
+- rotação de 45º em torno dos eixos x e z;
+- translação de -2 unidades em x e 7 unidades em y.
+Trecho de código em VRML:
+          Transform {
+                        children Shape {
+                              appearance Appearance {
+                                                material Material{
+
+===== PÁGINA 32 =====
+
+                                                  diffuseColor 1 0 1
+                                                }
+                              }
+                              geometry Box {
+                                          size 3 3 3
+                              }    
+                  }
+            }
+A. rotation 0 1 0 45
+translation -2 0 7
+B. rotation 1 1 0 0.78
+translation 0 0 0
+C. rotation 1 0 1 0.78
+translation -2 7 0
+D. rotation 0 0 1 45
+translation -2 0 0
+REFERÊNCIA
+BELL, Gavin; CAREY, Rikk. The annotated VRML 2.0 Reference Manual. United States: Addison Wesley USA, 1997.

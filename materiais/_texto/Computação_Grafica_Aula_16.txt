@@ -1,0 +1,105 @@
+
+
+===== PÁGINA 1 =====
+
+Processamento de Imagens coloridas
+APRESENTAR O CONCEITO DA APLICAÇÃO DE FILTROS DIGITAIS EM IMAGENS COLORIDAS. PARA
+EXEMPLIFICAR A APLICAÇÃO, SERÁ ABORDADA A FILTRAGEM DA MÉDIA EM IMAGENS COLORIDAS. ALÉM
+DISSO, SERÁ MOSTRADA A APLICAÇÃO DO FILTRO DA MÉDIA NO SISTEMA PROEIKON.
+AUTOR(A): PROF. DANIEL TREVISAN BRAVO
+Introdução
+É comum, no processamento de imagens digitais coloridas, cada canal de cor ser manipulado separadamente. Nesse caso, a
+imagem se reduz a três imagens em escala de vermelho, verde e azul. Na Figura abaixo é mostrada uma imagem colorida. Em
+(b), em (c) e em (d) são mostradas a Figura (a) separada nas bandas R, G e B, respectivamente.
+Legenda: EXEMPLO DE IMAGEM COLORIDA SEPARADA NAS TRêS BANDAS DO RGB
+Considerando uma imagem colorida, têm-se, em vez de um, três matrizes de valores de pixels que registram a quantidade de
+vermelho (R), verde (G) e azul (B), que, combinadas, geram uma cor.
+ 
+
+===== PÁGINA 2 =====
+
+Filtragem no domínio espacial em imagens coloridas 
+No caso de imagens coloridas, pode-se considerar a mesma operação para a aplicação dos filtros no domínio espacial em
+imagens em tons de cinza, só que a operação deve ser aplicada na intensidade de cada canal separado ou do canal considerado
+mais adequado. Então, antes da aplicação do filtro desejado, deve-se gerar três matrizes (uma para cada canal) a partir da
+imagem original colorida.
+Para exemplificar a aplicação de filtros em imagens coloridas, será abordada a aplicação do filtro da média. A aplicação dos
+outros filtros digitais segue a mesma ideia.
+ 
+Filtro da média
+O filtro da média em imagens coloridas é implementado construindo-se uma máscara de convolução n x m com todos seus
+coeficientes iguais a 1 e, depois, dividindo-se o valor obtido pelo número de pixels da máscara. Esse processo deve ser
+realizado para cada matriz correspondente a cada componente (matriz R, matriz G e matriz B).
+A aplicação do filtro consiste na aplicacação de máscaras de dimensão 3x3 ou 5x5, mostradas abaixo. Quanto maior a
+dimensão da máscara, maior será o grau de borramento da imagem.
+ 
+Prática - Filtro da média em imagens coloridas no sistema
+Proeikon
+No programa abaixo é feita a aplicação do filtro média em imagem colorida, considerando janela de 3x3. Deve ser passado
+como argumentos para o programa a imagem de entrada e a imagem de saída. 
+
+===== PÁGINA 3 =====
+
+1. #include <proeikon>
+2.  
+3. int main(int argc, char** argv)
+4. { 
+5. int i, j, l,c,soma_red, soma_green,soma_blue;
+6. 
+7. IMGCOR a;
+8. le(a,argv[1]);
+9.  
+10. if(argc!=3){
+11.    printf("Erro Sintaxe!!\nmedia img_ent.jpg img_saida.jpg");
+12.    exit(1);
+13.     }
+14.         IMGGRY red (a.nl(), a.nc());
+15.         IMGGRY green (a.nl(), a.nc()); 
+16.         IMGGRY blue (a.nl(), a.nc());
+17.         IMGCOR s (a.nl(), a.nc());
+18.         //separacao da imagem nas tres bandas
+19.         for (i=0; i<a.nl(); i++){
+20.              for (j=0; j<a.nc(); j++){
+21.                    red(i,j) = a(i,j).r();
+22.                    green(i,j) = a(i,j).g();
+23.                    blue(i,j) = a(i,j).b();
+24.              }
+25.          }
+26.          
+27.  
+28.  //Aplica filtro media nas 3 imagens (red, green e blue) considerando janela 3x
+29.  //gerando a imagem de saida
+30.  for(l=0 ; l<e.nl() ; l++){
+31.        for(c=0 ; c<e.nc() ; c++){
+32.        soma_red=0;
+33.        soma_green=0;
+34.        soma_blue=0;
+35.     for(i=l-1 ; i<=l+1 ; i++)
+36.        for(j=c-1 ; j<=c+1 ; j++){
+37.           soma_red+=red(i,j);
+38.           soma_green+=green(i,j);
+39.           soma_blue+=blue(i,j);
+
+===== PÁGINA 4 =====
+
+40.                         }
+41.            //atribui o valor da media para s(l,c)
+42.                     COR cor (soma_red/9, soma_green/9, soma_blue/9);
+43.     s(l,c)=cor;
+44. }
+45. }
+46. imp(s,argv[2]);
+47.     return 0;
+48. }
+ATIVIDADE FINAL
+Para aplicar um filtro digital em uma imagem colorida é necessário 
+A. aplicar o processo de binarização da imagem antes da aplicação do filtro desejado.
+B. somar os valores das três componentes (RGB) para cada pixel antes da aplicação do filtro desejado.
+C. separar os três valores de cada pixel, sendo uma matriz para cada componente do RGB antes da aplicação do filtro
+desejado.
+D. aplicar um filtro para detecção de bordas antes da aplicação do filtro desejado.
+REFERÊNCIA
+AZEVEDO, Eduardo; CONCI, Aura; LETA, Fabiana R. Computação Gráfica: teoria e prática - Volume 2. Rio de Janeiro: Ed.
+Campus, 2008.
+KIM, Hae Y. "ProEikon: Rotinas e Programas em C++ para Processamento de Imagens e Visão Computacional", disponível
+em http://www.lps.usp.br/~hae/software, acessado em 30/10/2015. 

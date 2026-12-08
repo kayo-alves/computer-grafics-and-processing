@@ -1,0 +1,63 @@
+
+
+===== PÁGINA 1 =====
+
+Memória de tela
+APRESENTAR OS CONCEITOS DE COMO UMA IMAGEM É ARMAZENADA NA MEMÓRIA DO COMPUTADOR,
+BEM COMO CALCULAR A QUANTIDADE DE MEMÓRIA NECESSÁRIA PARA ARMAZENÁ-LA.
+AUTOR(A): PROF. DANIEL TREVISAN BRAVO
+Memória de Vídeo
+Memória de Vídeo é uma área de armazenamento onde cada posição indica quando um determinado pixel na tela deve estar
+apagado ou aceso e em qual cor. Esta memória fica localizada na placa de vídeo, que é responsável pela geração das imagens
+que vemos na tela.
+Na Figura abaixo é mostrado um exemplo no qual a cor é especificada na memória de vídeo na forma conhecida como tabela
+de cores.
+ 
+Legenda: MEMóRIA DE VíDEO - TABELA DE CORES.
+Cálculo de Memória de Tela
+Com base na resolução da imagem e na quantidade de bits por pixel, é possível calcular a memória de tela necessária para
+armazená-la no computador de acordo com a seguinte fórmula:
+
+===== PÁGINA 2 =====
+
+Memória de tela = RH * RV* Qtd. Bits por pixel, onde RH e RV são, respectivamente, as resoluções horizontal e vertical
+e Qtd. Bits por pixel refere-se à quantidade de bits por pixel.
+Devido ao fato de o cálculo ser feito em termos de bits que serão armazenados na memória, deve-se fazer uma conversão das
+resoluções vertical e horizontal por potências de base 2. Assim, para uma imagem com 640 linhas e 480 colunas, deve-se
+considerar 2 e 2 , respectivamente.
+ 
+Exemplo 1
+No exemplo abaixo é feito o cálculo de memória de tela para uma imagem de 640x480, com 8 bits por pixel (imagem Gray
+Scale).
+Como 640 < 2  e 480 < 2 , então 
+2 x 2 x 8 = 4.194.304 bits = 524.288 bytes = 512 kbytes.
+ 
+Exemplo 2
+No exemplo abaixo é feito o cálculo de memória de tela para uma imagem de 800x600, com 65.536 cores (imagem High
+Color).
+Como 800 < 2  e 600 < 2 , então 
+2 x 2 x 16 = 16.777.216 bits = 2.097.152 bytes = 2048 kbytes
+Exercícios sobre Cálculo de memória de tela
+ 
+Calcule a quantidade de memória (em Kbytes) para cada situação abaixo:
+ 
+a. Memória de tela para uma imagem de  320 x 200 com 4 bits por pixel.
+b. Memória de tela para uma imagem de 800 x 600 com 24 bits por pixel.
+c. Memória de tela e número de cores possível para uma imagem de 640x480 com 16 bits por pixel.
+ATIVIDADE FINAL
+Uma imagem é gerada com 1024 pixels na direção vertical. Se a memória de tela
+tem valor de 128KBytes, quantos pixels ela possui na direção horizontal?
+10 9
+10 9
+10 9 
+10 10
+10 10 
+
+===== PÁGINA 3 =====
+
+A. 1024 pixels.
+B. 128 pixels.
+C. 2048 pixels.
+D. 480 pixels.
+REFERÊNCIA
+AZEVEDO, Eduardo; CONCI, Aura. Computação Gráfica: teoria e prática. Rio de Janeiro: Ed. Campus, 2003.

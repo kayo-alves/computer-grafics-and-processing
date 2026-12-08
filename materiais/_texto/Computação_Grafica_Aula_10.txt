@@ -1,0 +1,129 @@
+
+
+===== PÁGINA 1 =====
+
+Processamento de Imagens
+APRESENTAR OS CONCEITOS INTRODUTÓRIOS SOBRE PROCESSAMENTO DE IMAGENS, BEM COMO
+EXEMPLOS DE APLICAÇÕES COMPUTACIONAIS QUE ENVOLVEM A MANIPULAÇÃO DE IMAGENS DIGITAIS.
+AUTOR(A): PROF. DANIEL TREVISAN BRAVO
+Introdução ao Processamento de Imagens
+O processamento de imagens é uma subárea da Computação Gráfica que transforma imagens, assim como o processamento
+de dados é o ramo da computação que transforma os dados.
+O processamento de imagens considera a manipulação de imagens depois de capturadas por dispositivos imageadores, que
+podem ser câmeras digitais, scanners, tomógrafos, sensores infravermelhos, sensores de ultra-som, radares, satélites etc. A
+manipulação se dá por técnicas de transformação, em que tanto a imagem original quanto a imagem resultado apresentam-se
+sob uma representação visual. Estas transformações visam melhorar as características visuais da imagem (aumentar contraste,
+foco, ou mesmo diminuir ruídos e/ou distorções).
+O interesse em métodos de processamento de imagens decorre de duas áreas principais de aplicação:
+1. Aprimoramento de informações pictórias para interpretação humana: algoritmos para a manipulação de imagens; e
+2. Análise automática por computador de informações extraídas de uma cena: análise de imagens, visão computacional e
+reconhecimento de padrões.
+ 
+Sistemas de Processamento de Imagens
+Pode-se dizer que, em um sistema de processamento de imagens, as imagens referem-se tanto aos dados de entrada como aos
+de saída. Esse processamento pode envolver o rearranjo dos pontos ou pixels da imagem alterando os valores dos tons de
+pixels, por exemplo, de acordo com os tons dos pixels vizinhos, ou deslocando sua intensidade para novas posições. Um
+sistema de processamento de imagens deve possuir os seguintes elementos:
+Aquisição (câmeras de vídeo e scanners): o primeiro passo na conversão de uma cena real tridimensional em uma imagem
+eletrônica é a redução de dimensionalidade. A câmera fotográfica ou a câmera de vídeo, dispositivo sensível a uma faixa do
+espectro eletromagnético, converte cenas 3D em representações 2D da imagem. Já o scanner (digitalizador) é um dispositivo
+para a conversão da saída elétrica de um dispositivo de sensoreamento físico para a forma digital.
+ 
+Armazenamento: o provimento de armazenamento adequado é sempre um desafio para os projetos de sistemas de
+processamento de imagens. O armazenamento digital para aplicações em processamento de imagens são classificados em três
+
+===== PÁGINA 2 =====
+
+principais categorias:
+Armazenamento por curto tempo: se dá por meio do uso de memória computacional ou por cartões especializados
+(frame buffers), que armazenam uma ou mais imagens e podem ser acessados rapidamente. O frame buffer permite
+que as operações de "zoom", "scroll" e "pan" sejam realizadas de forma virtualmente instantânea.
+Armazenamento "on-line": geralmente ocorre na forma de discos magnéticos. O fator chave que caracteriza o
+armazenamento "on-line" é o frequente acesso aos dados. Para suprir essa frequência de acesso, carrosséis contendo
+de 30 a 100 discos ópticos oferecem uma solução efetiva para aplicações de armazenamento "on-line" de larga escala,
+que requeiram capacidade de leitura e escrita.
+Armazenamento em arquivo: é caracterizado pela necessidade de armazenamento massivo, mas sem a necessidade
+frequente de acesso. 
+ 
+Processamento: procedimentos expressos sob forma algébrica (via software) ou por hardware (placas genéricas que possuem
+um software para determinar sua aplicação específica somente em situações nas quais certas limitações do computador forem
+intoleráveis). O processamento é caracterizado por soluções específicas e, desse modo, técnicas que funcionam bem em uma
+área podem se mostrar totalmente inadequadas em uma outra área.
+ 
+Comunicação: envolve primariamente comunicação entre sistemas de processamento de imagens e comunicação remota de
+um ponto a outro, em conexão com a transmissão de dados de imagens. Dessa forma, imagens digitalizadas podem ser
+transmitidas à distância utilizando redes de computadores e protocolos de comunicação já existentes. A questão é que a
+transmissão de imagens inteiras entre grandes distâncias está longe de ser trivial.
+ 
+Exibição: monitores são os principais dispositivos de exibição usados em sistemas de processamento de imagens.
+Atualmente, os monitores mais utilizados são aqueles que usam a tecnologia LCD. Outra forma de exibição inclue
+dispositivos de impressão (impressoras a laser e sistemas de jato de tinta).
+ 
+Aplicações
+Atualmente, as imagens digitais encontram-se difundidas em muitas aplicações. O aumento do seu emprego se deve muito ao
+fato de que grande parte das informações que o ser humano obtém do mundo que o cerca ocorre por meio de imagens, seja no
+cotidiano, andando na rua, vendo televisão, folheando uma revista, lendo livros ou em aplicações profissionais e científicas,
+em que muitos dados são analisados a partir de fotografias, espectogramas, e imagens térmicas, entre outras.
+Existem diversas aplicações em várias áreas do conhecimento, as quais são citadas abaixo:
+Em medicina: procedimentos computacionais são usados para realçar o contraste ou para codificar os níveis de intensidade
+em cores para facilitar a interpretação de imagens de raios-X e outras imagens biomédicas. Um exemplo é o auxílio no
+diagnóstico para a detecção precoce do câncer de mama, que vem sendo objeto de estudo bem explorado na área, tendo os
+mamogramas (imagens radiológicas da mama) como fonte de dados. Na Figura abaixo é possível observar o exemplo de um
+
+===== PÁGINA 3 =====
+
+módulo de visualização do sistema K-PACS, sendo a porção superior da tela com as imagens originais do paciente e, logo
+abaixo, a série de imagens processadas pelo sistema.
+ 
+Legenda: IMAGENS TRATADAS PELO SISTEMA K-PACS
+Em biologia: processamento automático de imagens obtidas de microscópios. Como exemplo, podemos citar sistemas de
+contabilização automática do número de bactérias visualizado em imagens microscópicas. Na Figura abaixo é mostrado um
+sistema de auxílio à detecção de ovos do Schistosoma mansoni, que é o parasita causador da esquistossomose mansônica.
+ 
+
+===== PÁGINA 4 =====
+
+Legenda: APLICAçãO NA BIOLOGIA: SISTEMA DE AUXíLIO à DETECçãO DE OVOS DO SCHISTOSOMA MANSONI
+Em geografia: sensoriamento remoto, que é uma das mais bem sucedidas tecnologias de coleta automática de dados para o
+levantamento e monitoração dos recursos terrestres em escala global. Como exemplos, citam-se as aplicações nas áreas de
+levantamentos de recursos naturais e mapeamentos temáticos, monitoração ambiental, detecção de desastres naturais,
+desmatamentos florestais, previsões de safras, cadastramentos multifinalitários, cartografia de precisão, defesa e vigilância,
+entre outras. Na Figura abaixo é possível observar o esquema de um sistema de sensoriamento remoto.
+ 
+
+===== PÁGINA 5 =====
+
+Legenda: EXEMPLO DE PROCESSAMENTO DE IMAGENS EM SENSORIAMENTO REMOTO
+Em geoprocessamento e metereologia: processamento e interpretação automática das imagens. Como exemplos, citam-se
+aplicações que manipulam imagens de satélite para obter dados acerca da cobertura de nuvens e eventos que ocorrem na
+superfície.  Os métodos desenvolvidos podem ser aplicados na previsão climática, exploração estatística, classificação de
+nuvens, acompanhamento de ocupação humana, entre outros. Na Figura abaixo é possível observar um sistema de
+processamento de imagens meteorológicas.
+ 
+
+===== PÁGINA 6 =====
+
+Legenda: EXEMPLO DA APLICAçãO NO GEOPROCESSAMENTO E METEOROLOGIA
+Em arqueologia: recuperação de fotos. Métodos de processamento de imagens têm restaurado com sucesso imagens
+fotográficas borradas, que eram os únicos registros disponíveis de artefatos raros que foram perdidos ou danificados.
+ 
+Em robótica: visão artificial (visão por computador), que procura emular a visão humana. Portanto, também possui como
+entrada uma imagem, porém, a saída é uma interpretação da imagem como um todo, ou parcialmente. Na Figura abaixo é
+mostrada a estrutura do futebol de robôs, sendo que as imagens capturadas pelas câmeras são tratadas por algoritmos de
+processamento de imagens. 
+ 
+
+===== PÁGINA 7 =====
+
+Legenda: EXEMPLO DE APLICAçãO EM ROBóTICA - FUTEBOL DE ROBôS
+ATIVIDADE FINAL
+As fases de um sistema de processamento de imagens são
+A. aquisição -> processamento -> armazenamento -> exibição.
+B. aquisição -> base de conhecimento -> segmentação -> descrição -> representação -> reconhecimento.
+C. aquisição -> pré-processamento -> reconhecimento -> segmentação  -> interpretação.
+D. base de conhecimento -> aquisição -> segmentação -> descrição e representação  -> reconhecimento.
+REFERÊNCIA
+AZEVEDO, Eduardo; CONCI, Aura; LETA, Fabiana R. Computação Gráfica: teoria e prática - Volume 2. Rio de Janeiro: Ed.
+Campus, 2008.
+MARQUES FILHO, Ogê; VIEIRA NETO, Hugo. Processamento Digital de Imagens. Rio de Janeiro: Brasport, 1999.
+GONZALEZ, Rafael C.; WOODS, Richard E. Processamento de imagens digitais. São Paulo: Edgard Blucher, 2000.

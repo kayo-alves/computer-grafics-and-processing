@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet — Computação Gráfica</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+  <style>
+    .cheat .page { max-width: 1040px; padding-top: 2.4rem; }
+    .cheat h2 { margin-top: 2.2rem; }
+    .cheat table { font-size: 0.84rem; }
+    .cheat th, .cheat td { padding: 0.4rem 0.5rem; }
+    .cheat p, .cheat li { font-size: 0.93rem; }
+    .cheat .formula { font-size: 0.82rem; padding: 0.55rem 0.7rem; }
+    .cheat .callout { padding: 0.8rem 0.95rem; margin: 1rem 0; }
+    .cheat .card { padding: 0.8rem 0.9rem; }
+    .cheat .card p { font-size: 0.86rem; }
+    .cheat .card h3 { font-size: 0.98rem; }
+    .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; margin: 1rem 0; }
+    @media (max-width: 700px) { .quick-grid { grid-template-columns: 1fr; } }
+    .quick-grid .card { margin: 0; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.45rem; }
+    .tag-row .pill { font-size: 0.58rem; }
+    .mini { font-size: 0.78rem; color: var(--muted); }
+    .print-btn { font-family: var(--sans); font-size: 0.75rem; font-weight: 700; padding: 0.4rem 0.8rem; border: 1px solid var(--rule); border-radius: 999px; background: #fffdf8; color: var(--accent); cursor: pointer; }
+    .print-btn:hover { border-color: var(--accent); }
+    .glossary { columns: 2; column-gap: 2rem; font-size: 0.86rem; }
+    .glossary p { break-inside: avoid; margin: 0.3rem 0; }
+    @media (max-width: 700px) { .glossary { columns: 1; } }
+  </style>
+</head>
+<body class="cheat">
+  <main class="page">
+
+    <nav class="lesson-nav no-print">
+      <a href="../lessons/0001-mapa-da-prova.html">Aula 1 — mapa da prova</a>
+      <a href="../PLANO.md">Plano</a>
+      <a href="../MISSION.md">Missão</a>
+      <button class="print-btn" onclick="window.print()">Imprimir / salvar PDF</button>
+    </nav>
+
+    <p class="eyebrow">Computação Gráfica · Referência rápida</p>
+    <h1>Cheat sheet da prova</h1>
+    <p class="subtitle">Definições, fórmulas, comparações e pegadinhas. Feito para revisar em 20 minutos e imprimir.</p>
+
+    <div class="meta">
+      <span>Prova hoje, 19:30</span>
+      <span>Múltipla escolha</span>
+      <span>Base: aulas 1–17</span>
+      <span>Versão 1</span>
+    </div>
+
+    <div class="callout">
+      <span class="callout-label">Mapa de 30 segundos</span>
+      <p><strong>Fundamentos:</strong> dados → imagem. <strong>Dispositivos:</strong> vetorial × matricial. <strong>Cor:</strong> RGB aditivo, CMYK subtrativo. <strong>Memória:</strong> R<sub>H</sub> × R<sub>V</sub> × bpp, com potências de 2. <strong>Algoritmos:</strong> DDA e Bresenham. <strong>Transformações:</strong> matrizes homogêneas. <strong>Projeções:</strong> paralela × perspectiva. <strong>Processamento:</strong> filtros, histograma, bordas, limiar. <strong>3D:</strong> wireframe, malha, voxels, octree, CSG, varredura. <strong>VRML:</strong> nós, primitivas, Transform, DEF/USE.</p>
+    </div>
+
+    <h2>1. Fundamentos</h2>
+
+    <div class="two-col">
+      <div>
+        <h3>Definição e subáreas</h3>
+        <p><strong>Computação Gráfica:</strong> conjunto de métodos e técnicas para transformar <strong>dados em imagem</strong> por meio de um dispositivo gráfico via computador (definição ISO usada no material).</p>
+        <ul>
+          <li><strong>Síntese:</strong> dados → imagem. Cria a cena com objetos, câmeras e luzes.</li>
+          <li><strong>Processamento:</strong> imagem → imagem. Melhora contraste, foco, ruído.</li>
+          <li><strong>Análise:</strong> imagem → dados. Extrai características e reconhece padrões.</li>
+        </ul>
+        <p class="mini">As três podem ser combinadas: analisar fotos para sintetizar uma face 3D, por exemplo.</p>
+      </div>
+      <div>
+        <h3>Histórico em 8 linhas</h3>
+        <ul>
+          <li><strong>1950:</strong> Whirlwind (MIT) e SAGE, com caneta luminosa.</li>
+          <li><strong>1960:</strong> Sketchpad, de Ivan Sutherland; precursor do CAD na General Motors.</li>
+          <li><strong>1967:</strong> simulador de voo da NASA. <strong>1969:</strong> GUI da Xerox; PONG.</li>
+          <li><strong>1970:</strong> circuitos integrados, popularização dos PCs; CG reconhecida como área e surgem os congressos.</li>
+          <li><strong>1980:</strong> workstations (SUN, Silicon Graphics), técnicas de iluminação, Max Headroom.</li>
+          <li><strong>1990:</strong> realidade virtual, Jurassic Park (1993), Toy Story (1995).</li>
+          <li><strong>2000:</strong> Shrek, Final Fantasy, Matrix Reloaded; jogos impulsionam a área.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Aplicações</h3>
+    <p>CAD, CAM, desktop publishing, visualização científica, animação e simulação, interfaces, cartografia e sensoriamento remoto, controle de processos, arte, gráficos de apresentação e medicina.</p>
+
+    <h2>2. Dispositivos, pixel, cor e memória</h2>
+
+    <table>
+      <thead><tr><th>Conceito</th><th>O que é</th><th>Detalhe que cai</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Vetorial</strong></td><td>Traça segmentos de reta perfeitos entre pontos.</td><td>Plotter; bom para desenho técnico; não é ideal para áreas cheias e sombras.</td></tr>
+        <tr><td><strong>Matricial (raster)</strong></td><td>Imagem descrita por uma matriz de pixels.</td><td>Monitores, impressoras, câmeras; ampliar revela os pixels.</td></tr>
+        <tr><td><strong>Pixel</strong></td><td>Unidade básica da imagem; tem posição e cor.</td><td>É unidade lógica, não física; o tamanho depende da resolução.</td></tr>
+        <tr><td><strong>Resolução</strong></td><td>Número de pixels na horizontal × vertical.</td><td>A mesma resolução parece melhor em tela menor.</td></tr>
+        <tr><td><strong>Rasterização</strong></td><td>Conversão de vetorial para matricial.</td><td>É o que permite desenhar a “reta” em uma grade de pixels.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="two-col">
+      <div>
+        <h3>CRT e LCD</h3>
+        <ul>
+          <li><strong>CRT:</strong> canhão de elétrons, eletrodo de controle (intensidade), eletrodo de focagem (nitidez), bobinas de varredura, tela de fósforo.</li>
+          <li><strong>Fluorescência:</strong> emissão de luz quando o feixe atinge o fósforo. <strong>Fosforescência:</strong> continuação da emissão. <strong>Persistência:</strong> tempo até parar.</li>
+          <li><strong>Refresh × persistência:</strong> refresh maior que persistência → cintilação; refresh menor → rastros/desfoque.</li>
+          <li><strong>Entrelaçado:</strong> primeiro linhas ímpares, depois pares; comum em TV; pode cintilar.</li>
+          <li><strong>Dot pitch:</strong> distância entre pontos de mesma cor; menor é melhor. Resolução máxima ≈ dimensão / dot pitch.</li>
+          <li><strong>LCD:</strong> não emite luz; usa backlight e polarização; ângulo de visão limitado; baixo consumo; ideal para notebooks.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Cores</h3>
+        <ul>
+          <li><strong>RGB:</strong> aditivo, usado em monitores. Primárias vermelho, verde e azul. Preto = ausência; branco = soma máxima. <code>C = rR + gG + bB</code>.</li>
+          <li><strong>CMYK:</strong> subtrativo, usado em impressoras. Ciano, magenta, amarelo e preto. Branco = ausência de tinta; preto = todas.</li>
+          <li><strong>Profundidade:</strong> 1 bit = 2 cores; 8 bits = 256 níveis de cinza; 16 bits = 65.536 cores (high color); 24 bits = ~16,7 milhões (true color).</li>
+        </ul>
+        <p class="mini">Cores secundárias: combinação de duas primárias em proporções iguais. Terciárias: proporções diferentes.</p>
+      </div>
+    </div>
+
+    <h3>Memória de tela</h3>
+    <p class="formula">Memória = R<sub>H</sub> × R<sub>V</sub> × bits por pixel</p>
+    <p>O material converte cada resolução para a potência de 2 imediatamente acima. Exemplos:</p>
+    <table>
+      <thead><tr><th>Resolução</th><th>bpp</th><th>Conta</th><th>Resultado</th></tr></thead>
+      <tbody>
+        <tr><td>640 × 480</td><td>8</td><td>2<sup>10</sup> × 2<sup>9</sup> × 8</td><td>4.194.304 bits = <strong>512 KB</strong></td></tr>
+        <tr><td>800 × 600</td><td>16</td><td>2<sup>10</sup> × 2<sup>10</sup> × 16</td><td>16.777.216 bits = <strong>2048 KB</strong> (2 MB)</td></tr>
+        <tr><td>320 × 200</td><td>4</td><td>2<sup>9</sup> × 2<sup>8</sup> × 4</td><td>524.288 bits = <strong>64 KB</strong></td></tr>
+        <tr><td>800 × 600</td><td>24</td><td>2<sup>10</sup> × 2<sup>10</sup> × 24</td><td>25.165.824 bits = <strong>3072 KB</strong> (3 MB)</td></tr>
+        <tr><td>640 × 480</td><td>16</td><td>2<sup>10</sup> × 2<sup>9</sup> × 16</td><td><strong>1024 KB</strong>; 2<sup>16</sup> = 65.536 cores</td></tr>
+      </tbody>
+    </table>
+    <div class="callout amber">
+      <span class="callout-label">Pegadinha</span>
+      <p>Se a questão der a memória e pedir a resolução, converta KB → bytes → bits e divida pelas dimensões conhecidas e pelo bpp. Exemplo: 1024 linhas verticais, 128 KB, 8 bpp → 128 × 1024 × 8 bits? Não: 128 KB = 1.048.576 bits; 1.048.576 ÷ (1024 × 8) = <strong>128 pixels</strong> na horizontal.</p>
+    </div>
+
+    <h2>3. Algoritmos de rasterização</h2>
+
+    <div class="two-col">
+      <div>
+        <h3>Retas</h3>
+        <p><strong>Equação:</strong> <code>y = m·x + b</code>, com <code>m = dy/dx</code> e <code>b = y<sub>0</sub> − m·x<sub>0</sub></code>.</p>
+        <p><strong>Eixo y do monitor:</strong> cresce para baixo; por isso o pixel é aceso em <code>(x, y<sub>max</sub> − y)</code>.</p>
+        <ul>
+          <li><strong>Reta simples:</strong> calcula y para cada x; multiplicação e arredondamento em cada passo.</li>
+          <li><strong>DDA:</strong> incrementa x e y. Se <code>m &lt; 1</code>, x varia de 1 em 1 e y de m; se <code>m &gt; 1</code>, y varia de 1 em 1 e x de <code>1/m</code>; se <code>m = 1</code>, ambos de 1 em 1. Ainda arredonda.</li>
+          <li><strong>Bresenham:</strong> parâmetro de decisão <code>d = 2dy − dx</code>. Se <code>d &lt; 0</code>, próximo pixel <code>(x+1, y)</code> e <code>d += 2dy</code>; senão <code>(x+1, y+1)</code> e <code>d += 2(dy − dx)</code>. Só inteiros, sem arredondar.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Circunferências</h3>
+        <p><strong>Equação:</strong> <code>(x − x<sub>c</sub>)² + (y − y<sub>c</sub>)² = r²</code>.</p>
+        <p><strong>Bresenham para círculo:</strong> usa simetria de 8 octantes; calcula um ponto e espelha os outros sete. Parâmetro inicial <code>d = 1 − r</code>; se <code>d &lt; 0</code>, <code>d += 2x + 1</code>; senão <code>y−−</code> e <code>d += 2(x − y) + 1</code>.</p>
+        <p><strong>Por que não usar a equação direta?</strong> Ela exige potências e raízes a cada ponto e gera espaçamento não uniforme.</p>
+        <div class="callout teal">
+          <span class="callout-label">Ideia-chave</span>
+          <p>Bresenham não é “mais bonito”: é mais barato computacionalmente. A prova costuma cobrar a vantagem conceitual (inteiros, sem arredondamento) e o comportamento do DDA.</p>
+        </div>
+      </div>
+    </div>
+
+    <h2>4. Transformações geométricas</h2>
+
+    <p><strong>Coordenadas homogêneas:</strong> ponto 2D <code>(x, y)</code> → <code>(x, y, 1)</code>; ponto 3D <code>(x, y, z)</code> → <code>(x, y, z, 1)</code>. Permitem representar translação como multiplicação de matrizes e concatenar transformações.</p>
+
+    <table>
+      <thead><tr><th>Transformação 2D</th><th>Equações</th><th>Matriz</th></tr></thead>
+      <tbody>
+        <tr><td>Translação</td><td>x' = x + Tx; y' = y + Ty</td><td><code>[[1,0,Tx],[0,1,Ty],[0,0,1]]</code></td></tr>
+        <tr><td>Rotação anti-horária</td><td>x' = x cosθ − y senθ; y' = x senθ + y cosθ</td><td><code>[[cos,−sen,0],[sen,cos,0],[0,0,1]]</code></td></tr>
+        <tr><td>Rotação horária</td><td>x' = x cosθ + y senθ; y' = −x senθ + y cosθ</td><td><code>[[cos,sen,0],[−sen,cos,0],[0,0,1]]</code></td></tr>
+        <tr><td>Escala</td><td>x' = Sx·x; y' = Sy·y</td><td><code>[[Sx,0,0],[0,Sy,0],[0,0,1]]</code></td></tr>
+        <tr><td>Espelhamento em x</td><td>x' = x; y' = −y</td><td><code>[[1,0,0],[0,−1,0],[0,0,1]]</code></td></tr>
+        <tr><td>Espelhamento em y</td><td>x' = −x; y' = y</td><td><code>[[−1,0,0],[0,1,0],[0,0,1]]</code></td></tr>
+      </tbody>
+    </table>
+
+    <div class="two-col">
+      <div>
+        <h3>Rotação 3D: convenção do material</h3>
+        <ul>
+          <li><strong>Eixo x:</strong> y' = y cosθ − z senθ; z' = y senθ + z cosθ.</li>
+          <li><strong>Eixo y:</strong> x' = x cosθ − z senθ; z' = x senθ + z cosθ.</li>
+          <li><strong>Eixo z:</strong> x' = x cosθ − y senθ; y' = x senθ + y cosθ.</li>
+        </ul>
+        <p class="mini">Use a convenção do material. Na atividade do P(1, 2, 5) com 45° em y, o resultado é (−2,8; 2,0; 4,2).</p>
+      </div>
+      <div>
+        <h3>Concatenação e ponto arbitrário</h3>
+        <p><strong>Concatenar</strong> = multiplicar as matrizes antes de aplicar aos pontos. A ordem importa; matrizes não são comutativas.</p>
+        <p><strong>Em torno de um ponto (x<sub>r</sub>, y<sub>r</sub>):</strong></p>
+        <ol>
+          <li>Translade o ponto para a origem: Tx = −x<sub>r</sub>, Ty = −y<sub>r</sub>.</li>
+          <li>Aplique rotação ou escala.</li>
+          <li>Translade de volta: Tx = x<sub>r</sub>, Ty = y<sub>r</sub>.</li>
+        </ol>
+        <p>O ponto de referência não se altera.</p>
+      </div>
+    </div>
+
+    <h2>5. Projeções</h2>
+
+    <p><strong>Projeção</strong> transforma 3D em 2D. Elementos: <strong>plano de projeção</strong> (onde a imagem se forma), <strong>raios de projeção</strong> (retas que passam pelos pontos do objeto) e <strong>centro de projeção</strong> (ponto fixo de onde partem os raios).</p>
+
+    <div class="quick-grid">
+      <div class="card">
+        <span class="tag teal">Paralela</span>
+        <h3>Centro no infinito</h3>
+        <p>Raios paralelos. Preserva dimensões em alguns casos, mas não é realista.</p>
+        <p><strong>Ortográfica:</strong> raios perpendiculares ao plano. <strong>Axonométrica:</strong> isométrica (3 eixos com 120°), dimétrica, trimétrica.</p>
+        <p><strong>Oblíqua:</strong> raios inclinados. Cavaleira (45°) e cabinet (tan = 2, ~63,4°).</p>
+      </div>
+      <div class="card">
+        <span class="tag amber">Perspectiva</span>
+        <h3>Centro finito</h3>
+        <p>Imagem realista, mas não preserva medidas. Objetos próximos parecem maiores.</p>
+        <p>Pode ter 1, 2 ou 3 pontos de fuga. É a mais usada em softwares de modelagem 3D.</p>
+        <p><strong>Pegadinha:</strong> “ponto de fuga” é perspectiva, não paralela.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Projeções 3D</span>
+        <h3>Árvore</h3>
+        <p><strong>Paralelas:</strong> ortográficas (isométrica etc.) e oblíquas (cavaleira, cabinet).</p>
+        <p><strong>Perspectivas:</strong> 1, 2 ou 3 pontos de fuga.</p>
+        <p><strong>Elementos:</strong> plano, raios e centro de projeção.</p>
+      </div>
+    </div>
+
+    <h2>6. Imagens digitais</h2>
+
+    <div class="two-col">
+      <div>
+        <h3>Formação e digitalização</h3>
+        <p><code>f(x, y) = i(x, y) · r(x, y)</code>: luz incidente × luz refletida. A imagem é convertida em sinal elétrico e digitalizada.</p>
+        <ul>
+          <li><strong>Amostragem:</strong> discretização espacial; define M × N pixels.</li>
+          <li><strong>Quantização:</strong> discretização de amplitude; define os níveis de cinza, de 0 a 2<sup>n</sup> − 1.</li>
+          <li><strong>Binária:</strong> 1 bit, 0 e 1.</li>
+          <li><strong>Tons de cinza:</strong> 8 bits, 0 a 255.</li>
+          <li><strong>Colorida:</strong> três canais RGB; 24 bits = true color.</li>
+        </ul>
+        <p><strong>Orientação:</strong> pixel (0,0) no canto superior esquerdo; y positivo para baixo; x positivo para a direita.</p>
+      </div>
+      <div>
+        <h3>Vizinhança e conectividade</h3>
+        <ul>
+          <li><strong>N<sub>4</sub>(p):</strong> vizinhos horizontais e verticais: (x±1, y) e (x, y±1).</li>
+          <li><strong>N<sub>d</sub>(p):</strong> quatro diagonais.</li>
+          <li><strong>N<sub>8</sub>(p):</strong> união de N<sub>4</sub> e N<sub>d</sub>.</li>
+          <li><strong>Conectividade-4:</strong> q está em N<sub>4</sub>(p).</li>
+          <li><strong>Conectividade-8:</strong> q está em N<sub>8</sub>(p).</li>
+          <li><strong>Conectividade-m:</strong> como a 8, mas elimina caminhos múltiplos ambíguos.</li>
+        </ul>
+        <h3>Operações pontuais</h3>
+        <ul>
+          <li><strong>Negativo:</strong> <code>s = 1 − r</code> (ou 255 − r). Reverte os tons.</li>
+          <li><strong>Logarítmico:</strong> <code>s = c · log(1 + r)</code>. Realça valores baixos.</li>
+          <li><strong>Potência:</strong> <code>s = c · r<sup>β</sup></code>. Semelhante ao log; realça baixas intensidades.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Operações aritméticas e lógicas</h3>
+    <table>
+      <thead><tr><th>Operação</th><th>Efeito / uso</th></tr></thead>
+      <tbody>
+        <tr><td>Soma</td><td>Média de imagens para reduzir ruído aleatório.</td></tr>
+        <tr><td>Subtração</td><td>Corrigir iluminação irregular ou remover fundo.</td></tr>
+        <tr><td>Multiplicação / divisão</td><td>Ponderações e correções pixel a pixel.</td></tr>
+        <tr><td>AND, OR, NOT, XOR</td><td>Operações lógicas em imagens binárias: máscaras, interseção, complemento.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>7. Filtros e convolução</h2>
+
+    <p><strong>Convolução com máscara (kernel):</strong> para cada pixel, some os valores da vizinhança multiplicados pelos coeficientes da máscara. O material manda espelhar a máscara vertical e horizontalmente antes de aplicar. Use sempre a imagem original para calcular todos os pixels de saída. Máscaras usuais: 3 × 3 ou 5 × 5.</p>
+
+    <table>
+      <thead><tr><th>Filtro</th><th>O que faz</th><th>Máscara / regra</th><th>Pegadinha</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Média</strong></td><td>Suaviza, reduz ruído; perde bordas e detalhes.</td><td>Todos os coeficientes iguais a 1; divide pelo número de pixels.</td><td>Quanto maior a máscara, mais borra.</td></tr>
+        <tr><td><strong>Mediana</strong></td><td>Remove ruído impulsivo preservando bordas.</td><td>Ordena a vizinhança e usa o valor central.</td><td>Não é convolução; é ordenação.</td></tr>
+        <tr><td><strong>Moda</strong></td><td>Remove ruído pontual sem descaracterizar.</td><td>Valor mais frequente da vizinhança.</td><td>Não é média.</td></tr>
+        <tr><td><strong>Passa-baixa</strong></td><td>Suaviza, reduz ruído, borra.</td><td>Atenua altas frequências.</td><td>Não realça bordas.</td></tr>
+        <tr><td><strong>Passa-alta</strong></td><td>Realça bordas, detalhes e ruído.</td><td>Centro positivo; vizinhos negativos; soma zero.</td><td>Também enfatiza ruído.</td></tr>
+        <tr><td><strong>Sobel</strong></td><td>Detecta bordas; suaviza e diferencia ao mesmo tempo.</td><td>Duas máscaras 3 × 3, uma por direção; pesos 1, 2, 1.</td><td>Mais peso no centro que Prewitt.</td></tr>
+        <tr><td><strong>Prewitt</strong></td><td>Detecta bordas.</td><td>Duas máscaras 3 × 3; pesos iguais.</td><td>Sem peso extra no centro.</td></tr>
+        <tr><td><strong>Roberts</strong></td><td>Detecção mais simples; orientada a 45°.</td><td>Máscaras 2 × 2.</td><td>Não é 3 × 3.</td></tr>
+        <tr><td><strong>Laplaciano</strong></td><td>Detecta bordas em todas as direções.</td><td>Centro positivo; vizinhos negativos; soma zero.</td><td>Segunda derivada; sensível a ruído.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout teal">
+      <span class="callout-label">Imagens coloridas</span>
+      <p>Separe a imagem em três matrizes (R, G e B), aplique o filtro em cada canal separadamente e recomponha a imagem colorida. Não some os canais antes do filtro.</p>
+    </div>
+
+    <h2>8. Histograma, bordas e segmentação</h2>
+
+    <div class="two-col">
+      <div>
+        <h3>Histograma</h3>
+        <p>Conjunto de números que indica o percentual/número de pixels em cada nível de cinza ou cor. É representado por um gráfico de barras.</p>
+        <ul>
+          <li><strong>Alto contraste:</strong> histograma largo, espalhado.</li>
+          <li><strong>Baixo contraste:</strong> histograma estreito, concentrado.</li>
+          <li><strong>Imagem clara:</strong> deslocado para a direita; <strong>escura:</strong> para a esquerda.</li>
+          <li><strong>Bimodal:</strong> dois picos; o vale entre eles é um bom limiar.</li>
+          <li><strong>Probabilidade:</strong> <code>P(r<sub>k</sub>) = n<sub>k</sub> / n</code>, com n = total de pixels.</li>
+        </ul>
+        <p class="mini">Uma imagem tem um histograma, mas o histograma não é único da imagem: ele não guarda informação espacial.</p>
+      </div>
+      <div>
+        <h3>Bordas</h3>
+        <p>Borda = limite entre duas regiões com níveis de cinza diferentes. A maioria dos detectores usa <strong>filtragem passa-alta</strong> e derivadas: a taxa de variação é alta na borda e baixa em regiões homogêneas.</p>
+        <ul>
+          <li><strong>Sobel:</strong> diferencia e suaviza; realça linhas verticais/horizontais; menos sensível a pontos isolados.</li>
+          <li><strong>Prewitt:</strong> mesmo conceito, sem peso extra no centro.</li>
+          <li><strong>Roberts:</strong> mais simples, 2 × 2, orientado a 45°.</li>
+          <li><strong>Laplaciano:</strong> segunda derivada; todas as direções; sensível a ruído.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Segmentação e limiarização</h3>
+    <p>Segmentar é dividir a imagem em regiões com o mesmo conteúdo. É o primeiro estágio para reconhecimento. A <strong>binarização</strong> é o método mais simples: escolhe um limiar e separa objeto (preto) e fundo (branco).</p>
+    <ul>
+      <li><strong>Limiar fixo:</strong> valor escolhido pelo usuário/programador.</li>
+      <li><strong>Automático:</strong> calculado a partir da imagem, geralmente pelo histograma; Otsu é um método.</li>
+      <li><strong>Adaptativo:</strong> analisa sub-regiões; indicado quando a iluminação não é uniforme.</li>
+    </ul>
+    <p class="mini">Atenção: a atividade final de segmentação pode usar “binarização” como sinônimo de converter tons de cinza em preto e branco. Não confunda com detecção de bordas.</p>
+
+    <h2>9. Modelagem 3D</h2>
+
+    <table>
+      <thead><tr><th>Método</th><th>Como representa</th><th>Vantagem</th><th>Limitação</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Wireframe</strong></td><td>Arestas que definem as bordas.</td><td>Rápido; só linhas.</td><td>Ambíguo; não define volume/massa.</td></tr>
+        <tr><td><strong>Malha de polígonos</strong></td><td>Faces fechadas delimitam o interior; poliedro.</td><td>Boa para superfícies; pode armazenar topologia + geometria.</td><td>Objetos complexos exigem muitos polígonos.</td></tr>
+        <tr><td><strong>Voxels / enumeração espacial</strong></td><td>Grade 3D de cubos ocupados ou vazios.</td><td>Bom para calcular massa/volume.</td><td>Gasta muita memória.</td></tr>
+        <tr><td><strong>Octrees / quadtrees</strong></td><td>Subdivisão recursiva: 8 cubos (3D) ou 4 partes (2D); cheio, vazio ou parcial.</td><td>Mais detalhe com menos memória.</td><td>Mais difícil de manipular.</td></tr>
+        <tr><td><strong>CSG</strong></td><td>Árvore de operações booleanas (união, interseção, diferença) e primitivas.</td><td>Combina sólidos simples.</td><td>Depende das primitivas e da árvore.</td></tr>
+        <tr><td><strong>Varredura</strong></td><td>Contorno/geratriz movido ao longo de um caminho/diretriz.</td><td>Translacional (extrusão) ou rotacional.</td><td>Limitada ao contorno e ao caminho.</td></tr>
+        <tr><td><strong>Instanciamento</strong></td><td>Justaposição de primitivas posicionadas por transformações.</td><td>Reaproveita objetos e parâmetros.</td><td>Pode ficar pesado com muitas instâncias.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>10. VRML</h2>
+
+    <div class="two-col">
+      <div>
+        <h3>Estrutura</h3>
+        <ul>
+          <li><strong>VRML:</strong> Virtual Reality Modeling Language, 1994, Silicon Graphics; ASCII, extensão <code>.wrl</code>.</li>
+          <li><strong>Cabeçalho obrigatório:</strong> <code>#VRML V2.0 utf8</code>.</li>
+          <li><strong>Sistema:</strong> cartesiano 3D X, Y, Z; metros; ângulos em <strong>radianos</strong>.</li>
+          <li><strong>Nó Shape:</strong> <code>appearance</code> + <code>geometry</code>.</li>
+          <li><strong>Primitivas:</strong> <code>Box</code> (size), <code>Sphere</code> (radius), <code>Cylinder</code> (radius, height), <code>Cone</code> (bottomRadius, height).</li>
+        </ul>
+        <h3>Material</h3>
+        <p><code>Appearance { material Material { diffuseColor ... } }</code>. Cores RGB de 0.0 a 1.0. <code>transparency</code>: 0.0 opaco, 1.0 transparente. <code>emissiveColor</code> dá brilho ao objeto, mas não ilumina outros.</p>
+      </div>
+      <div>
+        <h3>Transformações e reaproveitamento</h3>
+        <p><code>Transform { translation x y z; rotation x y z ângulo; scale x y z; children ... }</code>.</p>
+        <p><strong>Rotação:</strong> os três primeiros valores escolhem o eixo (1 = eixo usado, 0 = não); o quarto é o ângulo em radianos. 45° = π/4 ≈ 0,78.</p>
+        <p><strong>DEF/USE:</strong> <code>DEF Pe_Mesa Shape { ... }</code> define; <code>USE Pe_Mesa</code> reaproveita. <code>Group</code> agrupa vários objetos.</p>
+        <p><strong>Modelagem ponto a ponto:</strong> <code>IndexedLineSet</code> desenha contornos; <code>IndexedFaceSet</code> desenha faces preenchidas. Em <code>coordIndex</code>, o índice <code>−1</code> termina uma face/linha.</p>
+        <p><strong>Textura:</strong> <code>ImageTexture { url "..." }</code>; <code>TextureCoordinate</code> define coordenadas (s, t) de 0 a 1; cada pixel da textura é um <strong>texel</strong>.</p>
+      </div>
+    </div>
+
+    <pre><code>#VRML V2.0 utf8
+
+Shape {
+  appearance Appearance {
+    material Material { diffuseColor 1 0.501 0 }
+  }
+  geometry Box { size 2 2 2 }
+}</code></pre>
+
+    <p class="mini">Exemplo de cubo laranja. A cor 255, 128, 0 no padrão 0–255 vira 1, 0.501, 0 em VRML (divida por 255).</p>
+
+    <h2>11. Pegadinhas finais</h2>
+
+    <table>
+      <thead><tr><th>Se a questão diz…</th><th>Resposta segura</th></tr></thead>
+      <tbody>
+        <tr><td>“Criar imagem a partir de dados”</td><td>Síntese. Análise faz o caminho inverso.</td></tr>
+        <tr><td>“RGB, branco”</td><td>Soma máxima de R, G e B. Em CMYK, branco é ausência de tinta.</td></tr>
+        <tr><td>“Memória de tela”</td><td>Use potências de 2: 640 → 2<sup>10</sup>, 480 → 2<sup>9</sup>.</td></tr>
+        <tr><td>“DDA, m &gt; 1”</td><td>y de 1 em 1; x de 1/m.</td></tr>
+        <tr><td>“Bresenham”</td><td>Inteiros, sem arredondamento; parâmetro de decisão.</td></tr>
+        <tr><td>“Projeção paralela”</td><td>Centro no infinito, raios paralelos.</td></tr>
+        <tr><td>“Ruído impulsivo + preservar bordas”</td><td>Mediana.</td></tr>
+        <tr><td>“Realçar bordas”</td><td>Passa-alta (ou Sobel/Prewitt/Laplaciano).</td></tr>
+        <tr><td>“Histograma bimodal”</td><td>Limiar de segmentação.</td></tr>
+        <tr><td>“Wireframe”</td><td>Só arestas; ambíguo; não define volume.</td></tr>
+        <tr><td>“VRML, rotação”</td><td>Radianos, não graus.</td></tr>
+        <tr><td>“Octree × quadtree”</td><td>Octree = 3D, 8 filhos; quadtree = 2D, 4 filhos.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>12. Glossário relâmpago</h2>
+
+    <div class="glossary">
+      <p><strong>Pixel:</strong> unidade básica da imagem; posição + cor.</p>
+      <p><strong>Resolução:</strong> quantidade de pixels na horizontal × vertical.</p>
+      <p><strong>Rasterização:</strong> conversão de vetorial para matricial.</p>
+      <p><strong>Dot pitch:</strong> distância entre pontos de fósforo da mesma cor.</p>
+      <p><strong>Persistência:</strong> tempo que o fósforo continua emitindo luz.</p>
+      <p><strong>Amostragem:</strong> discretização espacial da imagem.</p>
+      <p><strong>Quantização:</strong> discretização dos níveis de cinza/cor.</p>
+      <p><strong>Convolução:</strong> operação com máscara sobre a vizinhança de cada pixel.</p>
+      <p><strong>Máscara/kernel:</strong> matriz de coeficientes usada na convolução.</p>
+      <p><strong>Limiar:</strong> valor de corte para separar regiões na segmentação.</p>
+      <p><strong>Voxel:</strong> cubo elementar da grade 3D.</p>
+      <p><strong>Texel:</strong> pixel de uma textura.</p>
+      <p><strong>CSG:</strong> construção de sólidos por união, interseção e diferença.</p>
+      <p><strong>Octree:</strong> árvore de subdivisão espacial em 8 partes.</p>
+      <p><strong>Quadtree:</strong> árvore de subdivisão planar em 4 partes.</p>
+      <p><strong>Wireframe:</strong> representação por arestas, sem faces.</p>
+    </div>
+
+    <div class="callout amber">
+      <span class="callout-label">Última revisão — 10 fatos</span>
+      <p>1. CG = dados → imagem. 2. Síntese cria; processamento transforma; análise extrai. 3. RGB é aditivo; CMYK é subtrativo. 4. True color = 24 bits. 5. Memória = R<sub>H</sub> × R<sub>V</sub> × bpp, com potências de 2. 6. DDA com m &gt; 1: y de 1 em 1, x de 1/m. 7. Bresenham não arredonda. 8. Paralela = centro no infinito; perspectiva = centro finito. 9. Mediana preserva bordas; passa-alta realça bordas. 10. Wireframe é ambíguo; VRML usa radianos.</p>
+    </div>
+
+    <p class="small no-print">Dúvida em algum ponto? Volte à <a href="../lessons/0001-mapa-da-prova.html">Aula 1</a> e me pergunte. Este cheat sheet é para consulta rápida; a explicação passo a passo está na aula.</p>
+
+  </main>
+</body>
+</html>

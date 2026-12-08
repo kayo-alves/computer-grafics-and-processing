@@ -1,0 +1,79 @@
+
+
+===== PÁGINA 1 =====
+
+Subáreas da Computação Gráfica
+APRESENTAR AS SUBÁREAS DA COMPUTAÇÃO GRÁFICA, CONCEITUANDO-AS E ILUSTRANDO-AS COM
+EXEMPLOS DE APLICAÇÕES.
+AUTOR(A): PROF. DANIEL TREVISAN BRAVO
+Introdução
+A Computação Gráfica se divide, para melhor descrição didática, em 3 grandes subáreas: a Síntese de Imagens, o
+Processamento de Imagens e a Análise de Imagens.
+ 
+Síntese de Imagens
+A Síntese de Imagens visa a criação de imagens em termos dos dados que a compõe. Nesse caso, a imagem é criada por meio
+da inserção de objetos, câmeras, luzes, dentre outros elementos em uma determinada cena. Suponha que você quer desenhar
+sua sala de aula de forma que ela fique bem parecida com a sala real. Alguns objetos podem ser utilizados para simular a
+lousa, as carteiras, o professor, entre outros.  Além disso, várias fontes de luz e câmeras podem ser adicionadas a fim de
+iluminar a cena como se houvessem várias lâmpadas incandescentes no ambiente, bem como proporcionar ao observador um
+ou vários pontos de vista.
+Analisando tecnicamente esta situação, todos os elementos da cena são representados por um emaranhado de números que
+dão informação a respeito da criação dos objetos, posicionamento das luzes e câmeras. Dessa forma, algoritmos específicos
+manipulam esses dados e a imagem final é gerada. Atualmente, existem concursos onde os participantes são motivados a criar
+imagens que chegam a impressionar devido ao alto grau de realismo visual. Outro exemplo de aplicação desta subárea são os
+filmes feitos em 3D como, por exemplo, a Era do Gelo, da Pixar. Técnicas e ferramentas avançadas são utilizadas e
+aprimoradas para criar as personagens e os ambientes, que cada vez ficam mais próximos da realidade.
+ 
+Processamento de Imagens
+O Processamento de Imagens envolve técnicas de transformação de imagens, em que tanto a imagem original quanto a
+imagem resultado apresentam-se sob uma representação visual. Estas transformações visam melhorar as características
+visuais da imagem tais como: o aumento de contraste, de foco, ou mesmo a diminuição de ruídos e/ou distorções. Quando
+você digitaliza uma foto por meio de um scanner, a imagem gerada pode conter ruídos (manchas) ou ficar com pouco brilho
+ou contraste. Uma das formas de melhorar esta imagem é utilizar um editor gráfico a fim de amenizar os ruídos e melhorar o
+
+===== PÁGINA 2 =====
+
+brilho e/ou o contraste. Por trás destas funções utilizadas, vários algoritmos são implementados com a finalidade de processar
+a imagem original e gerar outra imagem com as correções necessárias. Portanto, o Processamento de Imagens parte de
+imagens já prontas para serem visualizadas, as quais são transferidas para o computador por mecanismos diversos -
+digitalização de fotos, tomadas de uma câmera de vídeo, ou imagens de satélite - para serem manipuladas visando diferentes
+objetivos. Várias áreas do conhecimento como a medicina, a biologia, a cartografia, entre outras, vem se beneficiando desta
+subárea.
+ 
+Análise de Imagens
+A Análise de Imagens considera as imagens digitais e as analisa para obtenção de características desejadas. Um bom exemplo
+são os sistemas de reconhecimento facial, onde as imagens do indivíduo são processadas e delas são extraídas medidas como
+a distância entre os olhos e o nariz. Tais informações são analisadas e comparadas com um banco de dados de imagens e,
+dessa forma, a foto é reconhecida ou não.
+ 
+Combinação das 3 subáreas da Computação Gráfica
+Assim como em outras áreas da Computação, as 3 subáreas podem ser combinadas. Em Bravo, o objetivo era sintetizar uma
+face humana em 3D a partir de duas fotos de uma pessoa. Técnicas de processamento e análise de imagens foram utilizadas
+para se obter informações a respeito de pontos de feição facial em comum entre duas imagens, uma frontal e outra lateral da
+face humana. Com base nessas informações, a imagem 3D foi gerada utilizando técnicas de síntese de imagens. Assim, as
+subáreas foram utilizadas e o procedimento para a geração da imagem final é mostrado na Figura a seguir.
+Legenda: EXEMPLO DA COMBINAçãO DAS 3 SUBáREAS DA COMPUTAçãO GRáFICA
+Exercício sobre Subáreas da Computação Gráfica
+Idealize um sistema de Computação Gráfica que contemple as 3 subáreas (Síntese, Processamento e Análise de Imagens).
+Para definir o sistema, escreva um documento que possua os itens abaixo:
+Título do Sistema.
+
+===== PÁGINA 3 =====
+
+Descrição do Sistema.
+Público Alvo do Sistema.
+Ferramentas para a Implementação do Sistema (softwares, linguagens etc).
+Esboço do Sistema (telas e interface).
+ATIVIDADE FINAL
+A Síntese de Imagens é definida como
+A. uma subárea da Computação Gráfica que considera as imagens digitais e as analisa para obtenção de características
+desejadas.
+B. uma subárea da Computação Gráfica que envolve técnicas de transformação de imagens, em que tanto a imagem
+original quanto a imagem resultado apresentam-se sob uma representação visual.
+C. uma subárea da Computação Gráfica que visa a criação de imagens em termos dos dados que a compõe. Nesse caso, a
+imagem é criada por meio da inserção de objetos, câmeras, luzes, dentre outros elementos em uma determinada cena.
+D. uma subárea da Computação Gráfica que  trabalha com sistemas de reconhecimento facial.
+REFERÊNCIA
+AZEVEDO, Eduardo; CONCI, Aura. Computação Gráfica: teoria e prática. Rio de Janeiro: Ed. Campus, 2003.
+BRAVO, Daniel Trevisan. Modelagem 3D de faces humanas baseada em imagens 2D não calibradas. Dissertação de
+Mestrado. São José dos Campos, SP. Instituto Tecnológico de Aeronáutica, 2006.

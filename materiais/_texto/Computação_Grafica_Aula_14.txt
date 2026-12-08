@@ -1,0 +1,202 @@
+
+
+===== PÁGINA 1 =====
+
+Detecção de bordas
+APRESENTAR O CONCEITO DE BORDAS EM PROCESSAMENTO DE IMAGENS, BEM COMO OS PRINCIPAIS
+FILTROS DETECTORES DE BORDAS. ALÉM DISSO, SERÁ ABORDADA A DETECÇÃO DE BORDAS NO SISTEMA
+PROEIKON.
+AUTOR(A): PROF. DANIEL TREVISAN BRAVO
+Introdução
+Uma borda é o limite ou a fronteira entre duas regiões com propriedades relativamente distintas de nível de cinza. Assume-se
+que as regiões em questão são suficientemente homogêneas, de maneira que a transição entre duas regiões pode ser
+determinada com base apenas na descontinuidade dos níveis de cinza.
+As bordas podem ser detectadas por meio da utilização de filtros. Os filtros de realce de bordas modificam os valores de
+intensidade dos pixels da cena original, segundo a influência de seus pixels vizinhos. A maior ou menor influência da
+vizinhança será em função de valores (positivos, nulos ou negativos) fornecidos pelo usuário ou definidos pelos elementos da
+máscara, considerados segundo a configuração do filtro utilizado. É por meio da combinação desses valores de entrada ou
+pesos, que se obterá um realce maior ou menor das regiões da cena, segundo direções preferenciais de interesse.
+A maioria dos operadores de detecção de bordas baseia-se em uma filtragem passa-alta. Um processo de detecção de bordas
+consiste em um algoritmo que armazena um grupo de linhas, composto de pontos e fragmentos de retas de uma imagem.
+Essas bordas formarão o contorno dos objetos ou regiões e são posteriormente tornadas contínuas e unificadas por meio de
+um processo de formação de uma lista ordenada de limites. Quando o detector de bordas "persegue" as fronteiras, isso quer
+dizer que ele procura na imagem os contornos e os agrupa eliminando as descontinuidades de modo a se obterem bordas
+contínuas e regiões fechadas, limitando as áreas.
+Basicamente, a ideia associada à maioria das técnicas para detecção de bordas é o cálculo de um operador local diferencial. A
+derivada é interpretada como a taxa de mudança de uma função. No caso de uma imagem, seria a taxa de mudança dos níveis
+tonais do canal, que é maior perto das bordas e menor em áreas constantes. Os valores da intensidade da imagem, onde a
+derivada for um ponto máximo, correspondem a uma fronteira entre duas regiões.
+Considerando que as imagens são funções bidimensionais, é importante perceber mudanças nos níveis de cinza ou tonais dos
+canais em muitas direções. Por essa razão, derivadas parciais das imagens são usadas para as direções horizontais e verticais.
+Existem vários filtros que fazem a derivada da imagem, como os chamados filtros de Sobel, Roberts, Prewitt e o Laplaciano.
+Pode-se observar que essas derivadas acentuam direções preferenciais para as "máscaras" (vertical e horizontal, por
+exemplo).
+A seguir, serão mostrados os principais operadores para detecção de bordas.
+
+===== PÁGINA 2 =====
+
+Filtro de Sobel
+O operador de Sobel possui a vantagem de prover a diferenciação e a suavização da imagem ao mesmo tempo. Ou seja, o
+operador de Sobel inclui o efeito de suavização como atrativo para atenuar o impacto dos ruídos e tem a propriedade de
+realçar linhas verticais e horizontais sem realçar pontos isolados. Ele consiste na aplicação das seguintes máscaras:
+Direção vertical:
+Direção horizontal:
+Como resultado da aplicação da máscara horizontal, tem-se a acentuação das variações (linhas) no sentido horizontal. A
+máscara vertical acentua linhas no sentido vertical.
+Na Figura abaixo, em (b), é mostrado o resultado do realce obtido com a aplicação do filtro de Sobel na imagem em (a).
+Legenda: EXEMPLO DA APLICAçãO DO DETECTOR DE BORDA DE SOBEL
+
+===== PÁGINA 3 =====
+
+Filtro de Roberts
+Esse filtro corresponde ao método mais simples de detecção de bordas. Como resultado de sua aplicação, obtém-se uma
+imagem com intensidades altas, em regiões de contrastes bem definidas, e baixos valores em regiões de pouco contraste,
+sendo iguais a zero para regiões de nível de cinza constante. Uma característica desse operador é a sua orientação à 45 .
+Bordas inclinadas são mais realçadas que outras. Ele consiste na aplicação das seguintes máscaras:
+Direção vertical:
+Direção horizontal:
+Na Figura abaixo, em (b), é mostrado o resultado do realce obtido com a aplicação do filtro de Roberts na imagem em (a).
+Legenda: EXEMPLO DA APLICAçãO DO DETECTOR DE BORDAS DE ROBERTS
+o
+
+===== PÁGINA 4 =====
+
+Filtro de Prewitt
+O filtro de Prewitt tem o mesmo conceito do de Sobel (sem maior peso para o pixel mais central) e o de Roberts (mas sua
+máscara abrange uma área de 3x3). Ele consiste na aplicação das seguintes máscaras:
+Direção vertical:
+Direção horizontal:
+ 
+Na Figura abaixo é mostrado os resultados do realce obtido com a aplicação do filtro de Prewitt em (a). Em (b), é feita a
+detecção da borda no sentido horizontal, em (c) a detecção é aplicada no sentido vertical e em (d) é obtido o resultado da
+soma dos sentidos vertical e horizontal.
+Legenda: EXEMPLO DA APLICAçãO DO DETECTOR DE BODAS DE PREWITT
+Filtro Laplaciano
+A condição básica na definição do laplaciano é a de que o coeficiente associado ao pixel central deve ser positivo e, os
+demais, negativos. Por ser o laplaciano um filtro de derivada, a soma dos seus coeficientes deve ser zero, porém seu resultado
+na imagem só será zero caso o pixel em questão e seus vizinhos não apresentarem variação. Ele consiste na aplicação das
+
+===== PÁGINA 5 =====
+
+seguintes máscaras:
+                     
+                      
+Na Figura abaixo, em (b), é mostrado o resultado do realce obtido com a aplicação da primeira máscara, do filtro Laplaciano,
+na imagem em (a).
+Legenda: EXEMPLO DA APLICAçãO DO DETECTOR DE BORDAS LAPLACIANO
+Prática - Filtro de Sobel no sistema Proeikon
+No programa abaixo é feita a aplicação do filtro de Sobel em uma imagem considerando a máscara na direção vertical. A
+função "convolucao" é responsável por efetuar o cálculo de convolução com máscara e pertence à biblioteca "imgall". Para
+tanto, deve ser passado como argumentos para o programa a imagem de entrada e a imagem de saída.
+
+===== PÁGINA 6 =====
+
+1. #include <imgall>
+2.  
+3. int main(int argc, char** argv)
+4. {
+5.         IMGGRY a;
+6.         le (a,argv[1]);
+7. if (argc!=3){
+8.    printf("Erro Sintaxe!!\nsobel img_ent.jpg img_saida.jpg");
+9.    exit(1);
+10.         }
+11.         IMGFLT b = a;
+12.         IMGFTL f(3, 3, -1.0, -2.0, -1.0, 0.0, 0.0, 0.0, 1.0, 2.0, 1.0);
+13.         IMGFLT s = convolucao (b, f);
+14.         s = 0.5 + s;
+15.         imp (s,argv[2]);
+16.     return 0;
+17. }
+Prática - Filtro de Roberts no sistema Proeikon
+No programa abaixo é feita a aplicação do filtro de Roberts em uma imagem considerando a máscara na direção vertical. A
+função "convolucao" é responsável por efetuar o cálculo de convolução com máscara e pertence à biblioteca "imgall". Para
+tanto, deve ser passado como argumentos para o programa a imagem de entrada e a imagem de saída.
+
+===== PÁGINA 7 =====
+
+1. #include <imgall>
+2.  
+3. int main(int argc, char** argv)
+4. {
+5.         IMGGRY a;
+6.         le (a,argv[1]);
+7. if (argc!=3){
+8.    printf("Erro Sintaxe!!\nroberts img_ent.jpg img_saida.jpg");
+9.    exit(1);
+10.         }
+11.         IMGFLT b = a;
+12.         IMGFTL f(3, 3, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, -1.0);
+13.         IMGFLT s = convolucao (b, f);
+14.         s = 0.5 + s;
+15.         imp (s,argv[2]);
+16.     return 0;
+17. }
+Prática - Filtro de Prewitt no sistema Proeikon
+No programa abaixo é feita a aplicação do filtro de Prewitt em uma imagem considerando a máscara na direção vertical. A
+função "convolucao" é responsável por efetuar o cálculo de convolução com máscara e pertence à biblioteca "imgall". Para
+tanto, deve ser passado como argumentos para o programa a imagem de entrada e a imagem de saída.
+
+===== PÁGINA 8 =====
+
+1. #include <imgall>
+2.  
+3. int main(int argc, char** argv)
+4. {
+5.         IMGGRY a;
+6.         le (a,argv[1]);
+7. if (argc!=3){
+8.    printf("Erro Sintaxe!!\nprewitt img_ent.jpg img_saida.jpg");
+9.    exit(1);
+10.         }
+11.         IMGFLT b = a;
+12.         IMGFTL f(3, 3, -1.0, -1.0, -1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0);
+13.         IMGFLT s = convolucao (b, f);
+14.         s = 0.5 + s;
+15.         imp (s,argv[2]);
+16.     return 0;
+17. }
+Prática - Filtro Laplaciano no sistema Proeikon
+No programa abaixo é feita a aplicação do filtro Laplaciano em uma imagem considerando a máscara:
+A função "convolucao" é responsável por efetuar o cálculo de convolução com máscara e pertence à biblioteca "imgall". Para
+tanto, deve ser passado como argumentos para o programa a imagem de entrada e a imagem de saída.
+
+===== PÁGINA 9 =====
+
+1. #include <imgall>
+2.  
+3. int main(int argc, char** argv)
+4. {
+5.         IMGGRY a;
+6.         le (a,argv[1]);
+7. if (argc!=3){
+8.    printf("Erro Sintaxe!!\nlaplaciano img_ent.jpg img_saida.jpg");
+9.    exit(1);
+10.         }
+11.         IMGFLT b = a;
+12.         IMGFTL f(3, 3, 0.0, -1.0, 0.0, -1.0, 4.0, -1.0, 0.0, -1.0, 0.0);
+13.         IMGFLT s = convolucao (b, f);
+14.         s = 0.5 + s;
+15.         imp (s,argv[2]);
+16.     return 0;
+17. }
+ATIVIDADE FINAL
+Considerando a matriz A, que corresponde a um trecho de imagem com 256 tons de
+cinza, e a matriz B, que corresponde à máscara de Sobel, na direção horizontal,
+para detecção de bordas, indique a alternativa que corresponde ao valor resultante
+da aplicação da máscara para o pixel assinalado na matriz A:
+      B =   
+A. 100.
+B. 72.
+C. 85.
+D. 120.
+
+===== PÁGINA 10 =====
+
+REFERÊNCIA
+AZEVEDO, Eduardo; CONCI, Aura; LETA, Fabiana R. Computação Gráfica: teoria e prática - Volume 2. Rio de Janeiro: Ed.
+Campus, 2008.
+PEDRINI, Hélio; SCHWARTZ, William R. Análise de Imagens Digitais: princípios, algoritmos e aplicações. São Paulo:
+Thomson Learning, 2008.
+KIM, Hae Y. "ProEikon: Rotinas e Programas em C++ para Processamento de Imagens e Visão Computacional", disponível
+em http://www.lps.usp.br/~hae/software, acessado em 30/10/2015. 

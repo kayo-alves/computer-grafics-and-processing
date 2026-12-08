@@ -1,0 +1,155 @@
+
+
+===== PÁGINA 1 =====
+
+Segmentação de Imagens
+APRESENTAR OS PRINCIPAIS CONCEITOS SOBRE SEGMENTAÇÃO DE IMAGENS DIGITAIS E, EM ESPECIAL, A
+TÉCNICA DE LIMIARIZAÇÃO. NA PARTE PRÁTICA, SERÁ MOSTRADA APLICAÇÃO DA TÉCNICA DE
+LIMIARIZAÇÃO COM VALOR FIXO NO SISTEMA PROEIKON.
+AUTOR(A): PROF. DANIEL TREVISAN BRAVO
+Introdução
+A tarefa de interpretar as informações da imagem também pode ser realizada por meio de algoritmos computacionais.
+Algoritmos de processamento de imagens são úteis em estágios iniciais de sistemas de análise de imagens, sendo
+frequentemente usados para melhor extrair as informações necessárias para a realização das etapas posteriores de
+reconhecimento de padrões, visão computacional ou extração de conhecimento das imagens (mineração de imagens).
+Por outro lado, os algoritmos de análise de imagens tomam imagens como entradas, mas produzem outros tipos de saída. A
+análise de imagens consiste em encontrar parâmetros descritivos que representem, de modo sucinto, informações importantes
+da imagem. A análise de imagens se dedica a desenvolver teorias e métodos voltados à extração de informações úteis contidas
+em imagens.
+A visão computacional trata da extração de informações das imagens e da identificação e classificação de objetos presentes
+nessa imagem. Os sistemas de visão computacional vêm sendo usados em reconhecimento de pessoas, de assinaturas e de
+objetos, inspeção de peças em linhas de montagem, orientação de movimentos de robôs em indústrias automatizadas etc. Os
+sistemas de visão computacional envolvem análise de imagens e técnicas de inteligência artificial ou de tomada de decisão,
+que permitem a identificação e classificação de objetos ou imagens.
+Em sistemas de análise de imagens, visão computacional e reconhecimento de padrões, necessita-se, muitas vezes, reconhecer
+elementos ou objetos de interesse nas imagens. Isso requer o estabelecimento de parâmetros quantificáveis para poder ser
+realizado computacionalmente. Esses parâmetros dependem de valores como cor, posição, orientação, dimensões, textura e
+outros que caracterizem os objetos.
+A identificação dos padrões ou objetos presentes em uma imagem, em muitas aplicações, também depende de uma fase
+prévia: a segmentação. Só é possível reconhecer um dado objeto se este estiver "separado" dos demais elementos contidos na
+imagem. Observa-se que essa etapa é fundamental nessas aplicações e consiste no primeiro estágio do processo de
+reconhecimento.
+
+===== PÁGINA 2 =====
+
+Segmentação de imagens
+Pode-se considerar que o primeiro passo para análise e entendimento da imagem consiste em particioná-la de modo que seja
+possível explicitar regiões representativas da imagem. Essas partições são obtidas a partir das características dos valores de
+tom de cinza dos pixels da imagem de texturas semelhantes, de formas predefinidas etc. 
+A segmentação é muito natural e fácil para o ser humano, porém complexa para o computador. Segmentar para o sistema
+visual humano é simples, pois os sistemas biológicos reconhecem e interpretam os objetos assim que os vêem a partir de um
+conjunto de informações que são combinadas e processadas em paralelo no cérebro.
+O processo de segmentação consiste em dividir uma imagem em regiões que possuem o mesmo conteúdo no contexto de uma
+aplicação. O objetivo da segmentação é fazer com que os objetos e as áreas de interesse em uma imagem tenham os seus
+pixels agrupados e destacados dos demais. Na maioria das aplicações, a segmentação de imagens é um estágio prévio de
+processamento para reconhecimento ou identificação de imagens (Figura a seguir).
+Legenda: A SEGMENTAçãO COMO UMA FASE DO PROCESSAMENTO PARA IDENTIFICAçãO DE IMAGENSMENTO
+PARA IDENTIFICAçãO DE IMAGENS
+A ideia geral em muitos dos métodos de segmentação é agrupar, de alguma forma, pixels ou grupo de pixels com mesma
+propriedade. Dentre estes métodos para segmentação destacam-se o da binarização e limiarização, os quais serão abordados a
+seguir.
+Binarização
+Devido à capacidade humana de entender desenhos de linha, silhuetas e outras imagens formadas usando somente dois níveis
+de cinza, as imagens binárias ainda são úteis em várias aplicações, principalmente porque os algoritmos para computar
+propriedades de imagens binárias são mais simples. 
+
+===== PÁGINA 3 =====
+
+A binarização é o método mais simples de segmentação de imagens. Resumidamente, consiste em separar uma imagem, em
+regiões de interesse e não interesse através da escolha de um ponto de corte, também conhecido como limiar (threshold).
+Essas regiões podem ser representadas por pixels pretos e brancos. 
+Em geral, sistemas que usam imagens binárias são úteis nos casos em que a silhueta contém informação suficiente para
+permitir reconhecimento de um objeto e a iluminação do ambiente pode ser controlada adequadamente. Para gerar uma boa
+silhueta, os objetos devem ser separados facilmente do fundo. Isto é possível se houver apenas alguns objetos no cenário. O
+sistema de imagem binária geralmente usa um limiar ou vários limiares para separar objetos do fundo. O valor apropriado
+desse limiar depende da iluminação e das características refletoras dos objetos. O valor ótimo de limiar pode ser determinado
+por meio do uso de técnicas com base nas propriedades estatísticas da imagem.
+Na Figura abaixo é ilustrado o exemplo da aplicação da binarização em uma imagem da placa de um veículo.
+Legenda: BINARIZAçãO DE UMA IMAGEM PARA RECONHECIMENTO DE IMPRESSõES DIGITAIS
+Outra técnica é a subdivisão da imagem em regiões com ou sem sobreposição e a obtenção de diversos valores de limiar a
+partir das análises dos vários histogramas. Tal técnica é conhecida como agupamento por limiar (limiarização), a qual será
+abordada a seguir.
+Agrupamento por limiar (limiarização)
+A limiarização, muitas vezes, baseia-se na utilização do histograma. Como já comentado, o histograma de uma imagem
+consiste em um gráfico cartesiano no qual o eixo horizontal reflete os valores das tonalidades de cinza que a imagem pode
+assumir, e o eixo vertical, a frequência com que essas tonalidades ocorrem. A função representada forma um histograma que
+
+===== PÁGINA 4 =====
+
+pode assumir diversas formas: unimodal, bimodal, trimodal, multimodal etc.
+O caso mais simples, consiste em imagens em que o objeto a ser segmentado apresenta uma tonalidade bem diferente do
+fundo da imagem. Se a aparência desse histograma for bimodal, será possível estabelecer um limiar entre as duas tonalidades,
+que segmentará as regiões do objeto e do fundo. É fundamental, no uso desse método, a escolha do ponto de corte. Uma
+ferramenta auxiliar usual é o histograma da imagem. A observação desse gráfico permite a localização do melhor valor de
+limiar para a imagem. Essa localização é tão mais fácil quanto mais bimodal for o histograma.
+O agrupamento por limiar é utilizado em imagens que apresentam regiões de picos e vales bem definidos no histograma. Em
+muitos casos, não é possível identificar um histograma multimodal (mais de um pico) separado claramente por vales (Figura
+abaixo). Para contornar tais casos, existem vários métodos diferentes sugeridos por diferentes autores para a determinação do
+limiar. O método de Otsu é um deles.
+Legenda: HISTOGRAMA INDICANDO O BAIXO E ALTO NúMERO DE NíVEIS DE CINZA
+Basicamente, a limiarização pode ser obtida de forma automática, adaptativa ou por valor fixo. 
+Em um algoritmo de segmentação de valor fixo, os valores de corte são escolhidos pelo programador ou usuário. Para fazer
+uma segmentação automática, robusta a variações das intensidades das imagens, o algoritmo deve selecionar o valor de corte
+baseado nas intensidades de cinza presentes na imagem, geralmente analisando o histograma. O conhecimento sobre os
+valores e/ou as características dos tons de cinza dos objetos de interesse é muito usado em diversos algoritmos de visão
+computacional. Se a iluminação em uma imagem não é constante, a segmentação adaptativa é mais indicada. O método
+adaptativo analisa o histograma de toda a imagem por partes, considerando apenas a análise das subimagens para obter o
+valor de segmentação de pequenas regiões.
+Na Figura a seguir apresentam-se duas imagens micrográficas de um aço bifásico. Nesse caso, o processo de segmentação
+visa separar essas duas fases (a clara e a escura). Aplicam-se três métodos: no primeiro, o usuário escolhe o valor de corte
+(limiarização por valor fixo), no segundo, utiliza-se uma segmentação adaptativa e, no último, uma segmentação automática.
+
+===== PÁGINA 5 =====
+
+EXEMPLOS DA LIMIARIZAçãO DE IMAGENS
+AZEVEDO, EDUARDO; CONCI, AURA; LETA, FABIANA R. COMPUTAçãO GRáFICA: TEORIA E PRáTICA -
+VOLUME 2. RIO DE JANEIRO: ED. CAMPUS, 2008.
+Prática - Limiarização com valor fixo no sistema Proeikon
+No programa abaixo, é mostrado um exemplo de limiarização no qual o usuário deverá escolher um valor de corte
+(limiar). Deve ser passado como argumentos para o programa a imagem de entrada, a imagem de saída e o valor do limiar.
+1. #include <proeikon>
+2.  
+3. int main(int argc, char** argv)
+4. { if (argc!=4) {
+5.     printf("Binariza ent.tga sai.bmp limiar\n");
+6.     erro("Erro: Numero de argumentos invalido");
+7.   }
+8.  
+9.   IMGGRY a; 
+10.   le(a,argv[1]);
+11.  
+12.   int limiar;
+13.   sscanf(argv[3],"%d",&limiar);
+14.  
+15.   IMGBIN b(a.nl(),a.nc());
+16.   for (int l=0; l<a.nl(); l++)
+17.     for (int c=0; c<a.nc(); c++)
+18.       if (a(l,c)<=limiar) b(l,c)=preto;
+19.       else b(l,c)=branco;
+20.  
+21.   imp(b,argv[2]);
+22. }
+Objeto disponível na plataforma
+Informação:
+Exemplos da limiarização de imagens
+Apresentar Exemplos da limiarização de imagens
+
+===== PÁGINA 6 =====
+
+ATIVIDADE
+Dentro do conceito de limiarização, o limiar é
+A. um valor que deve ser multiplicado para cada nível de cinza da imagem.
+B. um valor utilizado para colorir uma imagem em níveis de cinza.
+C. um valor utilizado para segmentar ou detectar bordas em uma imagem.
+D. um valor que deve variar de 0 a 1.
+ATIVIDADE FINAL
+A binarização consiste em:
+A. transformar uma imagem em tons de cinza em uma imagem colorida.
+B. aplicar um algoritmo do filtro da média na imagem.
+C. fazer o espelhamento da imagem.
+D. converter uma imagem em tons de cinza para uma imagem em preto e branco.
+REFERÊNCIA
+AZEVEDO, Eduardo; CONCI, Aura; LETA, Fabiana R. Computação Gráfica: teoria e prática - Volume 2. Rio de Janeiro: Ed.
+Campus, 2008.
+KIM, Hae Y. "ProEikon: Rotinas e Programas em C++ para Processamento de Imagens e Visão Computacional", disponível
+em http://www.lps.usp.br/~hae/software, acessado em 30/10/2015. 
