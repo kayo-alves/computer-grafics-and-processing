@@ -4,18 +4,648 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Simulado — Computação Gráfica</title>
-  <link rel="stylesheet" href="../assets/lesson.css">
-  <script src="../assets/quiz.js" defer></script>
-  <script src="../assets/timer.js" defer></script>
+  <style>
+:root {
+  --paper: #fbfaf6;
+  --paper-deep: #f3efe5;
+  --ink: #1d1b18;
+  --muted: #625b50;
+  --rule: #d9d1c1;
+  --accent: #8a2f29;
+  --accent-soft: #f4e4df;
+  --teal: #1f5f5a;
+  --teal-soft: #e3efec;
+  --amber: #8a641f;
+  --amber-soft: #f6ecd2;
+  --good: #2f6f4a;
+  --good-soft: #e5f1e8;
+  --bad: #9b3030;
+  --bad-soft: #f8e4e1;
+  --max: 880px;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+  --mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 18px; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(138, 47, 41, 0.045), transparent 26rem),
+    radial-gradient(circle at 88% 92%, rgba(31, 95, 90, 0.05), transparent 30rem),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 3.2rem 1.5rem 5.5rem;
+}
+
+.eyebrow {
+  font-family: var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.7rem;
+  font-weight: 750;
+  color: var(--accent);
+  margin: 0 0 0.4rem;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+h1 {
+  font-size: clamp(2.25rem, 5.5vw, 3.5rem);
+  margin: 0.3rem 0 0.7rem;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin: 3rem 0 0.9rem;
+  padding-top: 0.4rem;
+}
+
+h3 {
+  font-size: 1.18rem;
+  margin: 1.8rem 0 0.5rem;
+}
+
+h4 {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 1.2rem 0 0.35rem;
+  color: var(--muted);
+}
+
+p { margin: 0.7rem 0; }
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover { color: var(--teal); }
+
+strong { font-weight: 650; }
+
+.subtitle {
+  font-size: 1.18rem;
+  line-height: 1.5;
+  color: var(--muted);
+  font-style: italic;
+  max-width: 46rem;
+  margin: 0;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.2rem;
+  margin: 1.6rem 0 2.4rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 0.73rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.meta span::before {
+  content: "";
+  display: inline-block;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 0.45rem;
+  vertical-align: 0.08em;
+}
+
+.lede {
+  font-size: 1.12rem;
+  line-height: 1.6;
+}
+
+.lede::first-letter {
+  float: left;
+  font-size: 3.4rem;
+  line-height: 0.8;
+  padding: 0.18rem 0.5rem 0 0;
+  color: var(--accent);
+}
+
+.callout {
+  margin: 1.6rem 0;
+  padding: 1.05rem 1.2rem 1.05rem 1.35rem;
+  background: var(--paper-deep);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+}
+
+.callout.teal { border-left-color: var(--teal); background: var(--teal-soft); }
+.callout.amber { border-left-color: var(--amber); background: var(--amber-soft); }
+
+.callout p:first-child { margin-top: 0; }
+.callout p:last-child { margin-bottom: 0; }
+
+.callout-label {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+
+.callout.teal .callout-label { color: var(--teal); }
+.callout.amber .callout-label { color: var(--amber); }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.9rem;
+  margin: 1.4rem 0;
+}
+
+.card {
+  background: #fffdf8;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 1rem 1.05rem;
+  box-shadow: 0 1px 0 rgba(40, 30, 20, 0.04);
+}
+
+.card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.card p {
+  margin: 0.3rem 0 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.card .tag {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 0.63rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.16rem 0.45rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin-bottom: 0.45rem;
+}
+
+.card .tag.teal { background: var(--teal-soft); color: var(--teal); }
+.card .tag.amber { background: var(--amber-soft); color: var(--amber); }
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin: 1.2rem 0;
+}
+
+@media (max-width: 680px) {
+  .two-col { grid-template-columns: 1fr; }
+}
+
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.45rem;
+  margin: 1.2rem 0;
+}
+
+.flow-step {
+  flex: 1 1 9rem;
+  background: #fffdf8;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 0.7rem 0.75rem;
+  text-align: center;
+}
+
+.flow-step strong {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 0.2rem;
+}
+
+.flow-step span {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.flow-arrow {
+  align-self: center;
+  color: var(--accent);
+  font-size: 1.2rem;
+  padding: 0 0.1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  font-size: 0.92rem;
+}
+
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.55rem 0.65rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+th {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  background: var(--paper-deep);
+}
+
+tr:last-child td { border-bottom: none; }
+
+code, .mono {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  background: var(--paper-deep);
+  padding: 0.12em 0.3em;
+  border-radius: 4px;
+}
+
+pre {
+  background: #232019;
+  color: #f4eee0;
+  padding: 1rem 1.1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.83rem;
+  line-height: 1.55;
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+}
+
+.formula {
+  display: block;
+  margin: 0.8rem 0;
+  padding: 0.75rem 0.9rem;
+  background: #fffdf8;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--teal);
+  border-radius: 0 6px 6px 0;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  overflow-x: auto;
+}
+
+.kbd {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.12rem 0.4rem;
+  border: 1px solid var(--rule);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: #fffdf8;
+}
+
+.pill {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  vertical-align: 0.1em;
+}
+
+.pill.teal { background: var(--teal-soft); color: var(--teal); }
+.pill.amber { background: var(--amber-soft); color: var(--amber); }
+
+.checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0.8rem 0;
+}
+
+.checklist li {
+  position: relative;
+  padding-left: 1.6rem;
+  margin: 0.45rem 0;
+}
+
+.checklist li::before {
+  content: "□";
+  position: absolute;
+  left: 0;
+  top: -0.02rem;
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+.small { font-size: 0.9rem; color: var(--muted); }
+.center { text-align: center; }
+.mt-0 { margin-top: 0; }
+.mb-0 { margin-bottom: 0; }
+
+.lesson-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  margin: 0 0 2.2rem;
+  padding: 0.7rem 0.9rem;
+  background: #fffdf8;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+}
+
+.lesson-nav a { text-decoration: none; }
+.lesson-nav a:hover { text-decoration: underline; }
+
+/* ---------- Quiz ---------- */
+
+.quiz {
+  margin: 1.6rem 0;
+  padding: 1.1rem 1.15rem 1.2rem;
+  background: #fffdf8;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  box-shadow: 0 2px 0 rgba(40, 30, 20, 0.04);
+}
+
+.quiz-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.quiz-title {
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin: 0;
+}
+
+.quiz-score {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.quiz-question {
+  padding: 1rem 0 0.9rem;
+  border-top: 1px dashed var(--rule);
+}
+
+.quiz-question:first-of-type { border-top: 0; padding-top: 0.6rem; }
+
+.quiz-prompt {
+  font-weight: 600;
+  margin: 0 0 0.7rem;
+  line-height: 1.5;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.quiz-option {
+  appearance: none;
+  text-align: left;
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, transform 120ms ease;
+}
+
+.quiz-option:hover:not(:disabled) {
+  background: #fff;
+  border-color: var(--accent);
+  transform: translateX(2px);
+}
+
+.quiz-option:disabled { cursor: default; }
+
+.quiz-option.correct {
+  background: var(--good-soft);
+  border-color: var(--good);
+  color: #173d27;
+}
+
+.quiz-option.incorrect {
+  background: var(--bad-soft);
+  border-color: var(--bad);
+  color: #5a1d1d;
+}
+
+.quiz-feedback {
+  margin-top: 0.7rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 7px;
+  background: var(--paper-deep);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.quiz-feedback.good { background: var(--good-soft); }
+.quiz-feedback.bad { background: var(--bad-soft); }
+
+.quiz-feedback p { margin: 0; }
+.quiz-feedback p + p { margin-top: 0.35rem; }
+
+.quiz-reset {
+  margin-top: 0.8rem;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 0.32rem 0.7rem;
+  cursor: pointer;
+}
+
+.quiz-reset:hover { border-color: var(--accent); }
+
+/* ---------- Timer ---------- */
+
+.timer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin: 1.2rem 0;
+  padding: 0.7rem 0.9rem;
+  background: #fffdf8;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  font-family: var(--sans);
+}
+
+.timer-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.timer-display {
+  font-family: var(--mono);
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.timer.done .timer-display { color: var(--bad); }
+
+.timer button {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 0.28rem 0.65rem;
+  cursor: pointer;
+}
+
+.timer button:hover { border-color: var(--accent); }
+
+/* ---------- Tabelas e telas estreitas ---------- */
+
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.2rem 0;
+}
+
+.table-wrap > table { margin: 0; }
+
+.print-row {
+  text-align: right;
+  margin: 0 0 1rem;
+}
+
+@media (max-width: 700px) {
+  html { font-size: 17px; }
+
+  .page { padding: 2rem 1rem 4rem; }
+
+  .card-grid { grid-template-columns: 1fr; }
+
+  .flow-arrow { display: none; }
+
+  .meta { gap: 0.35rem 0.8rem; }
+
+  .table-wrap > table.wide { min-width: 40rem; }
+
+  pre { font-size: 0.76rem; }
+
+  .quiz { padding: 0.9rem 0.85rem 1rem; }
+}
+
+/* ---------- Print ---------- */
+
+@media print {
+  @page { margin: 14mm; }
+
+  html { font-size: 10.5pt; }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+
+  .no-print, .lesson-nav, .quiz-reset { display: none !important; }
+
+  a { color: inherit; text-decoration: none; }
+
+  h1 { font-size: 24pt; }
+  h2 { font-size: 15pt; margin-top: 14pt; }
+  h3 { font-size: 11.5pt; }
+
+  .table-wrap { overflow: visible; }
+
+  .card, .callout, .quiz, table, .flow, .formula { break-inside: avoid; }
+
+  .print-break { break-before: page; }
+
+  pre { background: #f1f1f1; color: #111; border: 1px solid #ccc; }
+}
+
+  </style>
 </head>
 <body>
   <main class="page">
 
-    <nav class="lesson-nav no-print">
-      <a href="0001-mapa-da-prova.html">Aula 1 — mapa da prova</a>
-      <a href="../reference/cheat-sheet.html">Cheat sheet</a>
-      <a href="../PLANO.md">Plano</a>
-    </nav>
 
     <p class="eyebrow">Computação Gráfica · Prática</p>
     <h1>Simulado relâmpago</h1>
@@ -331,7 +961,8 @@
     </div>
 
     <h2>Como interpretar o placar</h2>
-    <table>
+    <div class="table-wrap">
+<table class="wide">
       <thead><tr><th>Acertos</th><th>Leitura</th><th>Próximo passo</th></tr></thead>
       <tbody>
         <tr><td><strong>18–20</strong></td><td>Você está muito perto do 9–10.</td><td>Releia as pegadinhas e as fórmulas; mantenha o ritmo.</td></tr>
@@ -340,6 +971,7 @@
         <tr><td><strong>0–9</strong></td><td>Ainda falta base.</td><td>Não tente decorar tudo: foque nos blocos de maior prioridade e nas questões que mais aparecem.</td></tr>
       </tbody>
     </table>
+</div>
 
     <div class="callout amber">
       <span class="callout-label">Atenção</span>
@@ -348,9 +980,165 @@
 
     <div class="callout teal">
       <span class="callout-label">Depois do simulado</span>
-      <p>Volte à <a href="0001-mapa-da-prova.html">Aula 1</a>, releia os blocos das questões erradas e abra o <a href="../reference/cheat-sheet.html">cheat sheet</a> na seção correspondente. Se quiser, me diga quais questões errou e eu explico cada uma passo a passo.</p>
+      <p>Volte à Aula 1, releia os blocos das questões erradas e abra o cheat sheet na seção correspondente. Se quiser, me diga quais questões errou e eu explico cada uma passo a passo.</p>
     </div>
 
   </main>
+
+<script>
+(function () {
+  "use strict";
+
+  function setupQuiz(quiz) {
+    var questions = Array.prototype.slice.call(quiz.querySelectorAll(".quiz-question"));
+    var scoreEl = quiz.querySelector("[data-quiz-score]");
+    var resetEl = quiz.querySelector("[data-quiz-reset]");
+    var answered = 0;
+    var correct = 0;
+
+    function updateScore() {
+      if (!scoreEl) return;
+      scoreEl.textContent = correct + " / " + answered + " corretas";
+    }
+
+    questions.forEach(function (question) {
+      var options = Array.prototype.slice.call(question.querySelectorAll(".quiz-option"));
+      var feedback = question.querySelector(".quiz-feedback");
+      var correctOption = question.getAttribute("data-correct");
+      var goodText = question.querySelector("[data-good]");
+      var badText = question.querySelector("[data-bad]");
+
+      options.forEach(function (button) {
+        button.addEventListener("click", function () {
+          if (question.getAttribute("data-answered") === "1") return;
+          question.setAttribute("data-answered", "1");
+
+          var chosen = button.getAttribute("data-option");
+          var isCorrect = chosen === correctOption;
+
+          options.forEach(function (option) {
+            option.disabled = true;
+            if (option.getAttribute("data-option") === correctOption) {
+              option.classList.add("correct");
+            }
+          });
+
+          if (!isCorrect) button.classList.add("incorrect");
+
+          if (feedback) {
+            feedback.hidden = false;
+            feedback.classList.toggle("good", isCorrect);
+            feedback.classList.toggle("bad", !isCorrect);
+            if (goodText) goodText.hidden = !isCorrect;
+            if (badText) badText.hidden = isCorrect;
+          }
+
+          answered += 1;
+          if (isCorrect) correct += 1;
+          updateScore();
+        });
+      });
+    });
+
+    if (resetEl) {
+      resetEl.addEventListener("click", function () {
+        answered = 0;
+        correct = 0;
+        updateScore();
+
+        questions.forEach(function (question) {
+          question.removeAttribute("data-answered");
+          var feedback = question.querySelector(".quiz-feedback");
+          if (feedback) {
+            feedback.hidden = true;
+            feedback.classList.remove("good", "bad");
+          }
+          var goodText = question.querySelector("[data-good]");
+          var badText = question.querySelector("[data-bad]");
+          if (goodText) goodText.hidden = true;
+          if (badText) badText.hidden = true;
+
+          Array.prototype.slice.call(question.querySelectorAll(".quiz-option")).forEach(function (button) {
+            button.disabled = false;
+            button.classList.remove("correct", "incorrect");
+          });
+        });
+      });
+    }
+
+    updateScore();
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    Array.prototype.slice.call(document.querySelectorAll("[data-quiz]")).forEach(setupQuiz);
+  });
+})();
+
+</script>
+<script>
+(function () {
+  "use strict";
+
+  var timer = document.querySelector("[data-timer]");
+  if (!timer) return;
+
+  var display = timer.querySelector("[data-timer-display]");
+  var startButton = timer.querySelector("[data-timer-start]");
+  var pauseButton = timer.querySelector("[data-timer-pause]");
+  var resetButton = timer.querySelector("[data-timer-reset]");
+  var totalSeconds = parseInt(timer.getAttribute("data-minutes") || "20", 10) * 60;
+  var remaining = totalSeconds;
+  var interval = null;
+
+  function render() {
+    var minutes = Math.floor(remaining / 60);
+    var seconds = remaining % 60;
+    display.textContent = String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
+  }
+
+  function stop() {
+    if (interval) {
+      clearInterval(interval);
+      interval = null;
+    }
+  }
+
+  function tick() {
+    remaining -= 1;
+    if (remaining <= 0) {
+      remaining = 0;
+      render();
+      stop();
+      timer.classList.add("done");
+      return;
+    }
+    render();
+  }
+
+  if (startButton) {
+    startButton.addEventListener("click", function () {
+      if (interval || remaining <= 0) return;
+      timer.classList.remove("done");
+      interval = setInterval(tick, 1000);
+    });
+  }
+
+  if (pauseButton) {
+    pauseButton.addEventListener("click", stop);
+  }
+
+  if (resetButton) {
+    resetButton.addEventListener("click", function () {
+      stop();
+      remaining = totalSeconds;
+      timer.classList.remove("done");
+      render();
+    });
+  }
+
+  render();
+})();
+
+</script>
 </body>
 </html>

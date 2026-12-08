@@ -11,7 +11,9 @@
 ## O que já está pronto
 
 - `lessons/0001-mapa-da-prova.html` — aula com o mapa dos seis blocos, conceitos centrais e quiz diagnóstico de 15 questões.
-- `reference/cheat-sheet.html` — resumo imprimível com definições, fórmulas, tabelas e pegadinhas.
+- `lessons/0002-simulado.html` — simulado de 20 questões com cronômetro de 20 minutos.
+- `reference/cheat-sheet.html` — resumo com definições, fórmulas, tabelas e pegadinhas.
+- Os três HTMLs são **autocontidos**: CSS e JavaScript estão embutidos. Podem ser copiados e abertos sozinhos no celular, sem a pasta `assets/`.
 - `materiais/_texto/` — texto extraído dos 17 PDFs para consulta rápida.
 
 ## Sessão de 2h30 (sugestão)

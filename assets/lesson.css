@@ -567,6 +567,39 @@ pre code {
 
 .timer button:hover { border-color: var(--accent); }
 
+/* ---------- Tabelas e telas estreitas ---------- */
+
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.2rem 0;
+}
+
+.table-wrap > table { margin: 0; }
+
+.print-row {
+  text-align: right;
+  margin: 0 0 1rem;
+}
+
+@media (max-width: 700px) {
+  html { font-size: 17px; }
+
+  .page { padding: 2rem 1rem 4rem; }
+
+  .card-grid { grid-template-columns: 1fr; }
+
+  .flow-arrow { display: none; }
+
+  .meta { gap: 0.35rem 0.8rem; }
+
+  .table-wrap > table.wide { min-width: 40rem; }
+
+  pre { font-size: 0.76rem; }
+
+  .quiz { padding: 0.9rem 0.85rem 1rem; }
+}
+
 /* ---------- Print ---------- */
 
 @media print {
@@ -591,6 +624,8 @@ pre code {
   h1 { font-size: 24pt; }
   h2 { font-size: 15pt; margin-top: 14pt; }
   h3 { font-size: 11.5pt; }
+
+  .table-wrap { overflow: visible; }
 
   .card, .callout, .quiz, table, .flow, .formula { break-inside: avoid; }
 

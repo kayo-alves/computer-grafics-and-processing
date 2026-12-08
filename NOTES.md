@@ -21,6 +21,7 @@
 - Não ensinar o material inteiro: extrair o que é "principal e básico" e montar um mapa de alto rendimento.
 - Aula 1 é um panorama visual + conceitos nucleares, seguida de quiz diagnóstico de 15 questões.
 - Cheat sheet de referência rápida em `reference/cheat-sheet.html`, com foco em definições, fórmulas, tabelas e pegadinhas.
+- Os HTMLs devem ser autocontidos (CSS e JS embutidos), porque o usuário vai abri-los sozinho no celular.
 - Usar retrieval practice: o usuário tenta responder antes de ver a explicação.
 - Sessão de hoje dividida em blocos curtos com pausa, não em leitura contínua.
 - Prioridade estimada: processamento de imagens (aulas 10–16) e transformações/projeções (aulas 7–8), seguidos de dispositivos/cores/memória e algoritmos.
